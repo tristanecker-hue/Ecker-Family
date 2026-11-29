@@ -320,7 +320,34 @@
   #hueSheet, #fotoSheet { position:fixed; inset:0; z-index:60; background:rgba(38,35,25,.5); display:flex; align-items:flex-end; justify-content:center; }
   #hueSheet .hs, #fotoSheet .hs { background:var(--paper,#fffdf6); width:100%; max-width:1100px; max-height:92vh; overflow:auto; border-radius:22px 22px 0 0; padding:16px 16px 28px; border:3px solid #262319; border-bottom:0; }
   #hueSheet .hs h3, #fotoSheet .hs h3 { margin:0 0 6px; display:flex; justify-content:space-between; align-items:center; }
-  #padScreen.tab-p .pad-main, #padScreen.tab-w .pad-main { display:none; }
+  #padScreen.tab-p .pad-main, #padScreen.tab-w .pad-main, #padScreen.tab-a .pad-main { display:none; }
+  #padScreen:not(.tab-a) #padAdv { display:none; }
+
+  #padAdv { flex:1; display:flex; flex-direction:column; min-height:0; border:3px solid #262319; border-radius:26px; padding:clamp(8px,1.6vmin,18px); box-shadow:4px 4px 0 #262319; background:radial-gradient(circle at 50% 0%,#2f6b4f 0%,#17402f 60%,#0e2a20 100%); color:#fff; position:relative; overflow:hidden; }
+  #padAdv .ad-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:clamp(6px,1.4vmin,14px); }
+  #padAdv .ad-title { font-size:clamp(24px,4.6vmin,48px); font-weight:800; user-select:none; -webkit-user-select:none; }
+  #padAdv .ad-sub { font-size:clamp(16px,2.6vmin,28px); opacity:.9; text-align:right; }
+  #padAdv .ad-lights { position:absolute; left:0; right:0; top:0; height:8px; background:repeating-linear-gradient(90deg,#ff4d6d 0 28px,#ffd23f 28px 56px,#4dd0ff 56px 84px,#7cf28a 84px 112px); opacity:.9; animation:adTw 1.6s steps(2) infinite; }
+  @keyframes adTw { 50% { filter:brightness(.55); } }
+  #padAdvGrid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:repeat(4,1fr); gap:clamp(6px,1.3vmin,14px); }
+  .ad-door { perspective:900px; background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer; min-height:0; -webkit-tap-highlight-color:transparent; }
+  .ad-in { position:relative; width:100%; height:100%; transition:transform .7s cubic-bezier(.3,1.3,.5,1); transform-style:preserve-3d; transform-origin:left center; }
+  .ad-door.open .ad-in { transform:rotateY(-12deg); }
+  .ad-f, .ad-b { position:absolute; inset:0; border:3px solid #262319; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:3px 3px 0 #262319; }
+  .ad-f { background:linear-gradient(145deg,var(--c1),var(--c2)); transition:transform .7s cubic-bezier(.3,1.3,.5,1); transform-origin:left center; z-index:2; }
+  .ad-door.open .ad-f { transform:rotateY(-115deg); }
+  .ad-b { background:radial-gradient(circle at 50% 40%,#fff6c9,#ffd96b); color:#262319; z-index:1; }
+  .ad-n { font-size:clamp(26px,6.4vmin,70px); font-weight:800; line-height:1; text-shadow:0 2px 0 rgba(0,0,0,.35); }
+  .ad-to { font-size:clamp(12px,2.2vmin,22px); font-weight:800; background:rgba(255,255,255,.92); color:#262319; border-radius:999px; padding:1px 10px; }
+  .ad-knob { position:absolute; right:10%; top:50%; width:clamp(8px,1.6vmin,16px); height:clamp(8px,1.6vmin,16px); border-radius:50%; background:#ffd23f; border:2px solid #262319; }
+  .ad-gift { font-size:clamp(26px,6vmin,64px); line-height:1; }
+  .ad-from { font-size:clamp(13px,2.3vmin,24px); font-weight:800; }
+  .ad-door.lock .ad-f { filter:saturate(.45) brightness(.7); }
+  .ad-door.lock .ad-n::after { content:' 🔒'; font-size:.4em; }
+  .ad-door.today .ad-f { animation:adToday 1.5s ease-in-out infinite alternate; }
+  @keyframes adToday { to { box-shadow:3px 3px 0 #262319, 0 0 26px 8px rgba(255,210,63,.9); transform:scale(1.04); } }
+  .ad-door.shake { animation:adShake .4s; }
+  @keyframes adShake { 25% { transform:translateX(-6px); } 75% { transform:translateX(6px); } }
   #padScreen:not(.tab-w) #padWeather { display:none; }
   #padWeather { display:flex; flex-direction:column; gap:clamp(10px,2vmin,24px); flex:1; }
   .wx-card { background:#fffdf8; border:2.5px solid #262319; border-radius:22px; padding:clamp(12px,2.2vmin,28px); box-shadow:4px 4px 0 #262319; }
@@ -1847,7 +1874,7 @@
   <div id="padScreen" class="hidden">
     <div class="pad-top">
       <div id="padClock" title="1× antippen: App aktualisieren · 4× antippen: Pad-Modus beenden">--:--</div>
-      <div id="padTabs"><button id="padTabO" class="on" onclick="padTab('o')">🏠 Übersicht</button><button id="padTabP" onclick="padTab('p')">📚 Stundenplan</button><button id="padTabL" class="hidden" onclick="padTab('l')">💡 Licht</button><button id="padTabW" onclick="padTab('w')">☀️ Wetter</button></div>
+      <div id="padTabs"><button id="padTabO" class="on" onclick="padTab('o')">🏠 Übersicht</button><button id="padTabP" onclick="padTab('p')">📚 Stundenplan</button><button id="padTabL" class="hidden" onclick="padTab('l')">💡 Licht</button><button id="padTabW" onclick="padTab('w')">☀️ Wetter</button><button id="padTabA" onclick="padTab('a')">🎄 Advent</button></div>
       <div style="text-align:right"><div id="padDate"></div><div id="padBat" class="hidden"></div></div>
     </div>
     <div class="pad-main">
@@ -1862,6 +1889,7 @@
     </div>
     <div id="padPlans"></div>
     <div id="padWeather"></div>
+    <div id="padAdv"></div>
     <div id="padFoot"></div>
     <div id="padPop" class="hidden" onclick="if(event.target===this)padPopClose()"><div id="padPopBox"><button class="pp-x" onclick="padPopClose()">✕ Schliessen</button><div id="padPopBody"></div></div></div>
     <div id="padZNew" class="hidden" onclick="padZNewClose()"><div class="pz-note" id="padZNote"><div class="pz-tape"></div><div class="pz-text" id="padZText"></div><img id="padZImg" class="hidden" alt=""><div class="pz-who" id="padZWho"></div></div></div>
@@ -8099,8 +8127,9 @@
   function padTabArm() { clearTimeout(padTabTimer); const sc = document.getElementById('padScreen'); if (sc && (sc.classList.contains('tab-l') || sc.classList.contains('tab-p') || sc.classList.contains('tab-w'))) padTabTimer = setTimeout(() => padTab('o'), 30000); }
   function padTab(t) { setTimeout(padFitSoon, 50);
     const sc = document.getElementById('padScreen');
-    sc.classList.toggle('tab-l', t === 'l'); sc.classList.toggle('tab-p', t === 'p'); sc.classList.toggle('tab-w', t === 'w');
-    document.getElementById('padTabO').classList.toggle('on', t !== 'l' && t !== 'p' && t !== 'w');
+    sc.classList.toggle('tab-l', t === 'l'); sc.classList.toggle('tab-p', t === 'p'); sc.classList.toggle('tab-w', t === 'w'); sc.classList.toggle('tab-a', t === 'a');
+    document.getElementById('padTabO').classList.toggle('on', t !== 'l' && t !== 'p' && t !== 'w' && t !== 'a');
+    document.getElementById('padTabA').classList.toggle('on', t === 'a'); if (t === 'a') padAdvRender();
     document.getElementById('padTabW').classList.toggle('on', t === 'w');
     if (t === 'w') padWxShow();
     padFxUpdate();
@@ -8477,6 +8506,7 @@
     } catch (e) {}
   }
   function padClock(force) {
+    try { if (document.getElementById('padScreen').classList.contains('tab-a') && advKey !== new Date().toDateString() && !advTest) padAdvRender(); } catch (e) {}
     const n = new Date(), pad2 = x => String(x).padStart(2, '0');
     document.getElementById('padClock').textContent = pad2(n.getHours()) + ':' + pad2(n.getMinutes());
     document.getElementById('padDate').textContent = n.toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -8510,6 +8540,37 @@
   async function padCfgLoad() {
     try { const c = (await cloudApi.padcfgGet()) || {}; padBd = Array.isArray(c.bdays) ? c.bdays : []; padNightCfg = c.night || {}; wasteList = Array.isArray(c.waste) ? c.waste : []; padFxCfg = c.wxfx !== false; padFxUpdate(); } catch (e) {}
     padRenderBday(); padNightCheck(); try { padRenderInfo(); if (!document.getElementById('padWeek').classList.contains('hidden')) padWeekRender(); } catch (e) {}
+  }
+  // ---------- Adventskalender (Pad) ----------
+  const ADV = [['Lina','T'],['Florian','L'],['Mami','F'],['Papi','C'],['Lina','F'],['Florian','T'],['Mami','L'],['Papi','F'],['Lina','C'],['Florian','C'],['Mami','T'],['Papi','L'],['Lina','T'],['Florian','L'],['Mami','F'],['Papi','C'],['Lina','F'],['Florian','T'],['Mami','T'],['Papi','F'],['Lina','C'],['Florian','C'],['Mami','L'],['Papi','L']];
+  const ADV_FROM = { T: 'Tristan', L: 'Lina', F: 'Florian', C: 'Claudia' }, ADV_USER = { Lina: 'Lina', Florian: 'Florian', Mami: 'Claudia', Papi: 'Tristan' };
+  let advTest = false, advTestOpen = new Set(), advKey = '';
+  const advStoreKey = () => 'ef-adv-open-' + new Date().getFullYear();
+  function advOpened() { if (advTest) return advTestOpen; try { return new Set(JSON.parse(localStorage.getItem(advStoreKey()) || '[]')); } catch (e) { return new Set(); } }
+  function advUnlocked(d) { if (advTest) return true; const n = new Date(); return n.getMonth() === 11 ? n.getDate() >= d : n.getMonth() > 11; }
+  function padAdvRender() {
+    const el = document.getElementById('padAdv'); if (!el) return;
+    const n = new Date(), op = advOpened(), isDec = n.getMonth() === 11, today = isDec ? n.getDate() : 0;
+    const xm = new Date(n.getFullYear(), 11, 24), left = Math.ceil((xm - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000);
+    const sub = advTest ? '🔓 Testmodus: alle Türen offen' : left > 0 ? 'Noch ' + left + (left === 1 ? ' Tag' : ' Tage') + ' bis Heiligabend' : left === 0 ? '🎅 Heute ist Heiligabend!' : 'Frohe Weihnachten!';
+    const C = [['#d8343f', '#a31622'], ['#2e9e5b', '#1b6b3a']];
+    el.innerHTML = '<div class="ad-lights"></div><div class="ad-head"><div class="ad-title" id="advTitle">🎄 Adventskalender</div><div class="ad-sub">' + sub + '</div></div><div id="padAdvGrid">' + ADV.map((a, i) => {
+      const d = i + 1, u = ADV_USER[a[0]], col = userColor(u), c = C[(i + ((i / 6) | 0)) % 2], unl = advUnlocked(d), o = op.has(d) && unl;
+      return '<button class="ad-door' + (o ? ' open' : '') + (!unl ? ' lock' : '') + (d === today && !o ? ' today' : '') + '" data-d="' + d + '" onclick="padAdvTap(' + d + ',this)" aria-label="Türchen ' + d + '"><div class="ad-in">' +
+        '<div class="ad-f" style="--c1:' + c[0] + ';--c2:' + c[1] + '"><div class="ad-n">' + d + '</div><div class="ad-to" style="box-shadow:inset 0 0 0 3px ' + col + '">' + escapeHtml(a[0]) + '</div><span class="ad-knob"></span></div>' +
+        '<div class="ad-b"><div class="ad-gift">🎁</div><div class="ad-from">für ' + escapeHtml(a[0]) + '</div><div class="ad-from" style="opacity:.8">von ' + ADV_FROM[a[1]] + '</div></div></div></button>';
+    }).join('') + '</div>';
+    advKey = n.toDateString();
+    const t = document.getElementById('advTitle'); let tm = 0;
+    t.addEventListener('pointerdown', () => { tm = setTimeout(() => { advTest = !advTest; advTestOpen = new Set(); padAdvRender(); }, 900); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => t.addEventListener(e, () => clearTimeout(tm)));
+  }
+  function padAdvTap(d, btn) {
+    if (!advUnlocked(d)) { btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); showToast('Türchen ' + d + ' geht erst am ' + d + '. Dezember auf'); return; }
+    const op = advOpened(), wasOpen = op.has(d);
+    if (wasOpen) op.delete(d); else op.add(d);
+    if (advTest) advTestOpen = op; else try { localStorage.setItem(advStoreKey(), JSON.stringify([...op])); } catch (e) {}
+    btn.classList.toggle('open', !wasOpen); btn.classList.remove('today');
   }
   // ---------- Geburtstags-Party (Pad + Vorschau) ----------
   let bdPartyRaf = 0, bdPartyTimer = 0, bdPartyQ = [];
@@ -9061,7 +9122,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.83';
+  const APP_VERSION = '2.84';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
