@@ -324,7 +324,7 @@
   #padScreen:not(.tab-a) #padAdv { display:none; }
 
   #padAdv { flex:1; display:flex; flex-direction:column; min-height:0; border:3px solid #262319; border-radius:26px; padding:clamp(8px,1.6vmin,18px); box-shadow:4px 4px 0 #262319; background:radial-gradient(circle at 50% 0%,#2f6b4f 0%,#17402f 60%,#0e2a20 100%); color:#fff; position:relative; overflow:hidden; }
-  #padAdv .ad-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:clamp(6px,1.4vmin,14px); }
+  #padAdv .ad-head { touch-action:manipulation; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:clamp(6px,1.4vmin,14px); }
   #padAdv .ad-title { font-size:clamp(24px,4.6vmin,48px); font-weight:800; user-select:none; -webkit-user-select:none; }
   #padAdv .ad-sub { font-size:clamp(16px,2.6vmin,28px); opacity:.9; text-align:right; }
   #padAdv .ad-lights { position:absolute; left:0; right:0; top:0; height:8px; background:repeating-linear-gradient(90deg,#ff4d6d 0 28px,#ffd23f 28px 56px,#4dd0ff 56px 84px,#7cf28a 84px 112px); opacity:.9; animation:adTw 1.6s steps(2) infinite; }
@@ -8562,9 +8562,12 @@
         '<div class="ad-b"><div class="ad-gift">🎁</div><div class="ad-from adr">für ' + bdAvatar({ n: u }, 34) + escapeHtml(a[0]) + '</div><div class="ad-from adr" style="opacity:.85">von ' + bdAvatar({ n: ADV_FROM[a[1]] }, 34) + ADV_FROM[a[1]] + '</div></div></div></button>';
     }).join('') + '</div>';
     advKey = n.toDateString();
-    const t = document.getElementById('advTitle'); let tm = 0;
-    t.addEventListener('pointerdown', () => { tm = setTimeout(() => { advTest = !advTest; advTestOpen = new Set(); padAdvRender(); }, 900); });
+    const t = el.querySelector('.ad-head'); let tm = 0, taps = [];
+    const flip = () => { advTest = !advTest; advTestOpen = new Set(); padAdvRender(); };
+    t.addEventListener('contextmenu', ev => ev.preventDefault());
+    t.addEventListener('pointerdown', () => { clearTimeout(tm); tm = setTimeout(flip, 900); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => t.addEventListener(e, () => clearTimeout(tm)));
+    t.addEventListener('click', () => { const n = Date.now(); taps = taps.filter(x => n - x < 3000); taps.push(n); if (taps.length >= 5) { taps = []; flip(); } });
   }
   function padAdvTap(d, btn) {
     if (!advUnlocked(d)) { btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); showToast('Türchen ' + d + ' geht erst am ' + d + '. Dezember auf'); return; }
@@ -9123,7 +9126,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.85';
+  const APP_VERSION = '2.86';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
