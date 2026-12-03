@@ -478,6 +478,7 @@
   .hq-fb { margin-top:14px; padding:14px 16px; border:3px solid #262319; border-radius:16px; color:#262319; } .hq-fb.good { background:#E2F8D6; } .hq-fb.bad { background:#FFE0DA; } .hq-fb p { margin:6px 0 0; line-height:1.4; }
   .hq-next { width:100%; margin-top:12px; }
   .hq-modes { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; } .hq-modes button { font:inherit; font-size:14px; padding:8px 12px; border:2.5px solid #262319; border-radius:12px; background:#FFE97A; color:#262319; cursor:pointer; font-weight:700; }
+  .hq-warn { background:#FFE0DA; color:#262319; border:3px solid #262319; border-radius:14px; padding:10px 12px; margin-bottom:12px; font-size:14px; }
   .hq-board { margin:-6px 0 16px; padding:10px 14px; background:#FFF3CF; color:#262319; border:3px solid #262319; border-radius:16px; } .hq-board > div { display:flex; justify-content:space-between; padding:3px 0; border-top:1px dashed #b9a24a; } .hq-board > b { display:block; margin-bottom:4px; }
   .hq-end { text-align:center; display:flex; flex-direction:column; gap:12px; } .hq-big { font-size:30px; font-weight:800; } .hq-score { font-size:22px; }
   .hq-wlist { text-align:left; background:#FFF3CF; color:#262319; border:3px solid #262319; border-radius:16px; padding:12px 14px; } .hq-wlist div { padding:4px 0; border-top:1px dashed #b9a24a; } .hq-wlist span { font-weight:700; }
@@ -5005,7 +5006,7 @@
       } else {
         USERS.forEach(n => { try { all[userKey(n)] = JSON.parse(localStorage.getItem('ef-spiele-' + userKey(n)) || '{}'); } catch (e) {} });
       }
-    } catch (e) { return; }
+    } catch (e) { return false; }
     // eigene lokale Bestwerte, die in der Cloud noch fehlen oder besser sind, hochladen
     if (cloudEnabled) {
       const mine = all[me] || {}, loc = getScores(), up = {};
@@ -5014,6 +5015,7 @@
       all[me] = mine;
     }
     scoresAll = all;
+    return true;
   }
   function saveScore(key, value, higherBetter) {
     const sc = getScores(), old = sc[key];
@@ -5061,10 +5063,17 @@
   function openHausi() {
     if (!currentUser) return; hideAllScreens(); refreshNavs();
     document.getElementById('hausiScreen').classList.remove('hidden'); window.scrollTo(0, 0); hausiMenu();
-    loadAllScores().then(() => { if (!hq) hausiMenu(); }).catch(() => {});
+    hausiReload();
   }
-  function hausiMenu() {
-    hq = null; document.getElementById('hausiSub').textContent = 'Redewendungen üben 💪';
+  function hausiReload() {
+    loadAllScores().then(ok => {
+      if (!document.getElementById('hausiScreen') || document.getElementById('hausiScreen').classList.contains('hidden')) return;
+      if (!hq) hausiMenu(true); else if (hq.ended) { const el = document.getElementById('hqEndBoard'); if (el) el.innerHTML = hqBoard(hq.id, hq.rev); }
+      if (ok === false && !hq) document.getElementById('hausiBody').insertAdjacentHTML('afterbegin', '<div class="hq-warn">⚠️ Rangliste der anderen konnte nicht geladen werden (Verbindung?). Zum Aktualisieren Seite neu öffnen.</div>');
+    }).catch(() => {});
+  }
+  function hausiMenu(noReload) {
+    hq = null; if (!noReload && document.getElementById('hausiBody').innerHTML) hausiReload(); document.getElementById('hausiSub').textContent = 'Redewendungen üben 💪';
     document.getElementById('hausiBody').innerHTML = Object.keys(HAUSI_QUIZ).map(id => {
       const z = HAUSI_QUIZ[id], b = hqBest(id);
       return '<div class="hq-card"><span class="hq-emo">' + z.e + '</span><span class="hq-txt"><b>' + escapeHtml(z.t) + '</b><small>' + z.q.length + ' Redewendungen · ' + escapeHtml(z.s) + '</small><span class="hq-modes"><button onclick="hausiStart(\'' + id + '\')">Redewendung → Bedeutung</button><button onclick="hausiStart(\'' + id + '\',null,true)">Bedeutung → Redewendung</button></span></span></div>' + hqBoard(id, false) + hqBoard(id, true);
@@ -5109,10 +5118,10 @@
     let neu = false;
     if (!hq.partial) { neu = saveScore('hausi-' + id + (hq.rev ? '-r' : ''), ok, true); const b = hqBest(id + (hq.rev ? '-r' : '')); if (!b || ok / n > b.ok / b.n) try { localStorage.setItem(hqKey(id + (hq.rev ? '-r' : '')), JSON.stringify({ ok, n })); } catch (e) {} }
     const msg = pc === 100 ? '🏆 Perfekt!' : pc >= 75 ? '🎉 Sehr gut!' : pc >= 50 ? '👍 Gut gemacht!' : '💪 Übung macht den Meister!';
-    const wr = hq.wrong.slice();
+    const wr = hq.wrong.slice(); hq.ended = true; hausiReload();
     document.getElementById('hausiBody').innerHTML = '<div class="hq-end"><div class="hq-big">' + msg + '</div><div class="hq-score">' + ok + ' von ' + n + ' richtig</div>' + (neu ? '<div>🎖️ Neue persönliche Bestleistung!</div>' : '') + '<div class="hq-prog"><div style="width:' + pc + '%"></div></div>' +
       (wr.length ? '<div class="hq-wlist"><b>Das musst du noch üben:</b>' + wr.map(i => '<div><span>' + escapeHtml(HAUSI_QUIZ[id].q[i][0]) + '</span> = ' + escapeHtml(HAUSI_QUIZ[id].q[i][1]) + '</div>').join('') + '</div><button class="btn btn-primary" onclick="hausiStart(\'' + id + '\',[' + wr.join(',') + '],' + hq.rev + ')">Nur die falschen nochmal</button>' : '') +
-      '<button class="btn" onclick="hausiStart(\'' + id + '\',null,' + hq.rev + ')">Nochmal von vorne</button><button class="btn" onclick="hausiMenu()">Zur Auswahl</button></div>';
+      '<button class="btn" onclick="hausiStart(\'' + id + '\',null,' + hq.rev + ')">Nochmal von vorne</button><button class="btn" onclick="hausiMenu()">Zur Auswahl</button><div id="hqEndBoard" style="text-align:left">' + (hq.partial ? '' : hqBoard(id, hq.rev)) + '</div></div>';
   }
   function openSpiele() {
     if (!currentUser) return;
@@ -9398,7 +9407,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.105';
+  const APP_VERSION = '2.106';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
