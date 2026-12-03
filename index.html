@@ -466,6 +466,19 @@
   #padPhoto .pv-a { position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:clamp(44px,6vmin,68px); height:clamp(60px,10vmin,110px); border:0; border-radius:14px; background:rgba(255,255,255,.22); color:#fff; font-size:clamp(30px,5vmin,56px); cursor:pointer; }
   #padPhoto .pv-l { left:12px; } #padPhoto .pv-r { right:12px; }
   #padPhotoN { position:absolute; bottom:12px; left:0; right:0; text-align:center; color:#fffb; font-size:clamp(13px,2vmin,22px); }
+  #hausiBody { padding:0 16px 40px; max-width:640px; margin:0 auto; }
+  .hq-card { display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:#fff; border:3px solid #262319; border-radius:20px; padding:16px; margin-bottom:14px; box-shadow:4px 4px 0 #262319; font:inherit; color:#262319; cursor:pointer; }
+  .hq-emo { font-size:44px; } .hq-txt { display:flex; flex-direction:column; gap:3px; } .hq-txt b { font-size:20px; } .hq-txt small { opacity:.7; font-size:14px; } .hq-best { color:#2a8a4a; font-weight:700; opacity:1 !important; }
+  .hq-prog { height:14px; border:2.5px solid #262319; border-radius:999px; background:#fff; overflow:hidden; margin:6px 0; } .hq-prog div { height:100%; background:linear-gradient(90deg,#7CD35C,#3fb27f); transition:width .4s; }
+  .hq-count { font-size:14px; opacity:.7; margin-bottom:10px; }
+  .hq-q { background:#FFE97A; border:3px solid #262319; border-radius:18px; padding:16px; margin-bottom:14px; box-shadow:3px 3px 0 #262319; color:#262319; } .hq-q small { display:block; opacity:.7; } .hq-q b { font-size:24px; line-height:1.2; }
+  .hq-opts { display:flex; flex-direction:column; gap:10px; }
+  .hq-opt { text-align:left; font:inherit; font-size:18px; padding:14px 16px; border:3px solid #262319; border-radius:16px; background:#fff; color:#262319; cursor:pointer; }
+  .hq-opt.good { background:#B8EFA0; } .hq-opt.bad { background:#FFB4AA; } .hq-opt:disabled { cursor:default; }
+  .hq-fb { margin-top:14px; padding:14px 16px; border:3px solid #262319; border-radius:16px; color:#262319; } .hq-fb.good { background:#E2F8D6; } .hq-fb.bad { background:#FFE0DA; } .hq-fb p { margin:6px 0 0; line-height:1.4; }
+  .hq-next { width:100%; margin-top:12px; }
+  .hq-end { text-align:center; display:flex; flex-direction:column; gap:12px; } .hq-big { font-size:30px; font-weight:800; } .hq-score { font-size:22px; }
+  .hq-wlist { text-align:left; background:#FFF3CF; color:#262319; border:3px solid #262319; border-radius:16px; padding:12px 14px; } .hq-wlist div { padding:4px 0; border-top:1px dashed #b9a24a; } .hq-wlist span { font-weight:700; }
   #padSanta { position:fixed; top:clamp(14px,3vmin,30px); left:0; z-index:9300; pointer-events:none; display:none; will-change:transform; }
   #padSanta .sn-rig { width:clamp(210px,31vw,400px); filter:drop-shadow(0 3px 2px rgba(0,0,0,.25)); animation:snBob .55s ease-in-out infinite alternate; }
   #padSanta .sn-rig svg { display:block; width:100%; height:auto; }
@@ -816,7 +829,7 @@
   body.doodle .account-hint { font-family:'Patrick Hand',cursive; font-size:16px; color:var(--ink-soft); }
   body.doodle .account-avatar { border:3px solid #262319; }
   body.doodle #tileZeit { --tc:var(--k-zeit); --tb:var(--k-zeit-b); } body.doodle #tileTodo { --tc:var(--k-todo); --tb:var(--k-todo-b); }
-  body.doodle #tilePlan { --tc:var(--k-plan); --tb:var(--k-plan-b); } body.doodle #tileSpiele { --tc:var(--k-spiele); --tb:var(--k-spiele-b); }
+  body.doodle #tileHausi { --tc:var(--k-plan); --tb:var(--k-plan-b); } body.doodle #tilePlan { --tc:var(--k-plan); --tb:var(--k-plan-b); } body.doodle #tileSpiele { --tc:var(--k-spiele); --tb:var(--k-spiele-b); }
   body.doodle #tilePunkte { --tc:var(--k-punkte); --tb:var(--k-punkte-b); } body.doodle #tileEssen { --tc:var(--k-essen); --tb:var(--k-essen-b); }
   body.doodle #accountGrid .account-btn:nth-child(1) { --tc:var(--k-zeit); --tb:var(--k-zeit-b); } body.doodle #accountGrid .account-btn:nth-child(2) { --tc:var(--k-todo); --tb:var(--k-todo-b); }
   body.doodle #accountGrid .account-btn:nth-child(3) { --tc:var(--k-spiele); --tb:var(--k-spiele-b); } body.doodle #accountGrid .account-btn:nth-child(4) { --tc:var(--k-plan); --tb:var(--k-plan-b); }
@@ -1660,6 +1673,7 @@
         <div class="account-avatar" style="background:#6C7FD8;">📚</div>
         <div class="account-name" id="tilePlanName">Stundenplan</div>
       </div>
+      <div class="account-btn hidden" id="tileHausi" role="button" tabindex="0" onclick="openHausi()" onkeydown="if(event.key==='Enter'||event.key===' '){openHausi()}"><div class="account-avatar" style="background:#4C9F70;">🎒</div><div class="account-name">Hausaufgaben</div></div>
       <div class="account-btn hidden" id="tileSpiele" role="button" tabindex="0" onclick="openSpiele()" onkeydown="if(event.key==='Enter'||event.key===' '){openSpiele()}">
         <div class="account-avatar" style="background:#E0568B;">🎮</div>
         <div class="account-name">Spiele</div>
@@ -1828,6 +1842,18 @@
   </div>
 
   <!-- Spiele -->
+  <div id="hausiScreen" class="hidden">
+    <div class="summary-header">
+      <button class="back-btn" onclick="if(hq){hausiMenu()}else{goHome()}">←</button>
+      <div>
+        <h1>Hausaufgaben</h1>
+        <div class="sub" id="hausiSub"></div>
+      </div>
+    </div>
+    <div class="navbar" data-nav="hausi"></div>
+    <div id="hausiBody"></div>
+  </div>
+
   <div id="spieleScreen" class="hidden">
     <div class="summary-header">
       <button class="back-btn" onclick="goHome()">←</button>
@@ -2866,7 +2892,7 @@
     document.getElementById('accountScreen').classList.add('hidden');
     document.getElementById('mainScreen').classList.add('hidden');
     document.getElementById('summaryScreen').classList.add('hidden');
-    document.getElementById('todoScreen').classList.add('hidden'); document.getElementById('planScreen').classList.add('hidden'); document.getElementById('hauswartScreen').classList.add('hidden'); document.getElementById('spesenScreen').classList.add('hidden'); document.getElementById('spieleScreen').classList.add('hidden'); document.getElementById('punkteScreen').classList.add('hidden'); document.getElementById('essenScreen').classList.add('hidden'); document.getElementById('kalenderScreen').classList.add('hidden'); chatStop(); document.getElementById('chatScreen').classList.add('hidden'); document.getElementById('rezScreen').classList.add('hidden');
+    document.getElementById('todoScreen').classList.add('hidden'); document.getElementById('planScreen').classList.add('hidden'); document.getElementById('hauswartScreen').classList.add('hidden'); document.getElementById('spesenScreen').classList.add('hidden'); document.getElementById('spieleScreen').classList.add('hidden'); document.getElementById('hausiScreen').classList.add('hidden'); document.getElementById('punkteScreen').classList.add('hidden'); document.getElementById('essenScreen').classList.add('hidden'); document.getElementById('kalenderScreen').classList.add('hidden'); chatStop(); document.getElementById('chatScreen').classList.add('hidden'); document.getElementById('rezScreen').classList.add('hidden');
     document.getElementById('settingsScreen').classList.add('hidden');
     document.getElementById('homeScreen').classList.remove('hidden');
 
@@ -2889,7 +2915,7 @@
     hideAllScreens(); refreshNavs();
     document.getElementById('homeScreen').classList.add('hidden');
     document.getElementById('summaryScreen').classList.add('hidden');
-    document.getElementById('todoScreen').classList.add('hidden'); document.getElementById('planScreen').classList.add('hidden'); document.getElementById('hauswartScreen').classList.add('hidden'); document.getElementById('spesenScreen').classList.add('hidden'); document.getElementById('spieleScreen').classList.add('hidden'); document.getElementById('punkteScreen').classList.add('hidden'); document.getElementById('essenScreen').classList.add('hidden'); document.getElementById('kalenderScreen').classList.add('hidden'); chatStop(); document.getElementById('chatScreen').classList.add('hidden'); document.getElementById('rezScreen').classList.add('hidden');
+    document.getElementById('todoScreen').classList.add('hidden'); document.getElementById('planScreen').classList.add('hidden'); document.getElementById('hauswartScreen').classList.add('hidden'); document.getElementById('spesenScreen').classList.add('hidden'); document.getElementById('spieleScreen').classList.add('hidden'); document.getElementById('hausiScreen').classList.add('hidden'); document.getElementById('punkteScreen').classList.add('hidden'); document.getElementById('essenScreen').classList.add('hidden'); document.getElementById('kalenderScreen').classList.add('hidden'); chatStop(); document.getElementById('chatScreen').classList.add('hidden'); document.getElementById('rezScreen').classList.add('hidden');
     document.getElementById('settingsScreen').classList.add('hidden');
     document.getElementById('mainScreen').classList.remove('hidden');
     window.scrollTo(0, 0);
@@ -2907,7 +2933,7 @@
   function goHome() {
     document.getElementById('mainScreen').classList.add('hidden');
     document.getElementById('summaryScreen').classList.add('hidden');
-    document.getElementById('todoScreen').classList.add('hidden'); document.getElementById('planScreen').classList.add('hidden'); document.getElementById('hauswartScreen').classList.add('hidden'); document.getElementById('spesenScreen').classList.add('hidden'); document.getElementById('spieleScreen').classList.add('hidden'); document.getElementById('punkteScreen').classList.add('hidden'); document.getElementById('essenScreen').classList.add('hidden'); document.getElementById('kalenderScreen').classList.add('hidden'); chatStop(); document.getElementById('chatScreen').classList.add('hidden'); document.getElementById('rezScreen').classList.add('hidden');
+    document.getElementById('todoScreen').classList.add('hidden'); document.getElementById('planScreen').classList.add('hidden'); document.getElementById('hauswartScreen').classList.add('hidden'); document.getElementById('spesenScreen').classList.add('hidden'); document.getElementById('spieleScreen').classList.add('hidden'); document.getElementById('hausiScreen').classList.add('hidden'); document.getElementById('punkteScreen').classList.add('hidden'); document.getElementById('essenScreen').classList.add('hidden'); document.getElementById('kalenderScreen').classList.add('hidden'); chatStop(); document.getElementById('chatScreen').classList.add('hidden'); document.getElementById('rezScreen').classList.add('hidden');
     document.getElementById('settingsScreen').classList.add('hidden');
     document.getElementById('homeScreen').classList.remove('hidden');
     window.scrollTo(0, 0);
@@ -2935,7 +2961,7 @@
     document.getElementById('mainScreen').classList.add('hidden');
     document.getElementById('homeScreen').classList.add('hidden');
     document.getElementById('summaryScreen').classList.add('hidden');
-    document.getElementById('todoScreen').classList.add('hidden'); document.getElementById('planScreen').classList.add('hidden'); document.getElementById('hauswartScreen').classList.add('hidden'); document.getElementById('spesenScreen').classList.add('hidden'); document.getElementById('spieleScreen').classList.add('hidden'); document.getElementById('punkteScreen').classList.add('hidden'); document.getElementById('essenScreen').classList.add('hidden'); document.getElementById('kalenderScreen').classList.add('hidden'); chatStop(); document.getElementById('chatScreen').classList.add('hidden'); document.getElementById('rezScreen').classList.add('hidden');
+    document.getElementById('todoScreen').classList.add('hidden'); document.getElementById('planScreen').classList.add('hidden'); document.getElementById('hauswartScreen').classList.add('hidden'); document.getElementById('spesenScreen').classList.add('hidden'); document.getElementById('spieleScreen').classList.add('hidden'); document.getElementById('hausiScreen').classList.add('hidden'); document.getElementById('punkteScreen').classList.add('hidden'); document.getElementById('essenScreen').classList.add('hidden'); document.getElementById('kalenderScreen').classList.add('hidden'); chatStop(); document.getElementById('chatScreen').classList.add('hidden'); document.getElementById('rezScreen').classList.add('hidden');
     document.getElementById('settingsScreen').classList.add('hidden');
     document.getElementById('accountScreen').classList.remove('hidden');
     setLoginBackground(true);
@@ -3361,7 +3387,8 @@
     { key: 'spiele', label: 'Kachel Spiele' },
     { key: 'punkte', label: 'Kachel Sterne & Belohnungen' },
     { key: 'essen', label: 'Kacheln Wochenplan & Rezepte' },
-    { key: 'chat', label: 'Kachel Post-it' }
+    { key: 'chat', label: 'Kachel Post-it' },
+    { key: 'hausi', label: 'Kachel Hausaufgaben (Quiz)' }
   ].filter(f => PUNKTE_AKTIV || f.key !== 'punkte');
   let settings = null;
 
@@ -3374,7 +3401,8 @@
       spiele: USERS.map(userKey),
       punkte: USERS.map(userKey),
       essen: USERS.map(userKey),
-      chat: USERS.map(userKey)
+      chat: USERS.map(userKey),
+      hausi: ['Tristan', 'Claudia', 'Florian'].map(userKey)
     };
   }
 
@@ -3422,6 +3450,7 @@
     document.getElementById('tileZeit').classList.toggle('hidden', !z);
     document.getElementById('tileTodo').classList.toggle('hidden', !t);
     document.getElementById('tileSpiele').classList.toggle('hidden', !hasFeature('spiele'));
+    document.getElementById('tileHausi').classList.toggle('hidden', !hasFeature('hausi'));
     document.getElementById('tilePunkte').classList.toggle('hidden', !hasFeature('punkte'));
     document.getElementById('tileEssen').classList.toggle('hidden', !hasFeature('essen'));
     document.getElementById('tileRezepte').classList.toggle('hidden', !hasFeature('essen'));
@@ -3467,7 +3496,7 @@
 
   function openSettings() {
     if (!currentUser) return;
-    ['homeScreen', 'mainScreen', 'summaryScreen', 'todoScreen', 'planScreen', 'hauswartScreen', 'spesenScreen', 'spieleScreen', 'punkteScreen', 'essenScreen', 'kalenderScreen', 'chatScreen', 'rezScreen'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['homeScreen', 'mainScreen', 'summaryScreen', 'todoScreen', 'planScreen', 'hauswartScreen', 'spesenScreen', 'spieleScreen', 'hausiScreen', 'punkteScreen', 'essenScreen', 'kalenderScreen', 'chatScreen', 'rezScreen'].forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('settingsScreen').classList.remove('hidden');
     window.scrollTo(0, 0);
     document.getElementById('settingsAdmin').classList.toggle('hidden', !isAdmin());
@@ -3518,7 +3547,7 @@
 
   function hideAllScreens() {
     chatStop();
-    ['homeScreen', 'mainScreen', 'summaryScreen', 'todoScreen', 'planScreen', 'hauswartScreen', 'spesenScreen', 'spieleScreen', 'punkteScreen', 'essenScreen', 'kalenderScreen', 'chatScreen', 'rezScreen', 'settingsScreen']
+    ['homeScreen', 'mainScreen', 'summaryScreen', 'todoScreen', 'planScreen', 'hauswartScreen', 'spesenScreen', 'spieleScreen', 'hausiScreen', 'punkteScreen', 'essenScreen', 'kalenderScreen', 'chatScreen', 'rezScreen', 'settingsScreen']
       .forEach(id => document.getElementById(id).classList.add('hidden'));
   }
 
@@ -5015,6 +5044,55 @@
     if (gameCleanup) { gameCleanup(); gameCleanup = null; }
   }
 
+  const HAUSI_QUIZ = {"wimmelt":{"t":"Es wimmelt von Redewendungen","s":"Sprachstarken 7, Seite 50","e":"🐝","q":[["Nicht alle Tassen im Schrank haben","Verrückt sein",["Nicht alles vollständig haben","Etwas vergessen haben"],"Wer nicht alle Tassen im Schrank hat, bei dem «fehlt etwas im Kopf». Die Herkunft ist nicht ganz geklärt, gemeint ist aber nie wirklich Geschirr."],["Perlen vor die Säue werfen","Unwürdigen etwas Wertvolles anbieten",["Essen wegwerfen","Den Schweinestall ausmisten"],"Stammt aus der Bibel (Matthäus 7,6): Schweine wissen eine Perle nicht zu schätzen. Man schenkt etwas Wertvolles jemandem, der es nicht würdigt."],["Das Kind mit dem Bade ausschütten","Völlig übertreiben, zu weit gehen",["Ein Kind fallen lassen","Wasser ausgiessen"],"Früher badete man mehrere Kinder nacheinander im selben Wasser. Wer das schmutzige Wasser wegkippte, konnte das Kind mit wegschütten: Man wirft mit dem Schlechten auch das Gute weg."],["Für jemanden eine Lanze brechen","Sich für jemanden einsetzen",["Sich prügeln","Etwas kaputt machen"],"Im Ritterturnier trat ein Ritter manchmal für einen anderen an. Wer dabei seine Lanze zerbrach, hatte für den anderen gekämpft."],["Unter die Haube kommen","Heiraten",["Auf dem Coiffeurstuhl sitzen","Ins Bett gehen"],"Früher trugen verheiratete Frauen eine Haube, unverheiratete trugen offenes Haar. Wer unter die Haube kam, wurde also verheiratet."],["Die Spreu vom Weizen trennen","Gutes vom Schlechten trennen",["Sand sieben","Weizenkörner suchen"],"Beim Dreschen wird das Getreide in die Luft geworfen: Die leichte Spreu (Hülle) fliegt weg, die guten Körner bleiben. Das Bild steht auch in der Bibel."],["Jemandem auf der Nase herumtanzen","Jemandes Gutmütigkeit ausnutzen",["Jemanden anlügen","Bis in alle Nacht tanzen"],"Das Bild: Jemand tanzt dir buchstäblich im Gesicht herum und hat keinen Respekt. Man nutzt aus, dass der andere sich alles gefallen lässt."],["Das Geld zum Fenster hinauswerfen","Geld verschwenden",["Geld an arme Leute verteilen","Zu viel Geld haben"],"Wer Geld aus dem Fenster wirft, bekommt nichts dafür zurück. Gemeint ist: sinnlos Geld ausgeben."],["Wie ein Fels in der Brandung stehen","Trotz Schwierigkeiten stark sein",["Übergewichtig sein","Muskeln haben"],"Die Wellen schlagen immer wieder gegen den Felsen, doch er bleibt stehen. So bleibt auch ein standhafter Mensch trotz Druck fest."],["Von etwas Wind bekommen","Etwas erfahren",["Angst bekommen","Vorwärts kommen"],"Kommt aus der Jägersprache: Das Wild nimmt über den Wind eine Witterung auf. Wer Wind von etwas bekommt, hat davon gehört, oft heimlich."],["Ein Brett vor dem Kopf haben","Nichts begreifen",["Verrückt sein","Sich verletzt haben"],"Ein Brett vor dem Kopf versperrt die Sicht: Man sieht das Offensichtliche nicht. Gemeint ist jemand, der etwas nicht kapiert."],["Eine Schraube locker haben","Leicht verrückt sein",["Etwas hält nicht ganz fest","Einen losen Zahn haben"],"Eine Maschine mit einer lockeren Schraube läuft nicht mehr richtig. Übertragen auf den Kopf: Da stimmt etwas nicht ganz."],["Eine lange Leitung haben","Nur langsam verstehen",["Ein langes Telefonkabel haben","Gross sein"],"Bei einer langen Leitung braucht ein Signal lange, bis es ankommt. Wer eine lange Leitung hat, begreift erst mit Verspätung."],["Jemandem den Kopf waschen","Jemanden scharf zurechtweisen",["Jemandem die Haare zerstrubbeln","Jemandem eine Ohrfeige geben"],"Das Haarewaschen kann unangenehm sein. Wer jemandem den Kopf wäscht, sagt ihm deutlich die Meinung und tadelt ihn heftig. (Herkunft nicht sicher belegt.)"],["Das Herz auf der Zunge haben","Sehr offen sein",["Sehr liebevoll sein","Quatsch reden"],"Das Herz liegt «ganz vorne», also sagt man sofort, was man fühlt und denkt, ohne zu überlegen oder zu verstecken."],["Einen Korb bekommen","Zurückgewiesen werden",["Etwas geschenkt bekommen","Nichts bekommen"],"Im Mittelalter zog man Verehrer in einem Korb zum Fenster hoch. Wer unerwünscht war, bekam einen Korb mit durchlöchertem Boden. Heute: Man wird abgewiesen, vor allem in der Liebe."],["Gegen den Strom schwimmen","Eine andere Meinung als alle anderen haben",["Gut schwimmen können","Etwas falsch machen"],"Gegen die Strömung zu schwimmen ist anstrengend. Wer das tut, geht einen anderen Weg als alle anderen und vertritt eine Minderheitsmeinung."],["Sich aus dem Staub machen","Verschwinden",["Sich vor der Arbeit drücken","In die Stadt ziehen"],"Wer schnell flieht, wirbelt Staub auf, in dem er bald nicht mehr zu sehen ist. Man verschwindet heimlich, oft um Ärger zu entgehen."],["Jemandem einen Denkzettel verpassen","Sich rächen, mit jemandem abrechnen",["Jemanden an etwas erinnern","Jemandem einen Schlag verpassen"],"Ein Denkzettel ist eine Strafe, die man sich merken soll: So wird jemand für sein Verhalten zur Rechenschaft gezogen, damit er es nicht wieder tut."]]},"hut":{"t":"Damit hab ich nichts am Hut!","s":"Sprachstarken 7, Seite 48","e":"🎩","q":[["Den Hut nehmen","Kündigen",["Aufstehen","Loslaufen"],"Wer ging, nahm früher seinen Hut vom Haken. Heute meint man damit: seinen Posten verlassen, kündigen oder zurücktreten."],["Den Hut in den Ring werfen","Herausfordern, eine Herausforderung annehmen",["Sport machen","Fussball spielen"],"Das Bild kommt aus dem Boxen: Wer gegen den Sieger kämpfen wollte, warf seinen Hut in den Ring. Heute auch in der Politik: Man tritt an, zum Beispiel als Kandidat."],["Einen nassen Hut aufhaben","Leicht verrückt sein",["Nasse Haare haben","Kalt haben"],"Der Hut steht für den Kopf. Ein nasser Hut macht nass im Kopf, also ist man nicht ganz bei klarem Verstand. Die genaue Herkunft ist nicht gesichert."],["Etwas aus dem Hut zaubern","Etwas plötzlich präsentieren",["Etwas zum Essen verteilen","Etwas gewinnen"],"Zauberer ziehen aus dem leeren Hut ein Kaninchen oder ein Tuch. Wer etwas aus dem Hut zaubert, hat plötzlich eine Lösung oder Überraschung bereit."],["Öl am Hut haben","Betrunken sein",["Einen heissen Kopf haben","Brennende Haare haben"],"Hier steht der Hut ebenfalls für den Kopf. Wer «geölt» ist, ist beschwipst. Die genaue Herkunft ist nicht eindeutig geklärt."],["Alles unter einen Hut bringen","Unterschiedliche Dinge miteinander vereinbaren",["Sich alles leisten können","Genug Platz haben"],"Das Bild: Viele verschiedene Köpfe oder Ansichten passen unter einen gemeinsamen Hut. Man bringt Verschiedenes zusammen, zum Beispiel Beruf, Familie und Hobbys."],["Jemandem eins auf den Hut geben","Jemanden zurechtweisen",["Jemanden heftig verprügeln","Jemanden einsperren"],"Der Hut steht für den Kopf. Früher meinte es einen Schlag auf den Kopf, heute nur noch eine deutliche Rüge. Man sagt jemandem klar, was nicht in Ordnung war."],["Den Hut herumgehen lassen","Geld einsammeln",["Kleider austauschen","Etwas miteinander teilen"],"Strassenmusiker lassen nach ihrem Auftritt den Hut herumgehen, damit die Zuschauer Münzen hineinlegen. So sammelt man freiwillige Spenden."]]}};
+  // ---------- Hausaufgaben: Quiz (Florian + Eltern) ----------
+  let hq = null;
+  const hqKey = id => 'ef-hausi-' + userKey(currentUser) + '-' + id;
+  function hqBest(id) { try { return JSON.parse(localStorage.getItem(hqKey(id)) || 'null'); } catch (e) { return null; } }
+  function openHausi() {
+    if (!currentUser) return; hideAllScreens(); refreshNavs();
+    document.getElementById('hausiScreen').classList.remove('hidden'); window.scrollTo(0, 0); hausiMenu();
+  }
+  function hausiMenu() {
+    hq = null; document.getElementById('hausiSub').textContent = 'Redewendungen üben 💪';
+    document.getElementById('hausiBody').innerHTML = Object.keys(HAUSI_QUIZ).map(id => {
+      const z = HAUSI_QUIZ[id], b = hqBest(id);
+      return '<button class="hq-card" onclick="hausiStart(\'' + id + '\')"><span class="hq-emo">' + z.e + '</span><span class="hq-txt"><b>' + escapeHtml(z.t) + '</b><small>' + z.q.length + ' Redewendungen · ' + escapeHtml(z.s) + '</small>' + (b ? '<small class="hq-best">Beste Runde: ' + b.ok + ' von ' + b.n + ' richtig</small>' : '') + '</span></button>';
+    }).join('');
+  }
+  function hqShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function hausiStart(id, only) {
+    const z = HAUSI_QUIZ[id]; let idx = z.q.map((_, i) => i); if (only) idx = only;
+    hq = { id, order: hqShuffle(idx), i: 0, ok: 0, wrong: [], done: false, partial: !!only };
+    hausiShow();
+  }
+  function hausiShow() {
+    const z = HAUSI_QUIZ[hq.id], body = document.getElementById('hausiBody');
+    document.getElementById('hausiSub').textContent = z.t;
+    if (hq.i >= hq.order.length) { return hausiEnd(); }
+    const q = z.q[hq.order[hq.i]], opts = hqShuffle([q[1], q[2][0], q[2][1]]);
+    body.innerHTML = '<div class="hq-prog"><div style="width:' + Math.round(hq.i / hq.order.length * 100) + '%"></div></div><div class="hq-count">Frage ' + (hq.i + 1) + ' von ' + hq.order.length + '</div>' +
+      '<div class="hq-q"><small>Was bedeutet …</small><b>' + escapeHtml(q[0]) + '</b></div>' +
+      '<div class="hq-opts">' + opts.map(o => '<button class="hq-opt" data-ok="' + (o === q[1] ? 1 : 0) + '" onclick="hausiAnswer(this)">' + escapeHtml(o) + '</button>').join('') + '</div><div id="hqFb"></div>';
+  }
+  function hausiAnswer(btn) {
+    if (hq.done) return; hq.done = true;
+    const q = HAUSI_QUIZ[hq.id].q[hq.order[hq.i]], good = btn.dataset.ok === '1';
+    document.querySelectorAll('.hq-opt').forEach(b => { b.disabled = true; if (b.dataset.ok === '1') b.classList.add('good'); });
+    if (good) hq.ok++; else { btn.classList.add('bad'); hq.wrong.push(hq.order[hq.i]); }
+    document.getElementById('hqFb').innerHTML = '<div class="hq-fb ' + (good ? 'good' : 'bad') + '"><b>' + (good ? '✅ Richtig!' : '❌ Leider falsch') + '</b><p>' + escapeHtml(q[3]) + '</p></div><button class="btn btn-primary hq-next" onclick="hausiNext()">' + (hq.i + 1 >= hq.order.length ? 'Ergebnis ansehen' : 'Weiter →') + '</button>';
+    document.getElementById('hqFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function hausiNext() { hq.i++; hq.done = false; hausiShow(); window.scrollTo(0, 0); }
+  function hausiEnd() {
+    const n = hq.order.length, ok = hq.ok, pc = Math.round(ok / n * 100), id = hq.id;
+    if (!hq.partial) { const b = hqBest(id); if (!b || ok / n > b.ok / b.n) try { localStorage.setItem(hqKey(id), JSON.stringify({ ok, n })); } catch (e) {} }
+    const msg = pc === 100 ? '🏆 Perfekt!' : pc >= 75 ? '🎉 Sehr gut!' : pc >= 50 ? '👍 Gut gemacht!' : '💪 Übung macht den Meister!';
+    const wr = hq.wrong.slice();
+    document.getElementById('hausiBody').innerHTML = '<div class="hq-end"><div class="hq-big">' + msg + '</div><div class="hq-score">' + ok + ' von ' + n + ' richtig</div><div class="hq-prog"><div style="width:' + pc + '%"></div></div>' +
+      (wr.length ? '<div class="hq-wlist"><b>Das musst du noch üben:</b>' + wr.map(i => '<div><span>' + escapeHtml(HAUSI_QUIZ[id].q[i][0]) + '</span> = ' + escapeHtml(HAUSI_QUIZ[id].q[i][1]) + '</div>').join('') + '</div><button class="btn btn-primary" onclick="hausiStart(\'' + id + '\',[' + wr.join(',') + '])">Nur die falschen nochmal</button>' : '') +
+      '<button class="btn" onclick="hausiStart(\'' + id + '\')">Nochmal von vorne</button><button class="btn" onclick="hausiMenu()">Zur Auswahl</button></div>';
+  }
   function openSpiele() {
     if (!currentUser) return;
     hideAllScreens(); refreshNavs();
@@ -9299,7 +9377,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.101';
+  const APP_VERSION = '2.102';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
