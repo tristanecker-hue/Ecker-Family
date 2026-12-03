@@ -1895,33 +1895,7 @@
   <div id="bdCrop" class="hidden"><div class="bc-box"><div class="bc-h">Foto anpassen</div><div class="bc-sub">Mit dem Finger verschieben, mit dem Regler vergrössern.</div><div id="bdCropAsp" class="zt-chips hidden" style="justify-content:center;margin-bottom:8px;"></div><div class="bc-stage" id="bdCropStage"><canvas id="bdCropCv" width="280" height="280"></canvas><div class="bc-ring" id="bdCropRing"></div></div><input type="range" id="bdCropZ" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><div class="zt-actions"><button class="btn" onclick="bdCropClose()">Abbrechen</button><button class="btn hidden" id="bdCropSkip" onclick="bdCropSkip()">Original</button><button class="btn" onclick="bdCropApply()" style="flex:1;">✓ Übernehmen</button></div></div></div>
 
 <div id="ztDraw" class="hidden"><div class="zd-bar" id="ztDrawTop"></div><textarea id="ztDrawTxt" rows="2" maxlength="120" placeholder="Text eintippen, dann aufs Bild tippen …" style="display:none;width:100%;max-width:420px;box-sizing:border-box;border:2px solid #262319;border-radius:10px;padding:8px 10px;font:inherit;font-size:18px;resize:none"></textarea><div class="zd-bar" id="ztDrawEmo" style="display:none"></div><div class="zd-wrap"><div id="ztDrawStack" style="position:relative;border:3px solid #262319;border-radius:4px;box-shadow:4px 6px 18px rgba(0,0,0,.5);box-sizing:content-box"><canvas id="ztDrawCv" style="display:block"></canvas><canvas id="ztDrawOv" style="position:absolute;left:0;top:0;touch-action:none"></canvas></div></div><div class="zd-bar"><button onclick="ztDrawUndo()">↶ Zurück</button><button onclick="ztDrawClear()">🗑 Leeren</button><button onclick="ztDrawClose(false)">✕ Abbrechen</button><button onclick="ztDrawClose(true)" style="background:#7CD35C">✓ Fertig</button></div></div>
-<div id="bdParty" class="hidden" onclick="bdPartyClose()"><canvas id="bdPartyCv"></canvas><div class="bp-card"><div class="bp-ring"><div class="bp-av" id="bpAv"></div></div><div class="bp-h">Alles Gute zum Geburtstag!</div><div class="bp-n" id="bpName"></div><div class="bp-a" id="bpAge"></div></div></div>
-<div id="zHomeNew" class="hidden"><div class="zh-note" id="zhNote" onclick="zHomeOpen()"><div class="zh-tape"></div><button class="zh-x" onclick="event.stopPropagation();zHomeClose()" aria-label="Schliessen">✕</button><div class="zh-text" id="zhText"></div><img id="zhImg" class="hidden" alt=""><div class="zh-who" id="zhWho"></div><div class="zh-hint" id="zhHint"></div></div></div>
-  <div id="padScreen" class="hidden">
-    <div class="pad-top">
-      <div id="padClock" title="1× antippen: App aktualisieren · 4× antippen: Pad-Modus beenden">--:--</div>
-      <div id="padTabs"><button id="padTabO" class="on" onclick="padTab('o')">🏠 Übersicht</button><button id="padTabP" onclick="padTab('p')">📚 Stundenplan</button><button id="padTabL" class="hidden" onclick="padTab('l')">💡 Licht</button><button id="padTabW" onclick="padTab('w')">☀️ Wetter</button><button id="padTabA" onclick="padTab('a')">🎄 Advent</button></div>
-      <div style="text-align:right"><div id="padDate"></div><div id="padBat" class="hidden"></div></div>
-    </div>
-    <div class="pad-main">
-      <div class="pad-col">
-        <div class="pad-card" onclick="padWeekOpen()" style="cursor:pointer;"><div class="pad-h">📅 Termine <small style="font-weight:600;opacity:.5;font-size:.6em;">· Woche ▸</small></div><div id="padCal"></div></div>
-        <div class="pad-card" onclick="padPop('meal')" style="cursor:pointer;"><div class="pad-h">🍽️ Essen</div><div id="padMeal"></div></div>
-        <div class="pad-card hidden" id="padBdayCard" onclick="padPop('bday')" style="cursor:pointer;"><div class="pad-h">🎂 Geburtstage</div><div id="padBday"></div></div>
-      </div>
-      <div id="padTodos" class="pad-people" onclick="const c=event.target.closest('.pad-person');if(c)padPop('t:'+c.dataset.k)"></div>
-      <div class="pad-card hidden" id="padShowCard" onclick="padPop('show')"><div id="padShow"><img alt=""><img alt=""></div></div>
-      <div class="pad-card hidden" id="padHueCard"><div class="pad-h">💡 Licht</div><div id="padHue"></div></div>
-    </div>
-    <div id="padPlans"></div>
-    <div id="padWeather"></div>
-    <div id="padAdv"></div>
-    <div id="padFoot"></div>
-    <div id="padPop" class="hidden" onclick="if(event.target===this)padPopClose()"><div id="padPopBox"><button class="pp-x" onclick="padPopClose()">✕ Schliessen</button><div id="padPopBody"></div></div></div>
-    <div id="padZNew" class="hidden" onclick="padZNewClose()"><div class="pz-note" id="padZNote"><div class="pz-tape"></div><div class="pz-text" id="padZText"></div><img id="padZImg" class="hidden" alt=""><div class="pz-who" id="padZWho"></div></div></div>
-    <div id="padPhoto" class="hidden"><button class="pv-x" onclick="padPhotoClose()" aria-label="Schliessen">✕</button><button class="pv-a pv-l" onclick="padPhotoGo(-1)" aria-label="Vorheriges">‹</button><img id="padPhotoImg" alt=""><button class="pv-a pv-r" onclick="padPhotoGo(1)" aria-label="Nächstes">›</button><div id="padPhotoN"></div></div>
-    <canvas id="padFx"></canvas>
-    <canvas id="padSeason"></canvas><div id="padSanta"><div class="sn-bub" id="snBub"></div><div class="sn-rig"><svg viewBox="0 -18 410 158" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+<div id="padSanta"><div class="sn-bub" id="snBub"></div><div class="sn-rig"><svg viewBox="0 -18 410 158" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
 <defs>
 <linearGradient id="snRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f25555"/><stop offset="1" stop-color="#9c1019"/></linearGradient>
 <linearGradient id="snGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#c58f17"/></linearGradient>
@@ -1965,7 +1939,34 @@
 </g>
 <path d="M232 52 Q262 52 278 62 M278 62 L336 58" stroke="#c58f17" stroke-width="2.500" fill="none"/>
 <use href="#snDeer" x="276" y="86"/><use href="#snDeer" x="338" y="84"/><circle cx="388" cy="61" r="5" fill="#ff3b30" stroke="#262319" stroke-width="2"/><circle cx="388" cy="61" r="10" fill="#ff3b30" opacity=".35"/>
-<text x="4" y="66" font-size="18">✨</text></svg></div></div><div id="padSeasonGl" class="hidden"></div>
+<text x="4" y="66" font-size="18">✨</text></svg></div></div>
+<div id="bdParty" class="hidden" onclick="bdPartyClose()"><canvas id="bdPartyCv"></canvas><div class="bp-card"><div class="bp-ring"><div class="bp-av" id="bpAv"></div></div><div class="bp-h">Alles Gute zum Geburtstag!</div><div class="bp-n" id="bpName"></div><div class="bp-a" id="bpAge"></div></div></div>
+<div id="zHomeNew" class="hidden"><div class="zh-note" id="zhNote" onclick="zHomeOpen()"><div class="zh-tape"></div><button class="zh-x" onclick="event.stopPropagation();zHomeClose()" aria-label="Schliessen">✕</button><div class="zh-text" id="zhText"></div><img id="zhImg" class="hidden" alt=""><div class="zh-who" id="zhWho"></div><div class="zh-hint" id="zhHint"></div></div></div>
+  <div id="padScreen" class="hidden">
+    <div class="pad-top">
+      <div id="padClock" title="1× antippen: App aktualisieren · 4× antippen: Pad-Modus beenden">--:--</div>
+      <div id="padTabs"><button id="padTabO" class="on" onclick="padTab('o')">🏠 Übersicht</button><button id="padTabP" onclick="padTab('p')">📚 Stundenplan</button><button id="padTabL" class="hidden" onclick="padTab('l')">💡 Licht</button><button id="padTabW" onclick="padTab('w')">☀️ Wetter</button><button id="padTabA" onclick="padTab('a')">🎄 Advent</button></div>
+      <div style="text-align:right"><div id="padDate"></div><div id="padBat" class="hidden"></div></div>
+    </div>
+    <div class="pad-main">
+      <div class="pad-col">
+        <div class="pad-card" onclick="padWeekOpen()" style="cursor:pointer;"><div class="pad-h">📅 Termine <small style="font-weight:600;opacity:.5;font-size:.6em;">· Woche ▸</small></div><div id="padCal"></div></div>
+        <div class="pad-card" onclick="padPop('meal')" style="cursor:pointer;"><div class="pad-h">🍽️ Essen</div><div id="padMeal"></div></div>
+        <div class="pad-card hidden" id="padBdayCard" onclick="padPop('bday')" style="cursor:pointer;"><div class="pad-h">🎂 Geburtstage</div><div id="padBday"></div></div>
+      </div>
+      <div id="padTodos" class="pad-people" onclick="const c=event.target.closest('.pad-person');if(c)padPop('t:'+c.dataset.k)"></div>
+      <div class="pad-card hidden" id="padShowCard" onclick="padPop('show')"><div id="padShow"><img alt=""><img alt=""></div></div>
+      <div class="pad-card hidden" id="padHueCard"><div class="pad-h">💡 Licht</div><div id="padHue"></div></div>
+    </div>
+    <div id="padPlans"></div>
+    <div id="padWeather"></div>
+    <div id="padAdv"></div>
+    <div id="padFoot"></div>
+    <div id="padPop" class="hidden" onclick="if(event.target===this)padPopClose()"><div id="padPopBox"><button class="pp-x" onclick="padPopClose()">✕ Schliessen</button><div id="padPopBody"></div></div></div>
+    <div id="padZNew" class="hidden" onclick="padZNewClose()"><div class="pz-note" id="padZNote"><div class="pz-tape"></div><div class="pz-text" id="padZText"></div><img id="padZImg" class="hidden" alt=""><div class="pz-who" id="padZWho"></div></div></div>
+    <div id="padPhoto" class="hidden"><button class="pv-x" onclick="padPhotoClose()" aria-label="Schliessen">✕</button><button class="pv-a pv-l" onclick="padPhotoGo(-1)" aria-label="Vorheriges">‹</button><img id="padPhotoImg" alt=""><button class="pv-a pv-r" onclick="padPhotoGo(1)" aria-label="Nächstes">›</button><div id="padPhotoN"></div></div>
+    <canvas id="padFx"></canvas>
+    <canvas id="padSeason"></canvas><div id="padSeasonGl" class="hidden"></div>
     <canvas id="padSky"></canvas>
     <div id="padNight"></div>
     <div id="padWeek" class="hidden">
@@ -9300,7 +9301,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.94';
+  const APP_VERSION = '2.95';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
