@@ -2157,7 +2157,8 @@
       <div class="set-note" style="margin-top:0;">Dekoration auf der Pad-Übersicht: Schnee, Blüten, Sonne oder Herbstlaub. Im Weihnachtsmodus kommt zusätzlich eine Lichterkette.</div>
       <label class="set-row"><span>Modus</span><select id="seMode" class="input" style="max-width:230px;" onchange="seasonSave()"><option value="off">Aus</option><option value="auto">Automatisch (Jahreszeit + Weihnachten)</option><option value="xmas">🎄 Weihnachten</option><option value="winter">❄️ Winter</option><option value="spring">🌸 Frühling</option><option value="summer">☀️ Sommer</option><option value="autumn">🍂 Herbst</option></select></label>
       <label class="set-row"><span>🎅 Weihnachtsmann kommt</span><select id="seSanta" class="input" style="max-width:230px;" onchange="seasonSave()"><option value="0">Nie</option><option value="1">Jede Minute</option><option value="2">Alle 2 Min.</option><option value="5">Alle 5 Min.</option><option value="10">Alle 10 Min.</option><option value="15">Sehr oft (ca. alle 15 Min.)</option><option value="30">Oft (ca. alle 30 Min.)</option><option value="60">Ab und zu (ca. stündlich)</option><option value="120">Selten (ca. alle 2 Std.)</option><option value="240">Sehr selten (ca. alle 4 Std.)</option></select></label>
-      <div class="set-row"><span>Vorschau (fährt sofort)</span><button class="btn" onclick="padSantaGo(true)">🎅 Vorschau</button></div>
+      <div class="set-row"><span>Vorschau hier (fährt sofort)</span><button class="btn" onclick="padSantaGo(true)">🎅 Vorschau</button></div>
+      <div class="set-row"><span>Aufs Pad schicken (dauert bis ca. 1 Min.)</span><button class="btn" onclick="santaSendPad()">📤 Zum Pad</button></div>
       </details>
     </div>
     <div class="card hidden" id="wxCard">
@@ -8238,6 +8239,13 @@
   }
   let padSantaMin = 60, padSantaNext = Date.now() + 60000;
   const padSantaGap = () => padSantaMin * (.6 + Math.random() * .8) * 60000;
+  let padSantaSeen = null;
+  async function santaSendPad() { try { await cloudApi.padcfgSet({ santaNow: Date.now() }); showToast('Gesendet – kommt in max. 1 Min. aufs Pad'); } catch (e) { showToast('Senden fehlgeschlagen'); } }
+  function padSantaSignal(c) {
+    const t = Number(c && c.santaNow) || 0;
+    if (padSantaSeen === null) { padSantaSeen = t; return; }
+    if (t > padSantaSeen) { padSantaSeen = t; if (Date.now() - t < 5 * 60000 && document.body.classList.contains('pad-mode')) { const night = document.getElementById('padNight'); if (!(night && parseFloat(night.style.opacity || 0) > 0.05)) padSantaGo(); } }
+  }
   function padSantaTick() {
     try {
       if (!padSantaMin || Date.now() < padSantaNext) return;
@@ -8699,7 +8707,7 @@
   function padZNewClose() { clearTimeout(padZTimer); document.getElementById('padZNew').classList.add('hidden'); if (padZQueue.length) setTimeout(padZNext, 400); }
   let padBd = [], padNightCfg = {}, padWakeUntil = 0;
   async function padCfgLoad() {
-    try { const c = (await cloudApi.padcfgGet()) || {}; padBd = Array.isArray(c.bdays) ? c.bdays : []; padNightCfg = c.night || {}; wasteList = Array.isArray(c.waste) ? c.waste : []; padFxCfg = c.wxfx !== false; padSeasonCfg = c.season || 'off'; padSantaMin = c.santaMin != null ? Number(c.santaMin) : 60; padSantaNext = Math.min(padSantaNext, Date.now() + padSantaMin * 60000); padFxUpdate(); padSeasonUpdate(); } catch (e) {}
+    try { const c = (await cloudApi.padcfgGet()) || {}; padBd = Array.isArray(c.bdays) ? c.bdays : []; padNightCfg = c.night || {}; wasteList = Array.isArray(c.waste) ? c.waste : []; padFxCfg = c.wxfx !== false; padSeasonCfg = c.season || 'off'; padSantaMin = c.santaMin != null ? Number(c.santaMin) : 60; padSantaNext = Math.min(padSantaNext, Date.now() + padSantaMin * 60000); padSantaSignal(c); padFxUpdate(); padSeasonUpdate(); } catch (e) {}
     padRenderBday(); padNightCheck(); try { padRenderInfo(); if (!document.getElementById('padWeek').classList.contains('hidden')) padWeekRender(); } catch (e) {}
   }
   // ---------- Adventskalender (Pad) ----------
@@ -9301,7 +9309,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.95';
+  const APP_VERSION = '2.96';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
