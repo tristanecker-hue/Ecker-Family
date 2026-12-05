@@ -6218,7 +6218,7 @@
           <div class="todo-item">
             <div class="todo-body">
               <div class="todo-text">${escapeHtml(x.text || 'Spese')}</div>
-              <div class="todo-meta">${escapeHtml(formatDateDisplay(x.date))}${x.stelle ? ' · ' + escapeHtml(x.stelle) : ''}${x.beleg ? ` · <a href="#" onclick="openBeleg('${x.id}');return false;">📎 Beleg</a>` : ''}${done && x.verrechnetAt ? ' · verrechnet am ' + new Date(x.verrechnetAt).toLocaleDateString('de-CH') : ''}</div>
+              <div class="todo-meta">${escapeHtml(formatDateDisplay(x.date))}${x.stelle ? ' · ' + escapeHtml(x.stelle) : ''}${x.beleg || /^alt\d{8}-/.test(x.id) ? ` · <a href="#" onclick="openBeleg('${x.id}');return false;">📎 Beleg</a>` : ''}${done && x.verrechnetAt ? ' · verrechnet am ' + new Date(x.verrechnetAt).toLocaleDateString('de-CH') : ''}</div>
             </div>
             <div class="todo-count" style="margin-left:0;">${chf(x.amount)}</div>
             ${done
@@ -6335,7 +6335,12 @@
       let b;
       if (cloudEnabled) b = await withTimeout(cloudApi.getBeleg(id), 20000);
       else b = JSON.parse(localStorage.getItem('ef-beleg-' + userKey(currentUser) + '-' + id) || 'null');
-      if (!b) { showToast('Beleg nicht gefunden'); return; }
+      if (!b) {   // alte Abrechnung: Original-PDF mit allen Belegen zeigen
+        const m = /^abr:(.+)$/.exec(id) || /^(alt\d{8})-/.exec(id);
+        const rec = m && abrechnungen.find(r => r.id === m[1]);
+        if (rec && rec.origChunks) b = { name: rec.origName || 'Abrechnung.pdf', data: await loadOrigUrl(rec) };
+      }
+      if (!b) { showToast('Beleg nicht gefunden – bitte zuerst die Original-PDFs zuordnen'); return; }
       document.getElementById('bvTitle').textContent = b.name || 'Beleg';
       pages.innerHTML = '<div style="color:#fff;padding:20px;text-align:center;">Wird geladen …</div>';
       viewer.classList.remove('hidden');
@@ -7121,6 +7126,7 @@
               <div class="todo-text">${escapeHtml(new Date(r.createdAt).toLocaleDateString('de-CH'))} · ${r.items.length} Beleg${r.items.length === 1 ? '' : 'e'}${r.origChunks ? ' 📎' : ''}</div>
               <div class="todo-meta">${chf(r.total)} · ${r.liter >= 0 ? 'Heizöl ' + escapeHtml(String(r.liter)) + ' Liter' : 'kein Heizölstand'}</div>
             </div>
+            ${r.origChunks ? `<button class="switch-btn" onclick="openBeleg('abr:${r.id}')">📎 Belege</button>` : ''}
             <button class="switch-btn" onclick="downloadAbrechnung('${r.id}', 'pdf')">PDF</button>
             <button class="switch-btn" onclick="downloadAbrechnung('${r.id}', 'xlsx')">Excel</button>
             <button class="del-btn" onclick="deleteAbrechnung('${r.id}')" title="Löschen">✕</button>
@@ -7213,14 +7219,15 @@
     renderAbrechnungen();
     showToast(ok + ' PDF(s) zugeordnet' + (skip.length ? ', nicht möglich: ' + skip.length : ''));
   }
-  async function loadOrigPdf(rec) {
+  async function loadOrigPdf(rec) { return new Blob([dataUrlToBytes(await loadOrigUrl(rec))], { type: 'application/pdf' }); }
+  async function loadOrigUrl(rec) {
     let url = '';
     for (let i = 0; i < rec.origChunks; i++) {
       const part = cloudEnabled ? await withTimeout(cloudApi.getAbrChunk(rec.id, i), 30000) : localStorage.getItem('ef-abrpdf-' + userKey(currentUser) + '-' + rec.id + '-' + i);
       if (!part) throw new Error('chunk');
       url += part;
     }
-    return new Blob([dataUrlToBytes(url)], { type: 'application/pdf' });
+    return url;
   }
 
   async function deleteAbrechnung(id) {
@@ -9496,7 +9503,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.110';
+  const APP_VERSION = '2.111';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
