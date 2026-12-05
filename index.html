@@ -1831,8 +1831,7 @@
         <summary style="cursor:pointer;font-weight:700;">📁 Spesenabrechnung erledigt (<span id="abrCount">0</span>)</summary>
         <div id="abrList" style="margin-top:8px;"></div>
         <button class="switch-btn" id="btnBackupAbr" style="margin-top:10px;width:100%;" onclick="backupSpesenFiles('abr')">💾 Sichern</button>
-        <button class="switch-btn" style="margin-top:8px;width:100%;" onclick="document.getElementById('abrImport').click()">📥 Alte Abrechnungen einlesen</button>
-        <input type="file" id="abrImport" accept="application/json,.json" class="hidden" onchange="importAbrechnungen()">
+        <button class="switch-btn" style="margin-top:8px;width:100%;" onclick="importAbrechnungen()">📥 Alte Abrechnungen einlesen (17)</button>
         <div class="set-note">Speichert alle exportierten Abrechnungen als PDF, z. B. in OneDrive.</div>
       </details>
     </div>
@@ -7057,11 +7056,12 @@
 
   // Alte, bereits vergütete Abrechnungen aus einer JSON-Datei einlesen (Abrechnung + Belegzeilen als verrechnet)
   async function importAbrechnungen() {
-    const inp = document.getElementById('abrImport'), f = inp.files[0];
-    inp.value = '';
-    if (!f) return;
     let data;
-    try { data = JSON.parse(await f.text()); } catch (e) { showToast('Datei nicht lesbar'); return; }
+    try {
+      const r = await fetch('spesen-alt.json?v=' + APP_VERSION);
+      if (!r.ok) throw new Error('nf');
+      data = await r.json();
+    } catch (e) { showToast('Daten nicht gefunden – bitte Seite neu laden'); return; }
     const abrs = Array.isArray(data.abrechnungen) ? data.abrechnungen : [];
     const spes = Array.isArray(data.spesen) ? data.spesen : [];
     const ok = r => r && r.id && r.createdAt && Array.isArray(r.items) && typeof r.total === 'number';
@@ -9454,7 +9454,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.108';
+  const APP_VERSION = '2.109';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)

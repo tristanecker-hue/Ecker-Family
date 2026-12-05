@@ -1,0 +1,1146 @@
+{
+ "art": "ecker-spesen-alt",
+ "abrechnungen": [
+  {
+   "id": "alt20201111",
+   "createdAt": 1605092400000,
+   "year": "2020",
+   "liter": 16500,
+   "person": "Tristan",
+   "total": 113.2,
+   "items": [
+    {
+     "id": "alt20201111-1",
+     "date": "2020-11-11",
+     "amount": 113.2,
+     "text": "Heckenschere MIO PREM AHS4518Li",
+     "stelle": "Sonstiges",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20201206",
+   "createdAt": 1607252400000,
+   "year": "2020",
+   "liter": 14400,
+   "person": "Tristan",
+   "total": 43.45,
+   "items": [
+    {
+     "id": "alt20201206-1",
+     "date": "2020-12-05",
+     "amount": 43.45,
+     "text": "Grasschere + Silikonspray (Pos. 1 umgetauscht, da defekt)",
+     "stelle": "Sonstiges",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20210103",
+   "createdAt": 1609671600000,
+   "year": "2020",
+   "liter": 12500,
+   "person": "Tristan",
+   "total": 26.7,
+   "items": [
+    {
+     "id": "alt20210103-1",
+     "date": "2020-12-23",
+     "amount": 16.95,
+     "text": "1x Stewi Bodenhülse mit Deckel 55mm",
+     "stelle": "Sonstiges",
+     "beleg": null
+    },
+    {
+     "id": "alt20210103-2",
+     "date": "2020-12-23",
+     "amount": 9.75,
+     "text": "3x Rasenkanten Radienstein grau",
+     "stelle": "Sonstiges",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20210214",
+   "createdAt": 1613300400000,
+   "year": "2020",
+   "liter": 9500,
+   "person": "Tristan",
+   "total": 130.8,
+   "items": [
+    {
+     "id": "alt20210214-1",
+     "date": "2021-02-14",
+     "amount": 93.9,
+     "text": "Streusalz, Schneeschaufeln",
+     "stelle": "Landi",
+     "beleg": null
+    },
+    {
+     "id": "alt20210214-2",
+     "date": "2021-02-14",
+     "amount": 36.9,
+     "text": "Ersatzlampe Einfahrt, Test Neonröhre (LED)",
+     "stelle": "Jumbo",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20210321",
+   "createdAt": 1616324400000,
+   "year": "2021",
+   "liter": 7500,
+   "person": "Tristan",
+   "total": 437.0,
+   "items": [
+    {
+     "id": "alt20210321-1",
+     "date": "2021-03-21",
+     "amount": 429.0,
+     "text": "Kärcher K7 COMPACT",
+     "stelle": "Jumbo",
+     "beleg": null
+    },
+    {
+     "id": "alt20210321-2",
+     "date": "2021-03-21",
+     "amount": 8.0,
+     "text": "Lichtschalter Gang (leider kein Beleg mehr)",
+     "stelle": "Sonstiges",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20210601",
+   "createdAt": 1622545200000,
+   "year": "2021",
+   "liter": -1,
+   "person": "Tristan",
+   "total": 91.75,
+   "items": [
+    {
+     "id": "alt20210601-1",
+     "date": "2021-06-01",
+     "amount": 26.0,
+     "text": "Birchmeier Spritze",
+     "stelle": "Brokante",
+     "beleg": null
+    },
+    {
+     "id": "alt20210601-2",
+     "date": "2021-06-01",
+     "amount": 13.9,
+     "text": "FloraSelf Rasensamen 1.2kg (leider kein Beleg mehr)",
+     "stelle": "Hornbach",
+     "beleg": null
+    },
+    {
+     "id": "alt20210601-3",
+     "date": "2021-06-01",
+     "amount": 16.95,
+     "text": "Gesal Rasen-Rep mix 1.2kg (leider kein Beleg mehr)",
+     "stelle": "Hornbach",
+     "beleg": null
+    },
+    {
+     "id": "alt20210601-4",
+     "date": "2021-06-01",
+     "amount": 34.9,
+     "text": "Unkrautmittel",
+     "stelle": "Landi",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20210815",
+   "createdAt": 1629025200000,
+   "year": "2021",
+   "liter": -1,
+   "person": "Tristan",
+   "total": 379.6,
+   "items": [
+    {
+     "id": "alt20210815-1",
+     "date": "2021-07-14",
+     "amount": 8.95,
+     "text": "Rasenunkraut",
+     "stelle": "Landi",
+     "beleg": null
+    },
+    {
+     "id": "alt20210815-2",
+     "date": "2021-08-12",
+     "amount": 104.8,
+     "text": "Blumen etc.",
+     "stelle": "Landi",
+     "beleg": null
+    },
+    {
+     "id": "alt20210815-3",
+     "date": "2021-08-02",
+     "amount": 18.9,
+     "text": "Abflammgerät",
+     "stelle": "Landi",
+     "beleg": null
+    },
+    {
+     "id": "alt20210815-4",
+     "date": "2021-07-12",
+     "amount": 29.8,
+     "text": "Kehrichtmarken",
+     "stelle": "Haag Zuchwil",
+     "beleg": null
+    },
+    {
+     "id": "alt20210815-5",
+     "date": "2021-07-17",
+     "amount": 87.0,
+     "text": "Verpflegung Tiefgaragenreinigung",
+     "stelle": "Arena Holzofen Pizza",
+     "beleg": null
+    },
+    {
+     "id": "alt20210815-6",
+     "date": "2021-06-10",
+     "amount": 15.08,
+     "text": "Benzin",
+     "stelle": "Avia",
+     "beleg": null
+    },
+    {
+     "id": "alt20210815-7",
+     "date": "2021-06-10",
+     "amount": 15.07,
+     "text": "Benzin",
+     "stelle": "Avia",
+     "beleg": null
+    },
+    {
+     "id": "alt20210815-8",
+     "date": "2021-08-15",
+     "amount": 100.0,
+     "text": "Gutschein (Entschädigung Putzmaschine)",
+     "stelle": "Migros",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20211013",
+   "createdAt": 1634122800000,
+   "year": "2021",
+   "liter": 15900,
+   "person": "Tristan",
+   "total": 74.15,
+   "items": [
+    {
+     "id": "alt20211013-1",
+     "date": "2021-10-13",
+     "amount": 36.15,
+     "text": "Setzholz, Lampen Tiefgarage Einfahrt",
+     "stelle": "Jumbo",
+     "beleg": null
+    },
+    {
+     "id": "alt20211013-2",
+     "date": "2021-10-13",
+     "amount": 28.0,
+     "text": "Netzteil Heckenschere",
+     "stelle": "Migros",
+     "beleg": null
+    },
+    {
+     "id": "alt20211013-3",
+     "date": "2021-10-13",
+     "amount": 10.0,
+     "text": "Tulpenzwiebeln (leider kein Beleg)",
+     "stelle": "Lidl",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20220211",
+   "createdAt": 1644577200000,
+   "year": "2021/22",
+   "liter": 7500,
+   "person": "Tristan",
+   "total": 254.8,
+   "items": [
+    {
+     "id": "alt20220211-1",
+     "date": "2022-02-11",
+     "amount": 56.55,
+     "text": "Weihnachtsdeko (Jumbo Solothurn)",
+     "stelle": "Jumbo",
+     "beleg": null
+    },
+    {
+     "id": "alt20220211-2",
+     "date": "2022-02-11",
+     "amount": 29.95,
+     "text": "Weihnachtsdeko (Conforama Solothurn)",
+     "stelle": "Conforama",
+     "beleg": null
+    },
+    {
+     "id": "alt20220211-3",
+     "date": "2022-02-11",
+     "amount": 26.3,
+     "text": "Benzin für Geräte",
+     "stelle": "Ruedi Rüssel",
+     "beleg": null
+    },
+    {
+     "id": "alt20220211-4",
+     "date": "2022-02-11",
+     "amount": 142.0,
+     "text": "Laubsauger + Benzin",
+     "stelle": "Bau und Hobby",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20220501",
+   "createdAt": 1651402800000,
+   "year": "2022",
+   "liter": 14600,
+   "person": "Tristan",
+   "total": 255.1,
+   "items": [
+    {
+     "id": "alt20220501-1",
+     "date": "2022-03-12",
+     "amount": 47.9,
+     "text": "Einkauf",
+     "stelle": "Bau und Hobby",
+     "beleg": null
+    },
+    {
+     "id": "alt20220501-2",
+     "date": "2022-03-19",
+     "amount": 118.8,
+     "text": "Einkauf",
+     "stelle": "Bau und Hobby",
+     "beleg": null
+    },
+    {
+     "id": "alt20220501-3",
+     "date": "2022-04-21",
+     "amount": 88.4,
+     "text": "Einkauf",
+     "stelle": "Bau und Hobby",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20221116",
+   "createdAt": 1668596400000,
+   "year": "2022",
+   "liter": 12400,
+   "person": "Tristan",
+   "total": 93.55,
+   "items": [
+    {
+     "id": "alt20221116-1",
+     "date": "2022-11-16",
+     "amount": 65.55,
+     "text": "Wäschedraht, Drahtspanner, Erde, Hacken",
+     "stelle": "Bau und Hobby",
+     "beleg": null
+    },
+    {
+     "id": "alt20221116-2",
+     "date": "2022-11-16",
+     "amount": 28.0,
+     "text": "Benzin für Geräte",
+     "stelle": "Gustoil",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20231012",
+   "createdAt": 1697108400000,
+   "year": "2023",
+   "liter": 16100,
+   "person": "Tristan",
+   "total": 153.03,
+   "items": [
+    {
+     "id": "alt20231012-1",
+     "date": "2023-10-12",
+     "amount": 14.7,
+     "text": "Gebührensäcke 60l",
+     "stelle": "Migros",
+     "beleg": null
+    },
+    {
+     "id": "alt20231012-2",
+     "date": "2023-10-12",
+     "amount": 14.7,
+     "text": "Gartenwerkzeug",
+     "stelle": "Landi",
+     "beleg": null
+    },
+    {
+     "id": "alt20231012-3",
+     "date": "2023-10-12",
+     "amount": 34.95,
+     "text": "Rindermulch/Rosenstock",
+     "stelle": "Landi",
+     "beleg": null
+    },
+    {
+     "id": "alt20231012-4",
+     "date": "2023-10-12",
+     "amount": 25.5,
+     "text": "Rasenkantensteine",
+     "stelle": "Landi",
+     "beleg": null
+    },
+    {
+     "id": "alt20231012-5",
+     "date": "2023-10-12",
+     "amount": 18.5,
+     "text": "Gitterleuchte (Abgang Tiefgarage)",
+     "stelle": "Jumbo",
+     "beleg": null
+    },
+    {
+     "id": "alt20231012-6",
+     "date": "2023-10-12",
+     "amount": 44.68,
+     "text": "Benzin für Geräte",
+     "stelle": "Avia",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20240101",
+   "createdAt": 1704106800000,
+   "year": "2023",
+   "liter": 11900,
+   "person": "Tristan",
+   "total": 7.5,
+   "items": [
+    {
+     "id": "alt20240101-1",
+     "date": "2024-01-01",
+     "amount": 7.5,
+     "text": "Tesa Powerstrips",
+     "stelle": "Jumbo",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20241003",
+   "createdAt": 1727953200000,
+   "year": "2024",
+   "liter": 4500,
+   "person": "Tristan",
+   "total": 98.18,
+   "items": [
+    {
+     "id": "alt20241003-1",
+     "date": "2024-09-12",
+     "amount": 36.51,
+     "text": "Beleg vom 12.09.2024",
+     "stelle": "Avia",
+     "beleg": null
+    },
+    {
+     "id": "alt20241003-2",
+     "date": "2024-05-10",
+     "amount": 34.3,
+     "text": "Beleg vom 10.05.2024",
+     "stelle": "Jumbo",
+     "beleg": null
+    },
+    {
+     "id": "alt20241003-3",
+     "date": "2024-10-03",
+     "amount": 27.37,
+     "text": "Kehrichtmarken für Andelkovic (7x 20er à Fr. 2.65 / 6x 10er à Fr. 1.47)",
+     "stelle": "Sonstiges",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20241225",
+   "createdAt": 1735124400000,
+   "year": "2024",
+   "liter": 16250,
+   "person": "Tristan",
+   "total": 109.5,
+   "items": [
+    {
+     "id": "alt20241225-1",
+     "date": "2024-12-25",
+     "amount": 100.0,
+     "text": "Gutschein 100.- für Putzmaschinengebrauch",
+     "stelle": "Migros",
+     "beleg": null
+    },
+    {
+     "id": "alt20241225-2",
+     "date": "2024-12-25",
+     "amount": 9.5,
+     "text": "Haken für Regal Abwartraum Tiefgarage",
+     "stelle": "Jumbo",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20251014",
+   "createdAt": 1760439600000,
+   "year": "2025",
+   "liter": 8000,
+   "person": "Tristan",
+   "total": 233.34,
+   "items": [
+    {
+     "id": "alt20251014-1",
+     "date": "2025-10-14",
+     "amount": 20.84,
+     "text": "Benzin",
+     "stelle": "Gustoil",
+     "beleg": null
+    },
+    {
+     "id": "alt20251014-2",
+     "date": "2025-10-14",
+     "amount": 52.85,
+     "text": "Holzschnitzel, Rasenerde, Rasensamen",
+     "stelle": "Landi",
+     "beleg": null
+    },
+    {
+     "id": "alt20251014-3",
+     "date": "2025-10-14",
+     "amount": 19.95,
+     "text": "Miscanthus Strictus",
+     "stelle": "Hornbach",
+     "beleg": null
+    },
+    {
+     "id": "alt20251014-4",
+     "date": "2025-10-14",
+     "amount": 139.7,
+     "text": "Solarlampen",
+     "stelle": "Galaxus",
+     "beleg": null
+    }
+   ]
+  },
+  {
+   "id": "alt20261108",
+   "createdAt": 1794135600000,
+   "year": "2026",
+   "liter": 6500,
+   "person": "Tristan",
+   "total": 83.73,
+   "items": [
+    {
+     "id": "alt20261108-1",
+     "date": "2026-11-08",
+     "amount": 59.88,
+     "text": "Benzin",
+     "stelle": "Ruedi Rüssel",
+     "beleg": null
+    },
+    {
+     "id": "alt20261108-2",
+     "date": "2026-11-08",
+     "amount": 5.9,
+     "text": "2x Kehrgarnitur",
+     "stelle": "Landi",
+     "beleg": null
+    },
+    {
+     "id": "alt20261108-3",
+     "date": "2026-11-08",
+     "amount": 17.95,
+     "text": "Rasensprenger",
+     "stelle": "Landi",
+     "beleg": null
+    }
+   ]
+  }
+ ],
+ "spesen": [
+  {
+   "id": "alt20201111-1",
+   "date": "2020-11-11",
+   "amount": 113.2,
+   "text": "Heckenschere MIO PREM AHS4518Li",
+   "stelle": "Sonstiges",
+   "beleg": null,
+   "createdAt": 1605092400000,
+   "verrechnet": true,
+   "verrechnetAt": 1605092400000
+  },
+  {
+   "id": "alt20201206-1",
+   "date": "2020-12-05",
+   "amount": 43.45,
+   "text": "Grasschere + Silikonspray (Pos. 1 umgetauscht, da defekt)",
+   "stelle": "Sonstiges",
+   "beleg": null,
+   "createdAt": 1607252400000,
+   "verrechnet": true,
+   "verrechnetAt": 1607252400000
+  },
+  {
+   "id": "alt20210103-1",
+   "date": "2020-12-23",
+   "amount": 16.95,
+   "text": "1x Stewi Bodenhülse mit Deckel 55mm",
+   "stelle": "Sonstiges",
+   "beleg": null,
+   "createdAt": 1609671600000,
+   "verrechnet": true,
+   "verrechnetAt": 1609671600000
+  },
+  {
+   "id": "alt20210103-2",
+   "date": "2020-12-23",
+   "amount": 9.75,
+   "text": "3x Rasenkanten Radienstein grau",
+   "stelle": "Sonstiges",
+   "beleg": null,
+   "createdAt": 1609671600000,
+   "verrechnet": true,
+   "verrechnetAt": 1609671600000
+  },
+  {
+   "id": "alt20210214-1",
+   "date": "2021-02-14",
+   "amount": 93.9,
+   "text": "Streusalz, Schneeschaufeln",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1613300400000,
+   "verrechnet": true,
+   "verrechnetAt": 1613300400000
+  },
+  {
+   "id": "alt20210214-2",
+   "date": "2021-02-14",
+   "amount": 36.9,
+   "text": "Ersatzlampe Einfahrt, Test Neonröhre (LED)",
+   "stelle": "Jumbo",
+   "beleg": null,
+   "createdAt": 1613300400000,
+   "verrechnet": true,
+   "verrechnetAt": 1613300400000
+  },
+  {
+   "id": "alt20210321-1",
+   "date": "2021-03-21",
+   "amount": 429.0,
+   "text": "Kärcher K7 COMPACT",
+   "stelle": "Jumbo",
+   "beleg": null,
+   "createdAt": 1616324400000,
+   "verrechnet": true,
+   "verrechnetAt": 1616324400000
+  },
+  {
+   "id": "alt20210321-2",
+   "date": "2021-03-21",
+   "amount": 8.0,
+   "text": "Lichtschalter Gang (leider kein Beleg mehr)",
+   "stelle": "Sonstiges",
+   "beleg": null,
+   "createdAt": 1616324400000,
+   "verrechnet": true,
+   "verrechnetAt": 1616324400000
+  },
+  {
+   "id": "alt20210601-1",
+   "date": "2021-06-01",
+   "amount": 26.0,
+   "text": "Birchmeier Spritze",
+   "stelle": "Brokante",
+   "beleg": null,
+   "createdAt": 1622545200000,
+   "verrechnet": true,
+   "verrechnetAt": 1622545200000
+  },
+  {
+   "id": "alt20210601-2",
+   "date": "2021-06-01",
+   "amount": 13.9,
+   "text": "FloraSelf Rasensamen 1.2kg (leider kein Beleg mehr)",
+   "stelle": "Hornbach",
+   "beleg": null,
+   "createdAt": 1622545200000,
+   "verrechnet": true,
+   "verrechnetAt": 1622545200000
+  },
+  {
+   "id": "alt20210601-3",
+   "date": "2021-06-01",
+   "amount": 16.95,
+   "text": "Gesal Rasen-Rep mix 1.2kg (leider kein Beleg mehr)",
+   "stelle": "Hornbach",
+   "beleg": null,
+   "createdAt": 1622545200000,
+   "verrechnet": true,
+   "verrechnetAt": 1622545200000
+  },
+  {
+   "id": "alt20210601-4",
+   "date": "2021-06-01",
+   "amount": 34.9,
+   "text": "Unkrautmittel",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1622545200000,
+   "verrechnet": true,
+   "verrechnetAt": 1622545200000
+  },
+  {
+   "id": "alt20210815-1",
+   "date": "2021-07-14",
+   "amount": 8.95,
+   "text": "Rasenunkraut",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1629025200000,
+   "verrechnet": true,
+   "verrechnetAt": 1629025200000
+  },
+  {
+   "id": "alt20210815-2",
+   "date": "2021-08-12",
+   "amount": 104.8,
+   "text": "Blumen etc.",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1629025200000,
+   "verrechnet": true,
+   "verrechnetAt": 1629025200000
+  },
+  {
+   "id": "alt20210815-3",
+   "date": "2021-08-02",
+   "amount": 18.9,
+   "text": "Abflammgerät",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1629025200000,
+   "verrechnet": true,
+   "verrechnetAt": 1629025200000
+  },
+  {
+   "id": "alt20210815-4",
+   "date": "2021-07-12",
+   "amount": 29.8,
+   "text": "Kehrichtmarken",
+   "stelle": "Haag Zuchwil",
+   "beleg": null,
+   "createdAt": 1629025200000,
+   "verrechnet": true,
+   "verrechnetAt": 1629025200000
+  },
+  {
+   "id": "alt20210815-5",
+   "date": "2021-07-17",
+   "amount": 87.0,
+   "text": "Verpflegung Tiefgaragenreinigung",
+   "stelle": "Arena Holzofen Pizza",
+   "beleg": null,
+   "createdAt": 1629025200000,
+   "verrechnet": true,
+   "verrechnetAt": 1629025200000
+  },
+  {
+   "id": "alt20210815-6",
+   "date": "2021-06-10",
+   "amount": 15.08,
+   "text": "Benzin",
+   "stelle": "Avia",
+   "beleg": null,
+   "createdAt": 1629025200000,
+   "verrechnet": true,
+   "verrechnetAt": 1629025200000
+  },
+  {
+   "id": "alt20210815-7",
+   "date": "2021-06-10",
+   "amount": 15.07,
+   "text": "Benzin",
+   "stelle": "Avia",
+   "beleg": null,
+   "createdAt": 1629025200000,
+   "verrechnet": true,
+   "verrechnetAt": 1629025200000
+  },
+  {
+   "id": "alt20210815-8",
+   "date": "2021-08-15",
+   "amount": 100.0,
+   "text": "Gutschein (Entschädigung Putzmaschine)",
+   "stelle": "Migros",
+   "beleg": null,
+   "createdAt": 1629025200000,
+   "verrechnet": true,
+   "verrechnetAt": 1629025200000
+  },
+  {
+   "id": "alt20211013-1",
+   "date": "2021-10-13",
+   "amount": 36.15,
+   "text": "Setzholz, Lampen Tiefgarage Einfahrt",
+   "stelle": "Jumbo",
+   "beleg": null,
+   "createdAt": 1634122800000,
+   "verrechnet": true,
+   "verrechnetAt": 1634122800000
+  },
+  {
+   "id": "alt20211013-2",
+   "date": "2021-10-13",
+   "amount": 28.0,
+   "text": "Netzteil Heckenschere",
+   "stelle": "Migros",
+   "beleg": null,
+   "createdAt": 1634122800000,
+   "verrechnet": true,
+   "verrechnetAt": 1634122800000
+  },
+  {
+   "id": "alt20211013-3",
+   "date": "2021-10-13",
+   "amount": 10.0,
+   "text": "Tulpenzwiebeln (leider kein Beleg)",
+   "stelle": "Lidl",
+   "beleg": null,
+   "createdAt": 1634122800000,
+   "verrechnet": true,
+   "verrechnetAt": 1634122800000
+  },
+  {
+   "id": "alt20220211-1",
+   "date": "2022-02-11",
+   "amount": 56.55,
+   "text": "Weihnachtsdeko (Jumbo Solothurn)",
+   "stelle": "Jumbo",
+   "beleg": null,
+   "createdAt": 1644577200000,
+   "verrechnet": true,
+   "verrechnetAt": 1644577200000
+  },
+  {
+   "id": "alt20220211-2",
+   "date": "2022-02-11",
+   "amount": 29.95,
+   "text": "Weihnachtsdeko (Conforama Solothurn)",
+   "stelle": "Conforama",
+   "beleg": null,
+   "createdAt": 1644577200000,
+   "verrechnet": true,
+   "verrechnetAt": 1644577200000
+  },
+  {
+   "id": "alt20220211-3",
+   "date": "2022-02-11",
+   "amount": 26.3,
+   "text": "Benzin für Geräte",
+   "stelle": "Ruedi Rüssel",
+   "beleg": null,
+   "createdAt": 1644577200000,
+   "verrechnet": true,
+   "verrechnetAt": 1644577200000
+  },
+  {
+   "id": "alt20220211-4",
+   "date": "2022-02-11",
+   "amount": 142.0,
+   "text": "Laubsauger + Benzin",
+   "stelle": "Bau und Hobby",
+   "beleg": null,
+   "createdAt": 1644577200000,
+   "verrechnet": true,
+   "verrechnetAt": 1644577200000
+  },
+  {
+   "id": "alt20220501-1",
+   "date": "2022-03-12",
+   "amount": 47.9,
+   "text": "Einkauf",
+   "stelle": "Bau und Hobby",
+   "beleg": null,
+   "createdAt": 1651402800000,
+   "verrechnet": true,
+   "verrechnetAt": 1651402800000
+  },
+  {
+   "id": "alt20220501-2",
+   "date": "2022-03-19",
+   "amount": 118.8,
+   "text": "Einkauf",
+   "stelle": "Bau und Hobby",
+   "beleg": null,
+   "createdAt": 1651402800000,
+   "verrechnet": true,
+   "verrechnetAt": 1651402800000
+  },
+  {
+   "id": "alt20220501-3",
+   "date": "2022-04-21",
+   "amount": 88.4,
+   "text": "Einkauf",
+   "stelle": "Bau und Hobby",
+   "beleg": null,
+   "createdAt": 1651402800000,
+   "verrechnet": true,
+   "verrechnetAt": 1651402800000
+  },
+  {
+   "id": "alt20221116-1",
+   "date": "2022-11-16",
+   "amount": 65.55,
+   "text": "Wäschedraht, Drahtspanner, Erde, Hacken",
+   "stelle": "Bau und Hobby",
+   "beleg": null,
+   "createdAt": 1668596400000,
+   "verrechnet": true,
+   "verrechnetAt": 1668596400000
+  },
+  {
+   "id": "alt20221116-2",
+   "date": "2022-11-16",
+   "amount": 28.0,
+   "text": "Benzin für Geräte",
+   "stelle": "Gustoil",
+   "beleg": null,
+   "createdAt": 1668596400000,
+   "verrechnet": true,
+   "verrechnetAt": 1668596400000
+  },
+  {
+   "id": "alt20231012-1",
+   "date": "2023-10-12",
+   "amount": 14.7,
+   "text": "Gebührensäcke 60l",
+   "stelle": "Migros",
+   "beleg": null,
+   "createdAt": 1697108400000,
+   "verrechnet": true,
+   "verrechnetAt": 1697108400000
+  },
+  {
+   "id": "alt20231012-2",
+   "date": "2023-10-12",
+   "amount": 14.7,
+   "text": "Gartenwerkzeug",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1697108400000,
+   "verrechnet": true,
+   "verrechnetAt": 1697108400000
+  },
+  {
+   "id": "alt20231012-3",
+   "date": "2023-10-12",
+   "amount": 34.95,
+   "text": "Rindermulch/Rosenstock",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1697108400000,
+   "verrechnet": true,
+   "verrechnetAt": 1697108400000
+  },
+  {
+   "id": "alt20231012-4",
+   "date": "2023-10-12",
+   "amount": 25.5,
+   "text": "Rasenkantensteine",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1697108400000,
+   "verrechnet": true,
+   "verrechnetAt": 1697108400000
+  },
+  {
+   "id": "alt20231012-5",
+   "date": "2023-10-12",
+   "amount": 18.5,
+   "text": "Gitterleuchte (Abgang Tiefgarage)",
+   "stelle": "Jumbo",
+   "beleg": null,
+   "createdAt": 1697108400000,
+   "verrechnet": true,
+   "verrechnetAt": 1697108400000
+  },
+  {
+   "id": "alt20231012-6",
+   "date": "2023-10-12",
+   "amount": 44.68,
+   "text": "Benzin für Geräte",
+   "stelle": "Avia",
+   "beleg": null,
+   "createdAt": 1697108400000,
+   "verrechnet": true,
+   "verrechnetAt": 1697108400000
+  },
+  {
+   "id": "alt20240101-1",
+   "date": "2024-01-01",
+   "amount": 7.5,
+   "text": "Tesa Powerstrips",
+   "stelle": "Jumbo",
+   "beleg": null,
+   "createdAt": 1704106800000,
+   "verrechnet": true,
+   "verrechnetAt": 1704106800000
+  },
+  {
+   "id": "alt20241003-1",
+   "date": "2024-09-12",
+   "amount": 36.51,
+   "text": "Beleg vom 12.09.2024",
+   "stelle": "Avia",
+   "beleg": null,
+   "createdAt": 1727953200000,
+   "verrechnet": true,
+   "verrechnetAt": 1727953200000
+  },
+  {
+   "id": "alt20241003-2",
+   "date": "2024-05-10",
+   "amount": 34.3,
+   "text": "Beleg vom 10.05.2024",
+   "stelle": "Jumbo",
+   "beleg": null,
+   "createdAt": 1727953200000,
+   "verrechnet": true,
+   "verrechnetAt": 1727953200000
+  },
+  {
+   "id": "alt20241003-3",
+   "date": "2024-10-03",
+   "amount": 27.37,
+   "text": "Kehrichtmarken für Andelkovic (7x 20er à Fr. 2.65 / 6x 10er à Fr. 1.47)",
+   "stelle": "Sonstiges",
+   "beleg": null,
+   "createdAt": 1727953200000,
+   "verrechnet": true,
+   "verrechnetAt": 1727953200000
+  },
+  {
+   "id": "alt20241225-1",
+   "date": "2024-12-25",
+   "amount": 100.0,
+   "text": "Gutschein 100.- für Putzmaschinengebrauch",
+   "stelle": "Migros",
+   "beleg": null,
+   "createdAt": 1735124400000,
+   "verrechnet": true,
+   "verrechnetAt": 1735124400000
+  },
+  {
+   "id": "alt20241225-2",
+   "date": "2024-12-25",
+   "amount": 9.5,
+   "text": "Haken für Regal Abwartraum Tiefgarage",
+   "stelle": "Jumbo",
+   "beleg": null,
+   "createdAt": 1735124400000,
+   "verrechnet": true,
+   "verrechnetAt": 1735124400000
+  },
+  {
+   "id": "alt20251014-1",
+   "date": "2025-10-14",
+   "amount": 20.84,
+   "text": "Benzin",
+   "stelle": "Gustoil",
+   "beleg": null,
+   "createdAt": 1760439600000,
+   "verrechnet": true,
+   "verrechnetAt": 1760439600000
+  },
+  {
+   "id": "alt20251014-2",
+   "date": "2025-10-14",
+   "amount": 52.85,
+   "text": "Holzschnitzel, Rasenerde, Rasensamen",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1760439600000,
+   "verrechnet": true,
+   "verrechnetAt": 1760439600000
+  },
+  {
+   "id": "alt20251014-3",
+   "date": "2025-10-14",
+   "amount": 19.95,
+   "text": "Miscanthus Strictus",
+   "stelle": "Hornbach",
+   "beleg": null,
+   "createdAt": 1760439600000,
+   "verrechnet": true,
+   "verrechnetAt": 1760439600000
+  },
+  {
+   "id": "alt20251014-4",
+   "date": "2025-10-14",
+   "amount": 139.7,
+   "text": "Solarlampen",
+   "stelle": "Galaxus",
+   "beleg": null,
+   "createdAt": 1760439600000,
+   "verrechnet": true,
+   "verrechnetAt": 1760439600000
+  },
+  {
+   "id": "alt20261108-1",
+   "date": "2026-11-08",
+   "amount": 59.88,
+   "text": "Benzin",
+   "stelle": "Ruedi Rüssel",
+   "beleg": null,
+   "createdAt": 1794135600000,
+   "verrechnet": true,
+   "verrechnetAt": 1794135600000
+  },
+  {
+   "id": "alt20261108-2",
+   "date": "2026-11-08",
+   "amount": 5.9,
+   "text": "2x Kehrgarnitur",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1794135600000,
+   "verrechnet": true,
+   "verrechnetAt": 1794135600000
+  },
+  {
+   "id": "alt20261108-3",
+   "date": "2026-11-08",
+   "amount": 17.95,
+   "text": "Rasensprenger",
+   "stelle": "Landi",
+   "beleg": null,
+   "createdAt": 1794135600000,
+   "verrechnet": true,
+   "verrechnetAt": 1794135600000
+  }
+ ]
+}
