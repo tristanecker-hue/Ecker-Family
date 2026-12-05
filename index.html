@@ -1831,7 +1831,7 @@
         <summary style="cursor:pointer;font-weight:700;">📁 Spesenabrechnung erledigt (<span id="abrCount">0</span>)</summary>
         <div id="abrList" style="margin-top:8px;"></div>
         <button class="switch-btn" id="btnBackupAbr" style="margin-top:10px;width:100%;" onclick="backupSpesenFiles('abr')">💾 Sichern</button>
-        <button class="switch-btn" style="margin-top:8px;width:100%;" onclick="importAbrechnungen()">📥 Alte Abrechnungen einlesen (17)</button>
+        <button class="switch-btn" style="margin-top:8px;width:100%;" onclick="importAbrechnungen()">📥 Alte Abrechnungen mit Belegen einlesen (17)</button>
         <button class="switch-btn" style="margin-top:8px;width:100%;" onclick="document.getElementById('abrOrig').click()">📎 Original-PDFs (mit Belegen) zuordnen</button>
         <input type="file" id="abrOrig" accept="application/pdf" multiple class="hidden" onchange="attachOriginalPdfs()">
         <div class="set-note">Speichert alle exportierten Abrechnungen als PDF, z. B. in OneDrive.</div>
@@ -7076,8 +7076,9 @@
     const have = new Set(abrechnungen.map(r => r.id + '|' + isoOfTs(r.createdAt) + '|' + r.total));
     const haveDay = new Set(abrechnungen.map(r => isoOfTs(r.createdAt) + '|' + r.total));
     const neu = abrs.filter(r => !have.has(r.id + '|' + isoOfTs(r.createdAt) + '|' + r.total) && !haveDay.has(isoOfTs(r.createdAt) + '|' + r.total));
-    if (!neu.length) { showToast('Alle Abrechnungen sind schon vorhanden'); return; }
-    if (!confirm(neu.length + ' Abrechnung(en) einlesen?')) return;
+    const missingPdf = () => abrechnungen.filter(r => /^alt\d{8}$/.test(r.id) && !r.origChunks);
+    if (!neu.length && !missingPdf().length) { showToast('Alles schon vorhanden'); return; }
+    if (neu.length && !confirm(neu.length + ' Abrechnung(en) mit Belegen einlesen? Das dauert etwa eine Minute.')) return;
     const ids = new Set(neu.flatMap(r => r.items.map(i => i.id)));
     const spNeu = spes.filter(x => ids.has(x.id) && !spesen.some(v => v.id === x.id));
     try {
@@ -7102,7 +7103,19 @@
       }
     } catch (e) { showToast('Einlesen fehlgeschlagen – bitte Verbindung prüfen'); return; }
     renderSpesen(); renderAbrechnungen(); renderOel();
-    showToast(neu.length + ' Abrechnungen eingelesen');
+    // Original-PDFs (Abrechnung + angehängte Belege) vom Server holen und in der Cloud ablegen
+    let pdfOk = 0, pdfFail = 0;
+    for (const rec of missingPdf()) {
+      try {
+        showToast('Belege ' + (pdfOk + 1) + ' …');
+        const r = await fetch('abr-pdf/' + rec.id + '.pdf?v=' + APP_VERSION);
+        if (!r.ok) throw new Error('nf');
+        await storeOrigPdf(rec, await readFileAsDataURL(await r.blob()), abrFileBase(rec.createdAt) + '.pdf');
+        pdfOk++;
+      } catch (e) { pdfFail++; }
+    }
+    renderAbrechnungen();
+    showToast(neu.length + ' Abrechnungen eingelesen, ' + pdfOk + ' mit Belegen' + (pdfFail ? ' (' + pdfFail + ' ohne)' : ''));
   }
 
   let abrechnungen = [];
@@ -7123,7 +7136,7 @@
       : list.map(r => `
           <div class="todo-item">
             <div class="todo-body">
-              <div class="todo-text">${escapeHtml(new Date(r.createdAt).toLocaleDateString('de-CH'))} · ${r.items.length} Beleg${r.items.length === 1 ? '' : 'e'}${r.origChunks ? ' 📎' : ''}</div>
+              <div class="todo-text"${r.origChunks ? ` style="cursor:pointer;" onclick="openBeleg('abr:${r.id}')"` : ''}>${escapeHtml(new Date(r.createdAt).toLocaleDateString('de-CH'))} · ${r.items.length} Beleg${r.items.length === 1 ? '' : 'e'}${r.origChunks ? ' 📎' : ''}</div>
               <div class="todo-meta">${chf(r.total)} · ${r.liter >= 0 ? 'Heizöl ' + escapeHtml(String(r.liter)) + ' Liter' : 'kein Heizölstand'}</div>
             </div>
             ${r.origChunks ? `<button class="switch-btn" onclick="openBeleg('abr:${r.id}')">📎 Belege</button>` : ''}
@@ -7193,6 +7206,17 @@
   }
 
   // Original-PDF (inkl. angehängter Belege) einer Abrechnung: in Stücken à 600 KB gespeichert
+  async function storeOrigPdf(rec, url, name) {
+    const CH = 600000, n = Math.ceil(url.length / CH);
+    for (let i = 0; i < n; i++) {
+      const part = url.slice(i * CH, (i + 1) * CH);
+      if (cloudEnabled) await withTimeout(cloudApi.saveAbrChunk(rec.id, i, part), 30000);
+      else localStorage.setItem('ef-abrpdf-' + userKey(currentUser) + '-' + rec.id + '-' + i, part);
+    }
+    rec.origChunks = n; rec.origName = name;
+    if (cloudEnabled) await withTimeout(cloudApi.saveAbrechnung(rec));
+    else localStorage.setItem('ef-abr-' + userKey(currentUser), JSON.stringify(abrechnungen));
+  }
   async function attachOriginalPdfs() {
     const inp = document.getElementById('abrOrig'), files = [...inp.files];
     inp.value = '';
@@ -7204,15 +7228,7 @@
       if (!rec) { skip.push(f.name.slice(0, 24)); continue; }
       try {
         showToast('Speichere ' + (ok + 1) + '/' + files.length + ' …');
-        const url = await readFileAsDataURL(f), CH = 600000, n = Math.ceil(url.length / CH);
-        for (let i = 0; i < n; i++) {
-          const part = url.slice(i * CH, (i + 1) * CH);
-          if (cloudEnabled) await withTimeout(cloudApi.saveAbrChunk(rec.id, i, part), 30000);
-          else localStorage.setItem('ef-abrpdf-' + userKey(currentUser) + '-' + rec.id + '-' + i, part);
-        }
-        rec.origChunks = n; rec.origName = f.name;
-        if (cloudEnabled) await withTimeout(cloudApi.saveAbrechnung(rec));
-        else localStorage.setItem('ef-abr-' + userKey(currentUser), JSON.stringify(abrechnungen));
+        await storeOrigPdf(rec, await readFileAsDataURL(f), f.name);
         ok++;
       } catch (e) { skip.push(f.name.slice(0, 24)); }
     }
@@ -9503,7 +9519,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.111';
+  const APP_VERSION = '2.112';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
