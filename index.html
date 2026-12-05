@@ -1831,6 +1831,8 @@
         <summary style="cursor:pointer;font-weight:700;">📁 Spesenabrechnung erledigt (<span id="abrCount">0</span>)</summary>
         <div id="abrList" style="margin-top:8px;"></div>
         <button class="switch-btn" id="btnBackupAbr" style="margin-top:10px;width:100%;" onclick="backupSpesenFiles('abr')">💾 Sichern</button>
+        <button class="switch-btn" style="margin-top:8px;width:100%;" onclick="document.getElementById('abrImport').click()">📥 Alte Abrechnungen einlesen</button>
+        <input type="file" id="abrImport" accept="application/json,.json" class="hidden" onchange="importAbrechnungen()">
         <div class="set-note">Speichert alle exportierten Abrechnungen als PDF, z. B. in OneDrive.</div>
       </details>
     </div>
@@ -6790,7 +6792,7 @@
     ws.getCell(`F${saldoRow}`).value = { formula: `SUM(F${firstItem}:F${lastItem})`, result: data.items.reduce((s, x) => s + x.amount, 0) };
     ws.mergeCells(`C${oelRow}:D${oelRow}`);
     ws.getCell(`C${oelRow}`).value = data.date ? new Date(data.date) : { formula: 'TODAY()', result: new Date() };
-    ws.getCell(`F${oelRow}`).value = Number(data.liter);
+    ws.getCell(`F${oelRow}`).value = Number(data.liter) >= 0 ? Number(data.liter) : null;
     ws.getCell(`F${nameRow}`).value = data.name;
 
     // Kopfdaten
@@ -6901,7 +6903,7 @@
     y -= 28;
     text('Am:', L, 10);
     text(new Date(data.date || Date.now()).toLocaleDateString('de-CH'), L + 100, 10);
-    const lit = Number(data.liter).toLocaleString('de-CH', { maximumFractionDigits: 0 }).replace(/[’']/g, "'");
+    const lit = Number(data.liter) >= 0 ? Number(data.liter).toLocaleString('de-CH', { maximumFractionDigits: 0 }).replace(/[’']/g, "'") : '-';
     text(lit, AMT + 20, 10.5, bold); text('Liter', AMT + 20 + bold.widthOfTextAtSize(lit, 10.5) + 4, 10);
     line(L, RIGHT, y - 4);
     y -= 44;
@@ -7053,6 +7055,49 @@
 
   // ---------- Ordner «Spesenabrechnung erledigt» ----------
 
+  // Alte, bereits vergütete Abrechnungen aus einer JSON-Datei einlesen (Abrechnung + Belegzeilen als verrechnet)
+  async function importAbrechnungen() {
+    const inp = document.getElementById('abrImport'), f = inp.files[0];
+    inp.value = '';
+    if (!f) return;
+    let data;
+    try { data = JSON.parse(await f.text()); } catch (e) { showToast('Datei nicht lesbar'); return; }
+    const abrs = Array.isArray(data.abrechnungen) ? data.abrechnungen : [];
+    const spes = Array.isArray(data.spesen) ? data.spesen : [];
+    const ok = r => r && r.id && r.createdAt && Array.isArray(r.items) && typeof r.total === 'number';
+    if (!abrs.length || !abrs.every(ok)) { showToast('Das ist keine gültige Abrechnungs-Datei'); return; }
+    const have = new Set(abrechnungen.map(r => r.id + '|' + isoOfTs(r.createdAt) + '|' + r.total));
+    const haveDay = new Set(abrechnungen.map(r => isoOfTs(r.createdAt) + '|' + r.total));
+    const neu = abrs.filter(r => !have.has(r.id + '|' + isoOfTs(r.createdAt) + '|' + r.total) && !haveDay.has(isoOfTs(r.createdAt) + '|' + r.total));
+    if (!neu.length) { showToast('Alle Abrechnungen sind schon vorhanden'); return; }
+    if (!confirm(neu.length + ' Abrechnung(en) einlesen?')) return;
+    const ids = new Set(neu.flatMap(r => r.items.map(i => i.id)));
+    const spNeu = spes.filter(x => ids.has(x.id) && !spesen.some(v => v.id === x.id));
+    try {
+      for (const r of neu) {
+        if (cloudEnabled) await withTimeout(cloudApi.saveAbrechnung(r));
+        abrechnungen.push(r);
+      }
+      for (const x of spNeu) {
+        if (cloudEnabled) await withTimeout(cloudApi.addSpese(x));
+        spesen.push(x);
+      }
+      const names = [...new Set(spNeu.map(x => x.stelle).filter(Boolean))].filter(n => !stellen.some(v => v.toLowerCase() === n.toLowerCase()));
+      if (names.length) {
+        const next = [...stellen.filter(n => n !== 'Sonstiges'), ...names, 'Sonstiges'];
+        if (cloudEnabled) await withTimeout(cloudApi.saveStellen(next));
+        else localStorage.setItem('ef-stellen-' + userKey(currentUser), JSON.stringify(next));
+        stellen = next;
+      }
+      if (!cloudEnabled) {
+        persistSpesenLocal();
+        localStorage.setItem('ef-abr-' + userKey(currentUser), JSON.stringify(abrechnungen));
+      }
+    } catch (e) { showToast('Einlesen fehlgeschlagen – bitte Verbindung prüfen'); return; }
+    renderSpesen(); renderAbrechnungen(); renderOel();
+    showToast(neu.length + ' Abrechnungen eingelesen');
+  }
+
   let abrechnungen = [];
 
   async function loadAbrechnungen() {
@@ -7072,7 +7117,7 @@
           <div class="todo-item">
             <div class="todo-body">
               <div class="todo-text">${escapeHtml(new Date(r.createdAt).toLocaleDateString('de-CH'))} · ${r.items.length} Beleg${r.items.length === 1 ? '' : 'e'}</div>
-              <div class="todo-meta">${chf(r.total)} · Heizöl ${escapeHtml(String(r.liter))} Liter</div>
+              <div class="todo-meta">${chf(r.total)} · ${r.liter >= 0 ? 'Heizöl ' + escapeHtml(String(r.liter)) + ' Liter' : 'kein Heizölstand'}</div>
             </div>
             <button class="switch-btn" onclick="downloadAbrechnung('${r.id}', 'pdf')">PDF</button>
             <button class="switch-btn" onclick="downloadAbrechnung('${r.id}', 'xlsx')">Excel</button>
@@ -9409,7 +9454,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.107';
+  const APP_VERSION = '2.108';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
