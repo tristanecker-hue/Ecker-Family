@@ -472,6 +472,7 @@
   .hq-prog { height:14px; border:2.5px solid #262319; border-radius:999px; background:#fff; overflow:hidden; margin:6px 0; } .hq-prog div { height:100%; background:linear-gradient(90deg,#7CD35C,#3fb27f); transition:width .4s; }
   .hq-count { font-size:14px; opacity:.7; margin-bottom:10px; }
   .hq-fig { margin:0 0 12px; text-align:center; background:#fff; border:3px solid #262319; border-radius:16px; padding:8px; } .hq-svg { width:100%; max-width:340px; height:auto; display:block; margin:0 auto 6px; }
+  .hq-fach { display:flex; gap:14px; align-items:center; width:100%; text-align:left; background:#fff; border:3px solid #262319; border-radius:18px; padding:14px; margin-bottom:12px; box-shadow:3px 3px 0 #262319; cursor:pointer; font:inherit; color:#262319; } .hq-fe { font-size:44px; } .hq-ft { flex:1; display:block; } .hq-ft b { display:block; font-size:22px; } .hq-ft small { display:block; opacity:.75; } .hq-ft .hq-prog { display:block; margin:8px 0 0; } .hq-ft .hq-prog span { display:block; height:100%; background:#4CAF50; border-radius:8px; }
   .hq-q { background:#FFE97A; border:3px solid #262319; border-radius:18px; padding:16px; margin-bottom:14px; box-shadow:3px 3px 0 #262319; color:#262319; } .hq-q small { display:block; opacity:.7; } .hq-q b { font-size:24px; line-height:1.2; }
   .hq-opts { display:flex; flex-direction:column; gap:10px; }
   .hq-opt { text-align:left; font:inherit; font-size:18px; padding:14px 16px; border:3px solid #262319; border-radius:16px; background:#fff; color:#262319; cursor:pointer; }
@@ -1863,7 +1864,7 @@
   <!-- Spiele -->
   <div id="hausiScreen" class="hidden">
     <div class="summary-header">
-      <button class="back-btn" onclick="if(hq){hausiMenu()}else{goHome()}">←</button>
+      <button class="back-btn" onclick="if(hq){hausiMenu()}else if(hqFach){hqFach=null;hausiMenu(true)}else{goHome()}">←</button>
       <div>
         <h1>Hausaufgaben</h1>
         <div class="sub" id="hausiSub"></div>
@@ -5275,7 +5276,7 @@
     const lab = rev || /\+$/.test(spec), nm = spec.replace(/[+!]$/, ''), i = nm.indexOf(':'), k = i < 0 ? nm : nm.slice(0, i), a = i < 0 ? '' : nm.slice(i + 1);
     try {
       return k === 'torso' ? fgTorso(a, lab) : k === 'arm' ? fgLimb('arm', a, lab) : k === 'leg' ? fgLimb('leg', a, lab) : k === 'buecken' ? fgBuecken(lab) : k === 'muskel' ? fgMuskel(a, lab) :
-        k === 'band' ? fgBand(a, lab) : k === 'gelenk' ? fgGelenk(a, lab) : k === 'atem' ? fgAtem(a, lab) : k === 'alveole' ? fgAlveole(lab) : k === 'luft' ? fgLuft(false, lab) : k === 'luft2' ? fgLuft(true, lab) : k === 'flow' ? fgFlow(a, lab) : '';
+        k === 'band' ? fgBand(a, lab) : k === 'gelenk' ? fgGelenk(a, lab) : k === 'atem' ? fgAtem(a, lab) : k === 'alveole' ? fgAlveole(lab) : k === 'luft' ? fgLuft(false, lab) : k === 'luft2' ? fgLuft(true, lab) : k === 'flow' ? fgFlow(a, lab) : k === 'zeit' ? fgZeit(a, lab) : k === 'passiv' ? fgPassiv(lab) : '';
     } catch (e) { return ''; }
   }
   // Bild-Zuordnung: pro Lernziel ein Bild je Frage (Reihenfolge wie Fragen); '+' = mit Beschriftung, '!' = erst nach der Antwort
@@ -5302,12 +5303,115 @@
   // Misch-Tests: Abschnitt (kt2x) und ganzes Kapitel (kall)
   HAUSI_SECS.forEach(x => { HAUSI_QUIZ['kt' + x.n.replace('.', '')] = { t: 'Abschnitt-Test ' + x.n, h: 'Abschnitt-Test ' + x.n, e: '🎲', k: 1, q: x.ids.flatMap(i => HAUSI_QUIZ[i].q) }; });
   HAUSI_QUIZ.kall = { t: 'Kapitel-Test', h: 'Kapitel 2 · Gesamttest', e: '🎓', k: 1, q: HAUSI_ORDER.flatMap(i => HAUSI_QUIZ[i].q) };
+  // ---------- Deutsch: Das Verb ----------
+  function fgZeit(hl, lab) {
+    const R = [['plusq', 'Plusquamperfekt', 'Ich hatte gespielt', '#C9B8E8'], ['praet', 'Präteritum', 'Ich spielte', '#AFC8F0'], ['perf', 'Perfekt', 'Ich habe gespielt', '#9FD8E0'], ['praes', 'Präsens', 'Ich spiele', '#B5E3A8'], ['futur', 'Futur I', 'Ich werde spielen', '#F7D28A']];
+    const all = !hl || hl === 'all';
+    let s = FG.arrow(16, 16, 16, 246, '#262319', 3) + FG.t(30, 12, 'früher', { s: 12 }) + FG.t(30, 256, 'später', { s: 12 });
+    R.forEach((r, i) => {
+      const y = 22 + i * 46, on = all || hl === r[0];
+      s += '<g opacity="' + (on ? 1 : 0.3) + '"><rect x="34" y="' + y + '" width="132" height="38" rx="10" fill="' + r[3] + '" stroke="#262319" stroke-width="' + (hl === r[0] ? 4 : 2.5) + '"/>' + FG.t(100, y + 24, r[1], { a: 'middle', b: 1, s: 15 }) + (lab ? FG.t(176, y + 24, r[2], { s: 15 }) : '') + '</g>';
+    });
+    return FG.svg('340 264', s);
+  }
+  function fgPassiv(lab) {
+    const B = (x, y, w, t, c) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="34" rx="9" fill="' + c + '" stroke="#262319" stroke-width="2.5"/>' + FG.t(x + w / 2, y + 22, t, { a: 'middle', b: 1, s: 14 });
+    const T = '#AFC8F0', V = '#F4A6A6', O = '#B5E3A8';
+    let s = FG.t(8, 22, 'AKTIV', { b: 1, s: 15 }) + B(8, 32, 84, 'Der Vater', T) + B(98, 32, 80, 'wäscht', V) + B(184, 32, 90, 'das Auto', O) +
+      FG.t(8, 140, 'PASSIV', { b: 1, s: 15 }) + B(8, 150, 84, 'Das Auto', O) + B(98, 150, 56, 'wird', V) + B(160, 150, 90, 'vom Vater', T) + B(256, 150, 80, 'gewaschen', V);
+    if (lab) s += FG.t(8, 90, 'blau = wer tut es? (Täter)', { s: 13, c: '#1E5BB8' }) + FG.t(8, 108, 'grün = was passiert damit?', { s: 13, c: '#2E7D32' }) + FG.t(8, 206, 'Passiv: werden + Partizip II', { s: 14, b: 1, c: '#B3261E' }) + FG.t(8, 226, 'Der Täter steht mit «von» (oder fehlt).', { s: 13 });
+    return FG.svg('345 236', s);
+  }
+  const DQ = (id, e, h, t, m, fi, q) => ({ t, h, e, k: 1, m, fi, q });
+  Object.assign(HAUSI_QUIZ, {
+    d1: DQ('d1', '🔎', '1 · Verben erkennen', 'Ich kann Verben in Sätzen finden und markieren.',
+      'Verben sagen, was jemand tut oder was geschieht (spielen, laufen, sein, haben). Man kann sie verändern: ich spiele, du spielst, wir spielten. Zu einem Verb gehören auch Hilfsverben (haben, sein, werden) und Teile wie «aufgeräumt» oder «schwimmen».', '', [
+        ['Was drücken Verben aus?', 'Tätigkeiten, Vorgänge und Zustände', ['Nur Namen von Dingen', 'Nur Eigenschaften wie «gross»'], 'Verben (Tunwörter) sagen, was jemand tut, was geschieht oder in welchem Zustand etwas ist.'],
+        ['Woran erkennst du ein Verb sicher?', 'Man kann es verändern: ich spiele, du spielst, wir spielten', ['Es steht immer am Satzanfang', 'Es wird immer grossgeschrieben'], 'Verben lassen sich konjugieren, also nach Person und Zeit verändern.'],
+        ['Welches Wort ist das Verb? «Der kleine Hund spielt im Garten.»', 'spielt', ['Hund', 'kleine'], '«spielt» sagt, was der Hund tut.'],
+        ['Welche Wörter sind Verben? «Wir haben gestern einen Film geschaut.»', 'haben und geschaut', ['gestern und Film', 'Wir und haben'], '«haben» (Hilfsverb) und «geschaut» (Partizip) bilden zusammen die Verbform.'],
+        ['Welches Wort ist das Verb? «Öffne bitte das Fenster!»', 'Öffne', ['bitte', 'Fenster'], 'Auch Befehle enthalten ein Verb (Befehlsform).'],
+        ['Welche Wörter sind Verben? «Die Kinder werden morgen schwimmen gehen.»', 'werden, schwimmen und gehen', ['Kinder und morgen', 'werden und gehen'], 'Das Futur besteht aus «werden» + Infinitiv. Hier stehen sogar zwei Infinitive: schwimmen gehen.'],
+        ['Welche Wörter sind Verben? «Meine Schwester hatte ihr Zimmer aufgeräumt.»', 'hatte und aufgeräumt', ['Schwester und Zimmer', 'hatte und Zimmer'], '«hatte» + «aufgeräumt» ist das Plusquamperfekt.'],
+        ['Welches Wort ist das Verb? «Lauf schneller!»', 'Lauf', ['schneller', 'Lauf und schneller'], '«schneller» ist ein Adjektiv, «Lauf» die Befehlsform von laufen.'],
+        ['Welches Wort ist das Verb? «Der Lehrer erklärt die schwierige Aufgabe.»', 'erklärt', ['Lehrer', 'schwierige'], '«schwierige» ist ein Adjektiv, «Aufgabe» ein Nomen.'],
+        ['Welches Wort ist das Verb? «Seid bitte leise!»', 'Seid', ['leise', 'bitte'], '«Seid» ist die Befehlsform von «sein». «leise» ist ein Adjektiv.']
+      ]),
+    d2: DQ('d2', '⏱️', '2 · Zeitformen erkennen', 'Ich kenne die fünf Zeitformen (Plusquamperfekt, Präteritum, Perfekt, Präsens und Futur) und kann sie in Sätzen erkennen und bestimmen.',
+      'Präsens: ich spiele · Präteritum: ich spielte · Perfekt: ich habe gespielt · Plusquamperfekt: ich hatte gespielt · Futur I: ich werde spielen. Perfekt = haben/sein + Partizip II. Plusquamperfekt = hatte/war + Partizip II. Futur I = werden + Infinitiv.', 'zeit:all+', [
+        ['Wie heissen die fünf Zeitformen?', 'Plusquamperfekt, Präteritum, Perfekt, Präsens, Futur I', ['Präsens, Vergangenheit, Zukunft', 'Präsens, Perfekt, Passiv, Futur, Aktiv'], 'Von früher nach später: Plusquamperfekt, Präteritum/Perfekt, Präsens, Futur I.'],
+        ['Wie wird das Perfekt gebildet?', 'haben oder sein + Partizip II', ['werden + Infinitiv', 'hatte oder war + Partizip II'], 'Beispiel: «Ich habe gelesen», «Er ist gerannt».'],
+        ['Wie wird das Plusquamperfekt gebildet?', 'hatte oder war + Partizip II', ['haben oder sein + Partizip II', 'werden + Infinitiv'], 'Beispiel: «Ich hatte gelesen». Es ist die Vorvergangenheit.'],
+        ['Wie wird das Futur I gebildet?', 'werden + Infinitiv', ['haben + Partizip II', 'Verb in der Grundform allein'], 'Beispiel: «Ich werde lesen».'],
+        ['In welcher Zeitform steht: «Ich esse einen Apfel.»?', 'Präsens', ['Perfekt', 'Futur I'], 'Gegenwart, einfache Verbform.'],
+        ['In welcher Zeitform steht: «Sie hat ihre Hausaufgaben erledigt.»?', 'Perfekt', ['Plusquamperfekt', 'Präteritum'], '«hat» (Gegenwart) + «erledigt» (Partizip II) = Perfekt.'],
+        ['In welcher Zeitform steht: «Wir gingen gestern ins Kino.»?', 'Präteritum', ['Perfekt', 'Plusquamperfekt'], '«gingen» ist eine einfache Vergangenheitsform.'],
+        ['In welcher Zeitform steht: «Er wird bald nach Hause kommen.»?', 'Futur I', ['Präsens', 'Perfekt'], '«wird» + Infinitiv «kommen».'],
+        ['In welcher Zeitform steht: «Die Kinder hatten draussen gespielt.»?', 'Plusquamperfekt', ['Perfekt', 'Präteritum'], '«hatten» (Vergangenheit) + «gespielt» = Plusquamperfekt.'],
+        ['In welcher Zeitform steht: «Meine Mutter kocht das Abendessen.»?', 'Präsens', ['Präteritum', 'Futur I'], '«kocht» ist die Gegenwart.'],
+        ['In welcher Zeitform steht: «Ich habe ein Buch gelesen.»?', 'Perfekt', ['Präteritum', 'Plusquamperfekt'], '«habe» (Gegenwart) + «gelesen».'],
+        ['In welcher Zeitform steht: «Ihr werdet die Prüfung bestehen.»?', 'Futur I', ['Präsens', 'Plusquamperfekt'], '«werdet» + Infinitiv «bestehen».']
+      ]),
+    d3: DQ('d3', '🔄', '3 · Zeitformen umformen', 'Ich kann Sätze von einer Zeitform in eine andere umformen.',
+      'Präteritum: spielte · Perfekt: habe/hat gespielt · Plusquamperfekt: hatte/war gespielt · Futur I: werde spielen · Präsens: spielt. Bei «rennen», «gehen», «kommen» heisst es im Perfekt/Plusquamperfekt «ist/war» (sein), z. B. «Der Hund war gerannt».', 'zeit:all+', [
+        ['«Ich spiele Fussball.» im Präteritum:', 'Ich spielte Fussball.', ['Ich habe Fussball gespielt.', 'Ich werde Fussball spielen.'], 'Präteritum: spielen → spielte.'],
+        ['«Sie kauft ein Fahrrad.» im Perfekt:', 'Sie hat ein Fahrrad gekauft.', ['Sie kaufte ein Fahrrad.', 'Sie hatte ein Fahrrad gekauft.'], 'Perfekt: hat + Partizip II (gekauft).'],
+        ['«Wir besuchen unsere Grosseltern.» im Plusquamperfekt:', 'Wir hatten unsere Grosseltern besucht.', ['Wir haben unsere Grosseltern besucht.', 'Wir besuchten unsere Grosseltern.'], 'Plusquamperfekt: hatten + Partizip II.'],
+        ['«Er liest ein spannendes Buch.» im Futur I:', 'Er wird ein spannendes Buch lesen.', ['Er hat ein spannendes Buch gelesen.', 'Er las ein spannendes Buch.'], 'Futur I: wird + Infinitiv.'],
+        ['«Die Kinder malen ein Bild.» im Präteritum:', 'Die Kinder malten ein Bild.', ['Die Kinder haben ein Bild gemalt.', 'Die Kinder werden ein Bild malen.'], 'malen → malten.'],
+        ['«Meine Schwester singt ein Lied.» im Perfekt:', 'Meine Schwester hat ein Lied gesungen.', ['Meine Schwester sang ein Lied.', 'Meine Schwester hatte ein Lied gesungen.'], 'singen → hat gesungen.'],
+        ['«Der Hund rennt durch den Garten.» im Plusquamperfekt:', 'Der Hund war durch den Garten gerannt.', ['Der Hund hatte durch den Garten gerannt.', 'Der Hund rannte durch den Garten.'], 'rennen bildet die Vergangenheit mit «sein»: war gerannt.'],
+        ['«Ich mache meine Hausaufgaben.» im Futur I:', 'Ich werde meine Hausaufgaben machen.', ['Ich habe meine Hausaufgaben gemacht.', 'Ich machte meine Hausaufgaben.'], 'werde + Infinitiv.'],
+        ['«Wir essen einen Kuchen.» im Präteritum:', 'Wir assen einen Kuchen.', ['Wir haben einen Kuchen gegessen.', 'Wir essten einen Kuchen.'], 'essen ist unregelmässig: ass, assen.'],
+        ['«Der Vater repariert das Auto.» im Perfekt:', 'Der Vater hat das Auto repariert.', ['Der Vater reparierte das Auto.', 'Der Vater wird das Auto reparieren.'], 'hat + repariert.'],
+        ['«Ich hatte meine Tasche gepackt.» im Perfekt:', 'Ich habe meine Tasche gepackt.', ['Ich packte meine Tasche.', 'Ich werde meine Tasche packen.'], 'hatte → habe (Plusquamperfekt → Perfekt).'],
+        ['«Sie wird einen Brief schreiben.» im Präsens:', 'Sie schreibt einen Brief.', ['Sie schrieb einen Brief.', 'Sie hat einen Brief geschrieben.'], 'Präsens: einfache Verbform.'],
+        ['«Wir spielten im Park.» im Plusquamperfekt:', 'Wir hatten im Park gespielt.', ['Wir haben im Park gespielt.', 'Wir werden im Park spielen.'], 'hatten + gespielt.'],
+        ['«Er hat einen Kuchen gebacken.» im Futur I:', 'Er wird einen Kuchen backen.', ['Er backte einen Kuchen.', 'Er hatte einen Kuchen gebacken.'], 'wird + Infinitiv (backen).'],
+        ['«Die Mutter kocht eine Suppe.» im Präteritum:', 'Die Mutter kochte eine Suppe.', ['Die Mutter hat eine Suppe gekocht.', 'Die Mutter wird eine Suppe kochen.'], 'kochen → kochte.'],
+        ['«Ihr hattet viel gelernt.» im Perfekt:', 'Ihr habt viel gelernt.', ['Ihr lerntet viel.', 'Ihr werdet viel lernen.'], 'hattet → habt.'],
+        ['«Der Junge rannte nach Hause.» im Präsens:', 'Der Junge rennt nach Hause.', ['Der Junge ist nach Hause gerannt.', 'Der Junge wird nach Hause rennen.'], 'rannte → rennt.'],
+        ['«Ich werde ein Buch lesen.» im Perfekt:', 'Ich habe ein Buch gelesen.', ['Ich las ein Buch.', 'Ich hatte ein Buch gelesen.'], 'Futur → Perfekt: habe + gelesen.']
+      ]),
+    d4: DQ('d4', '👀', '4 · Aktiv und Passiv erkennen', 'Ich kann erkennen, ob ein Satz im Aktiv oder im Passiv steht.',
+      'Aktiv: Der Täter tut etwas («Der Vater wäscht das Auto»). Passiv: Es wird betont, was mit etwas geschieht («Das Auto wird gewaschen»). Passiv = werden + Partizip II. Der Täter kann mit «von» genannt werden oder fehlen.', 'passiv+', [
+        ['Wie wird das Passiv gebildet?', 'werden + Partizip II', ['haben + Partizip II', 'werden + Infinitiv'], '«werden + Infinitiv» wäre Futur I, «werden + Partizip II» ist Passiv.'],
+        ['Was steht im Aktiv im Mittelpunkt?', 'Wer etwas tut', ['Nur der Gegenstand, ohne Täter', 'Die Zeitform'], 'Im Aktiv ist der Täter das Subjekt.'],
+        ['Aktiv oder Passiv? «Der Vater wäscht das Auto.»', 'Aktiv', ['Passiv', 'Futur'], 'Der Vater (Täter) ist das Subjekt.'],
+        ['Aktiv oder Passiv? «Das Fenster wird geöffnet.»', 'Passiv', ['Aktiv', 'Futur'], 'wird + geöffnet = Passiv. (Kein Futur: es fehlt der Infinitiv.)'],
+        ['Aktiv oder Passiv? «Die Lehrerin korrigiert die Prüfung.»', 'Aktiv', ['Passiv', 'Futur'], 'Die Lehrerin tut etwas.'],
+        ['Aktiv oder Passiv? «Der Brief wird geschrieben.»', 'Passiv', ['Aktiv', 'Futur'], 'wird + geschrieben.'],
+        ['Aktiv oder Passiv? «Der Hund jagt die Katze.»', 'Aktiv', ['Passiv', 'Futur'], 'Der Hund (Täter) jagt.'],
+        ['Aktiv oder Passiv? «Die Strasse wird repariert.»', 'Passiv', ['Aktiv', 'Futur'], 'wird + repariert.'],
+        ['Aktiv oder Passiv? «Die Kinder bauen einen Schneemann.»', 'Aktiv', ['Passiv', 'Futur'], 'Die Kinder (Täter) bauen.'],
+        ['Aktiv oder Passiv? «Das Essen wird gekocht.»', 'Passiv', ['Aktiv', 'Futur'], 'wird + gekocht.']
+      ]),
+    d5: DQ('d5', '🔁', '5 · Aktiv und Passiv umformen', 'Ich kann Sätze vom Aktiv ins Passiv und vom Passiv ins Aktiv umformen.',
+      'Aktiv → Passiv: Das Objekt wird Subjekt, das Verb wird «werden + Partizip II», der Täter kommt mit «von». «Der Junge wirft den Ball» → «Der Ball wird vom Jungen geworfen». Passiv → Aktiv: umgekehrt.', 'passiv+', [
+        ['Was passiert beim Umformen ins Passiv mit dem Täter (Subjekt des Aktivsatzes)?', 'Er steht danach mit «von» (oder fällt weg)', ['Er bleibt Subjekt am Satzanfang', 'Er wird zum Verb'], '«Der Junge wirft den Ball» → «Der Ball wird vom Jungen geworfen».'],
+        ['«Der Junge wirft den Ball.» im Passiv:', 'Der Ball wird vom Jungen geworfen.', ['Der Ball wirft den Jungen.', 'Der Junge wird den Ball geworfen.'], 'Ball = neues Subjekt, «wird … geworfen».'],
+        ['«Die Mutter backt einen Kuchen.» im Passiv:', 'Ein Kuchen wird von der Mutter gebacken.', ['Die Mutter wird einen Kuchen gebacken.', 'Ein Kuchen backt die Mutter.'], 'Kuchen = neues Subjekt.'],
+        ['«Der Lehrer erklärt die Aufgabe.» im Passiv:', 'Die Aufgabe wird vom Lehrer erklärt.', ['Der Lehrer wird die Aufgabe erklärt.', 'Die Aufgabe erklärt den Lehrer.'], '«wird … erklärt» + «vom Lehrer».'],
+        ['«Lisa putzt das Fenster.» im Passiv:', 'Das Fenster wird von Lisa geputzt.', ['Lisa wird das Fenster geputzt.', 'Das Fenster putzt Lisa.'], '«wird … geputzt» + «von Lisa».'],
+        ['«Das Fahrrad wird vom Vater repariert.» im Aktiv:', 'Der Vater repariert das Fahrrad.', ['Das Fahrrad repariert den Vater.', 'Der Vater wird das Fahrrad repariert.'], 'Der Täter wird wieder Subjekt, das Verb steht einfach.'],
+        ['«Der Brief wird von Anna geschrieben.» im Aktiv:', 'Anna schreibt den Brief.', ['Der Brief schreibt Anna.', 'Anna wird den Brief geschrieben.'], 'Anna = Täter = Subjekt.'],
+        ['«Die Katze wird vom Hund gejagt.» im Aktiv:', 'Der Hund jagt die Katze.', ['Die Katze jagt den Hund.', 'Der Hund wird die Katze gejagt.'], 'Der Hund tut etwas.'],
+        ['«Das Zimmer wird von den Kindern aufgeräumt.» im Aktiv:', 'Die Kinder räumen das Zimmer auf.', ['Die Kinder werden das Zimmer aufgeräumt.', 'Das Zimmer räumt die Kinder auf.'], '«aufräumen» trennt sich: «räumen … auf».']
+      ])
+  });
+  const DEU_SECS = [{ n: 'D', t: 'Das Verb', ids: ['d1', 'd2', 'd3', 'd4', 'd5'] }];
+  HAUSI_QUIZ.dall = { t: 'Verb-Test', h: 'Deutsch · Gesamttest Verb', e: '🎓', k: 1, q: DEU_SECS[0].ids.flatMap(i => HAUSI_QUIZ[i].q) };
+  const HAUSI_FACH = [
+    { id: 'bio', e: '🧬', n: 'Biologie', t: 'Kapitel 2 · Den Körper analysieren', secs: HAUSI_SECS, all: 'kall' },
+    { id: 'deu', e: '📖', n: 'Deutsch', t: 'Das Verb · Redewendungen (Archiv)', secs: DEU_SECS, all: 'dall' }
+  ];
+  let hqFach = null;
   let hq = null;
   const hqKey = id => 'ef-hausi-' + userKey(currentUser) + '-' + id;
   function hqBest(id) { try { return JSON.parse(localStorage.getItem(hqKey(id)) || 'null'); } catch (e) { return null; } }
   function openHausi() {
     if (!currentUser) return; hideAllScreens(); refreshNavs();
-    document.getElementById('hausiScreen').classList.remove('hidden'); window.scrollTo(0, 0); hausiMenu();
+    hqFach = null; document.getElementById('hausiScreen').classList.remove('hidden'); window.scrollTo(0, 0); hausiMenu();
     hausiReload();
   }
   function hausiReload() {
@@ -5333,21 +5437,33 @@
   }
   function hausiMenu(noReload) {
     hq = null; if (!noReload && document.getElementById('hausiBody').innerHTML) hausiReload();
-    document.getElementById('hausiSub').textContent = 'Kapitel 2 üben 💪';
-    const all = HAUSI_ORDER.map(hqStat), sure = all.filter(x => x.c === 'z3').length, nq = HAUSI_QUIZ.kall.q.length;
-    let h = '<div class="hq-kap"><div class="hq-kt">📘 Kapitel 2 · Den Körper analysieren</div><div class="hq-ks">' + sure + ' von ' + HAUSI_ORDER.length + ' Lernzielen sicher</div><div class="hq-prog"><div style="width:' + Math.round(sure / HAUSI_ORDER.length * 100) + '%"></div></div><button class="hq-mix" onclick="hausiStart(\'kall\')">🎓 Gesamttest · ' + nq + ' Fragen gemischt</button></div>';
-    HAUSI_SECS.forEach(x => {
-      const st = x.ids.map(hqStat), ok = st.filter(y => y.c === 'z3').length, tid = 'kt' + x.n.replace('.', ''), ts = hqStat(tid);
-      h += '<div class="hq-sec"><div class="hq-sh"><b>' + x.n + ' ' + escapeHtml(x.t) + '</b><small>' + ok + ' / ' + x.ids.length + ' sicher</small></div>' +
+    if (!hqFach) return hausiFaecher();
+    const f = HAUSI_FACH.find(x => x.id === hqFach), ids = f.secs.flatMap(x => x.ids);
+    document.getElementById('hausiSub').textContent = f.e + ' ' + f.n;
+    const all = ids.map(hqStat), sure = all.filter(x => x.c === 'z3').length, nq = HAUSI_QUIZ[f.all].q.length;
+    let h = '<div class="hq-kap"><div class="hq-kt">' + f.e + ' ' + escapeHtml(f.n) + ' · ' + escapeHtml(f.f || f.t.split(' · ')[0]) + '</div><div class="hq-ks">' + sure + ' von ' + ids.length + ' Lernzielen sicher</div><div class="hq-prog"><div style="width:' + Math.round(sure / ids.length * 100) + '%"></div></div><button class="hq-mix" onclick="hausiStart(\'' + f.all + '\')">🎓 Gesamttest · ' + nq + ' Fragen gemischt</button></div>';
+    f.secs.forEach(x => {
+      const st = x.ids.map(hqStat), ok = st.filter(y => y.c === 'z3').length, tid = 'kt' + x.n.replace('.', ''), ts = HAUSI_QUIZ[tid] ? hqStat(tid) : null;
+      h += '<div class="hq-sec"><div class="hq-sh"><b>' + (x.n.length > 1 ? x.n + ' ' : '') + escapeHtml(x.t) + '</b><small>' + ok + ' / ' + x.ids.length + ' sicher</small></div>' +
         x.ids.map((id, i) => { const z = HAUSI_QUIZ[id], y = st[i]; return '<button class="hq-lz ' + y.c + '" onclick="hausiIntro(\'' + id + '\')"><span class="hq-lze">' + y.e + '</span><span class="hq-lzt"><b>' + escapeHtml(z.t) + '</b><small>' + z.q.length + ' Fragen · ' + (y.b >= 0 ? 'Beste Runde ' + y.b + ' von ' + y.n + ' · ' : '') + y.t + '</small></span></button>'; }).join('') +
-        '<button class="hq-mix s" onclick="hausiStart(\'' + tid + '\')">🎲 Abschnitt-Test ' + x.n + ' · ' + HAUSI_QUIZ[tid].q.length + ' Fragen' + (ts.b >= 0 ? ' · Beste ' + ts.b : '') + '</button></div>';
+        (ts ? '<button class="hq-mix s" onclick="hausiStart(\'' + tid + '\')">🎲 Abschnitt-Test ' + x.n + ' · ' + HAUSI_QUIZ[tid].q.length + ' Fragen' + (ts.b >= 0 ? ' · Beste ' + ts.b : '') + '</button>' : '') + '</div>';
     });
+    if (f.id === 'deu') {
     const arch = Object.keys(HAUSI_QUIZ).filter(id => !HAUSI_QUIZ[id].k);
     h += '<details class="hq-arch"' + (hqOpen.arch ? ' open' : '') + ' ontoggle="hqOpen.arch=this.open"><summary>🗄️ Archiv · alte Hausaufgaben (Redewendungen)</summary>' + arch.map(id => {
       const z = HAUSI_QUIZ[id];
       return '<div class="hq-card"><span class="hq-emo">' + z.e + '</span><span class="hq-txt"><b>' + escapeHtml(z.t) + '</b><small>' + z.q.length + ' Redewendungen · ' + escapeHtml(z.s) + '</small><span class="hq-modes"><button onclick="hausiStart(\'' + id + '\')">Redewendung → Bedeutung</button><button onclick="hausiStart(\'' + id + '\',null,true)">Bedeutung → Redewendung</button></span></span></div>' + hqBoard(id, false) + hqBoard(id, true);
     }).join('') + '</details>';
+    }
     document.getElementById('hausiBody').innerHTML = h;
+  }
+  function hausiFach(id) { hqFach = id; hausiMenu(true); window.scrollTo(0, 0); }
+  function hausiFaecher() {
+    document.getElementById('hausiSub').textContent = 'Hausaufgaben nach Fächern 📚';
+    document.getElementById('hausiBody').innerHTML = HAUSI_FACH.map(f => {
+      const ids = f.secs.flatMap(x => x.ids), sure = ids.map(hqStat).filter(x => x.c === 'z3').length, nq = HAUSI_QUIZ[f.all].q.length;
+      return '<button class="hq-fach" onclick="hausiFach(\'' + f.id + '\')"><span class="hq-fe">' + f.e + '</span><span class="hq-ft"><b>' + escapeHtml(f.n) + '</b><small>' + escapeHtml(f.t) + '</small><small>' + ids.length + ' Lernziele · ' + nq + ' Fragen · ' + sure + ' sicher</small><span class="hq-prog"><span style="width:' + Math.round(sure / ids.length * 100) + '%"></span></span></span></button>';
+    }).join('');
   }
   function hausiIntro(id) {
     const z = HAUSI_QUIZ[id], y = hqStat(id);
@@ -5404,7 +5520,7 @@
     else if (!hq.partial) { neu = saveScore('hausi-' + id + (hq.rev ? '-r' : ''), ok, true); const b = hqBest(id + (hq.rev ? '-r' : '')); if (!b || ok / n > b.ok / b.n) try { localStorage.setItem(hqKey(id + (hq.rev ? '-r' : '')), JSON.stringify({ ok, n })); } catch (e) {} }
     const msg = pc === 100 ? '🏆 Perfekt!' : pc >= 75 ? '🎉 Sehr gut!' : pc >= 50 ? '👍 Gut gemacht!' : '💪 Übung macht den Meister!';
     const wr = hq.wrong.slice(); hq.ended = true; hausiReload();
-    const nxt = zk ? HAUSI_ORDER[HAUSI_ORDER.indexOf(id) + 1] : null, y = zk && !hq.partial ? hqStat(id) : null;
+    const lst = HAUSI_FACH.map(f => f.secs.flatMap(x => x.ids)).find(l => l.includes(id)), nxt = zk && lst ? lst[lst.indexOf(id) + 1] : null, y = zk && !hq.partial ? hqStat(id) : null;
     document.getElementById('hausiBody').innerHTML = '<div class="hq-end"><div class="hq-big">' + msg + '</div><div class="hq-score">' + ok + ' von ' + n + ' richtig</div>' + (neu ? '<div>🎖️ Neue persönliche Bestleistung!</div>' : '') + (y ? '<div class="hq-ist">Dein Stand: ' + y.e + ' ' + y.t + '</div>' : '') + '<div class="hq-prog"><div style="width:' + pc + '%"></div></div>' +
       (wr.length ? '<div class="hq-wlist"><b>Das musst du noch üben:</b>' + wr.map(i => '<div><span>' + escapeHtml(HAUSI_QUIZ[id].q[i][0]) + '</span> → ' + escapeHtml(HAUSI_QUIZ[id].q[i][1]) + '</div>').join('') + '</div><button class="btn btn-primary" onclick="hausiStart(\'' + id + '\',[' + wr.join(',') + '],' + hq.rev + ')">Nur die falschen nochmal</button>' : '') +
       '<button class="btn" onclick="hausiStart(\'' + id + '\',null,' + hq.rev + ')">Nochmal von vorne</button>' + (nxt ? '<button class="btn btn-primary" onclick="hausiIntro(\'' + nxt + '\')">Nächstes Lernziel →</button>' : '') + '<button class="btn" onclick="hausiMenu()">Zur Übersicht</button>' + (zk ? '' : '<div id="hqEndBoard" style="text-align:left">' + (hq.partial ? '' : hqBoard(id, hq.rev)) + '</div>') + '</div>';
@@ -9800,7 +9916,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.116';
+  const APP_VERSION = '2.117';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
