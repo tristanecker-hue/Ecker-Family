@@ -5120,7 +5120,7 @@
       leber: { c: '#B5651D', n: 'Leber', d: 'M92 182 C92 170 150 170 172 180 C174 200 152 208 126 208 C102 208 92 198 92 182Z', a: [100, 192], side: 'L', y: 188 },
       magen: { c: '#F2A65A', n: 'Magen', d: 'M174 180 C196 172 212 190 202 208 C192 224 170 216 170 200Z', a: [200, 196], side: 'R', y: 196 },
       darm: { c: '#F0A8A8', n: 'Darm', d: 'M110 224 H190 C204 224 204 238 190 238 H110 C96 238 96 252 110 252 H190 C204 252 204 266 190 266 H112', a: [200, 258], side: 'R', y: 262, line: true },
-      herz: { c: '#E5392B', n: 'Herz', d: 'M152 126 C140 110 124 130 152 160 C180 130 164 110 152 126Z', a: [160, 138], side: 'R', y: 142 },
+      herz: { c: '#E5392B', n: 'Herz', d: 'M152 126 C140 110 124 130 152 160 C180 130 164 110 152 126Z', a: [176, 138], side: 'R', y: 142 },
       gehirn: { c: '#F4A6B8', n: 'Gehirn', d: 'M122 44 C120 20 180 20 178 44 C180 64 120 64 122 44Z M135 36 C142 30 148 40 156 32 C162 28 166 36 168 40 M132 48 C140 44 146 54 154 46 C160 42 166 50 170 48', a: [178, 40], side: 'R', y: 40 }
     };
     const order = ['nieren', 'lunge', 'leber', 'magen', 'darm', 'herz', 'gehirn'], all = !hl || hl === 'all';
@@ -5130,7 +5130,7 @@
       const o = O[k], on = all || hl === k;
       const col = on ? o.c : '#E4DFD0', st = on ? '#262319' : '#B9B3A3';
       if (o.line) return '<path d="' + o.d + '" fill="none" stroke="' + st + '" stroke-width="' + (on ? 16 : 12) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + o.d + '" fill="none" stroke="' + col + '" stroke-width="' + (on ? 11 : 8) + '" stroke-linecap="round" stroke-linejoin="round"/>';
-      return '<path d="' + o.d + '" fill="' + col + '" stroke="' + st + '" stroke-width="' + (on && !all ? 3.5 : 2) + '"' + (k === 'nieren' && !on ? ' stroke-dasharray="4 3"' : '') + '/>';
+      return '<path' + (k === 'herz' ? ' transform="translate(14 0)"' : '') + ' d="' + o.d + '" fill="' + col + '" stroke="' + st + '" stroke-width="' + (on && !all ? 3.5 : 2) + '"' + (k === 'nieren' && !on ? ' stroke-dasharray="4 3"' : '') + '/>';
     };
     order.forEach(k => { if (hl === k && k !== 'nieren') return; s += draw(k); });
     if (hl && hl !== 'all' && O[hl]) s += draw(hl);
@@ -9949,7 +9949,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.118';
+  const APP_VERSION = '2.119';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
