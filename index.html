@@ -8624,7 +8624,7 @@
   async function bdPhoto(inp) {
     const f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
     const url = URL.createObjectURL(f);
-    const r = await bdCropOpen(url, { aspect: 1, out: 200, circle: true });
+    const r = await bdCropOpen(url, { aspect: 1, out: 640, q: 0.85, circle: true });
     URL.revokeObjectURL(url);
     if (r && r.data) bdSetImg(r.data);
   }
@@ -9950,7 +9950,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.120';
+  const APP_VERSION = '2.121';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
