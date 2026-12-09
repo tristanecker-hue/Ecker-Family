@@ -9495,6 +9495,7 @@
     el.addEventListener('pointerup', e => { if (padPhX === null) return; const dx = e.clientX - padPhX; padPhX = null; if (Math.abs(dx) > 50) padPhotoGo(dx < 0 ? 1 : -1); });
     el.addEventListener('pointercancel', () => { padPhX = null; }); })();
   function padPop(what) {
+    if (what === 'bday') { const t = new Date(), today = padBd.filter(b => b.d === t.getDate() && b.m === t.getMonth() + 1); if (today.length) { bdPartyQ = today.slice(1); bdPartyShow(today[0]); return; } }
     let h = '';
     if (what.startsWith('t:')) h = padTodosHtml(true, what.slice(2)) || '<div class="pad-ok">Nichts offen</div>';
     else if (what.startsWith('z:')) {
@@ -9949,7 +9950,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.119';
+  const APP_VERSION = '2.120';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
