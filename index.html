@@ -2183,6 +2183,7 @@
       <div class="field" style="margin-top:8px;"><label for="wsDate">Datum (erster Termin)</label><input type="date" id="wsDate"></div>
       <div class="field"><label for="wsRep">Wiederholen</label><select id="wsRep" onchange="document.getElementById('wsUntilF').style.display=this.value==='0'?'none':''"><option value="0">einmalig</option><option value="7">jede Woche</option><option value="14">alle 2 Wochen</option><option value="28">alle 4 Wochen</option></select></div>
       <div class="field" id="wsUntilF" style="display:none;"><label for="wsUntil">Bis</label><input type="date" id="wsUntil"></div>
+      <div class="field"><label for="wsMulti">Oder mehrere Daten einfügen (z. B. 18.12.2026, 22.01.2027 …)</label><textarea id="wsMulti" rows="3" placeholder="Alle Daten der Liste hier einfügen. Gilt für die oben gewählte Art."></textarea></div>
       <button class="btn" onclick="wasteAdd()" style="margin:6px 0;">＋ Termin hinzufügen</button>
       <div id="wsList"></div>
       <button class="btn" onclick="wastePast()" style="margin-top:6px;">Vergangene löschen</button>
@@ -8482,8 +8483,16 @@
     wasteRender();
   }
   async function wasteAdd() {
+    const multi = (document.getElementById('wsMulti').value.match(/\d{1,2}\.\d{1,2}\.\d{4}/g) || []).map(x => { const q = x.split('.'); return q[2] + '-' + q[1].padStart(2, '0') + '-' + q[0].padStart(2, '0'); });
+    const nm0 = wasteType === 'sonst' ? document.getElementById('wsName').value.trim().slice(0, 30) : '';
+    if (multi.length) {
+      if (wasteType === 'sonst' && !nm0) { showToast('Bezeichnung eingeben'); return; }
+      const add = [...new Set(multi)].filter(iso => !wasteList.some(w => w.d === iso && w.t === wasteType && (w.n || '') === nm0)).map(iso => nm0 ? { d: iso, t: wasteType, n: nm0 } : { d: iso, t: wasteType });
+      wasteList = wasteList.concat(add); document.getElementById('wsMulti').value = '';
+      await wasteSave(add.length + ' Termine gespeichert'); return;
+    }
     const d = document.getElementById('wsDate').value, rep = Number(document.getElementById('wsRep').value) || 0, until = document.getElementById('wsUntil').value;
-    const nm = wasteType === 'sonst' ? document.getElementById('wsName').value.trim().slice(0, 30) : '';
+    const nm = nm0;
     if (!d) { showToast('Datum wählen'); return; }
     if (wasteType === 'sonst' && !nm) { showToast('Bezeichnung eingeben'); return; }
     if (rep && (!until || until < d)) { showToast('«Bis»-Datum wählen'); return; }
@@ -9950,7 +9959,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.121';
+  const APP_VERSION = '2.122';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
