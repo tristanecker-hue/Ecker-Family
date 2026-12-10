@@ -2185,6 +2185,7 @@
       <div class="field" id="wsUntilF" style="display:none;"><label for="wsUntil">Bis</label><input type="date" id="wsUntil"></div>
       <div class="field"><label for="wsMulti">Oder mehrere Daten einfügen (z. B. 18.12.2026, 22.01.2027 …)</label><textarea id="wsMulti" rows="3" placeholder="Alle Daten der Liste hier einfügen. Gilt für die oben gewählte Art."></textarea></div>
       <button class="btn" onclick="wasteAdd()" style="margin:6px 0;">＋ Termin hinzufügen</button>
+      <button class="btn" onclick="wasteSeed()" style="margin:6px 0;">📥 Karton + Papier 2026/27 eintragen (14 Termine)</button>
       <div id="wsList"></div>
       <button class="btn" onclick="wastePast()" style="margin-top:6px;">Vergangene löschen</button>
       </details>
@@ -8506,6 +8507,11 @@
     wasteList = wasteList.concat(out);
     await wasteSave(out.length === 1 ? 'Termin gespeichert' : out.length + ' Termine gespeichert');
   }
+  async function wasteSeed() {
+    const L = { karton: ['2026-12-18', '2027-01-22', '2027-03-05', '2027-04-23', '2027-06-04', '2027-08-13', '2027-09-24', '2027-11-19', '2027-12-24'], papier: ['2026-12-15', '2027-03-02', '2027-06-08', '2027-08-31', '2027-12-07'] }, add = [];
+    Object.keys(L).forEach(t => L[t].forEach(d => { if (!wasteList.some(w => w.d === d && w.t === t && !w.n)) add.push({ d, t }); }));
+    wasteList = wasteList.concat(add); await wasteSave(add.length + ' Termine eingetragen');
+  }
   async function wasteDel(d, t) { wasteList = wasteList.filter(w => !(w.d === d && w.t === t)); await wasteSave('Gelöscht'); }
   async function wastePast() { const today = isoDate(new Date()); wasteList = wasteList.filter(w => w.d >= today); await wasteSave('Vergangene gelöscht'); }
   async function bdSettings() {
@@ -9959,7 +9965,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.122';
+  const APP_VERSION = '2.123';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
