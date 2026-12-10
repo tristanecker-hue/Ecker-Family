@@ -2185,7 +2185,7 @@
       <div class="field" id="wsUntilF" style="display:none;"><label for="wsUntil">Bis</label><input type="date" id="wsUntil"></div>
       <div class="field"><label for="wsMulti">Oder mehrere Daten einfügen (z. B. 18.12.2026, 22.01.2027 …)</label><textarea id="wsMulti" rows="3" placeholder="Alle Daten der Liste hier einfügen. Gilt für die oben gewählte Art."></textarea></div>
       <button class="btn" onclick="wasteAdd()" style="margin:6px 0;">＋ Termin hinzufügen</button>
-      <button class="btn" onclick="wasteSeed()" style="margin:6px 0;">📥 Karton + Papier 2026/27 eintragen (14 Termine)</button>
+      <button class="btn" onclick="wasteSeed()" style="margin:6px 0;">📥 Karton, Papier + Grünabfuhr 2026/27 eintragen (37 Termine)</button>
       <div id="wsList"></div>
       <button class="btn" onclick="wastePast()" style="margin-top:6px;">Vergangene löschen</button>
       </details>
@@ -8508,7 +8508,7 @@
     await wasteSave(out.length === 1 ? 'Termin gespeichert' : out.length + ' Termine gespeichert');
   }
   async function wasteSeed() {
-    const L = { karton: ['2026-12-18', '2027-01-22', '2027-03-05', '2027-04-23', '2027-06-04', '2027-08-13', '2027-09-24', '2027-11-19', '2027-12-24'], papier: ['2026-12-15', '2027-03-02', '2027-06-08', '2027-08-31', '2027-12-07'] }, add = [];
+    const L = { karton: ['2026-12-18', '2027-01-22', '2027-03-05', '2027-04-23', '2027-06-04', '2027-08-13', '2027-09-24', '2027-11-19', '2027-12-24'], papier: ['2026-12-15', '2027-03-02', '2027-06-08', '2027-08-31', '2027-12-07'], gruen: ['2027-01-20', '2027-02-03', '2027-02-17', '2027-03-03', '2027-03-17', '2027-03-31', '2027-04-14', '2027-04-28', '2027-05-12', '2027-05-26', '2027-07-07', '2027-07-21', '2027-08-04', '2027-08-18', '2027-09-01', '2027-09-15', '2027-09-29', '2027-10-13', '2027-10-27', '2027-11-10', '2027-11-24', '2027-12-08', '2027-12-22'] }, add = [];
     Object.keys(L).forEach(t => L[t].forEach(d => { if (!wasteList.some(w => w.d === d && w.t === t && !w.n)) add.push({ d, t }); }));
     wasteList = wasteList.concat(add); await wasteSave(add.length + ' Termine eingetragen');
   }
@@ -9965,7 +9965,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.123';
+  const APP_VERSION = '2.124';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
