@@ -203,6 +203,12 @@ service cloud.firestore {
       allow write: if isFamily() && uname() == id;
     }
 
+    // Anwesenheit (zuletzt aktiv): jede Person schreibt nur sich selbst, nur Tristan und Claudia lesen
+    match /presence/{id} {
+      allow read: if isFamily() && uname() in ['tristan', 'claudia'];
+      allow write: if isFamily() && uname() == id;
+    }
+
     // Push-Adressen: jede Person verwaltet nur ihre eigenen Geräte (versendet wird serverseitig)
     match /pushTokens/{id} {
       allow read, write: if isFamily() && uname() == id;

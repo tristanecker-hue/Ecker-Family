@@ -2173,6 +2173,14 @@
       <div class="field"><label for="nmDim">Abdunkeln</label><select id="nmDim" onchange="nmSave()"><option value="0.7">Etwas</option><option value="0.85">Stark</option><option value="0.95">Fast schwarz</option></select></div>
       </details>
     </div>
+    <div class="card hidden" id="prCard">
+      <details>
+      <summary style="cursor:pointer;" class="card-title">👥 Wer ist online</summary>
+      <div class="set-note" style="margin-top:0;">Nur für Tristan und Claudia sichtbar. «Online» = in den letzten 4 Minuten aktiv, sonst zuletzt aktiv.</div>
+      <div id="prList"></div>
+      <button class="btn" onclick="presSettings()" style="margin-top:6px;">Aktualisieren</button>
+      </details>
+    </div>
     <div class="card hidden" id="wsCard">
       <details>
       <summary style="cursor:pointer;" class="card-title">🗑️ Abfuhrtermine</summary>
@@ -3523,7 +3531,7 @@
     document.getElementById('settingsScreen').classList.remove('hidden');
     window.scrollTo(0, 0);
     document.getElementById('settingsAdmin').classList.toggle('hidden', !isAdmin());
-    renderThemes(); gcalRender(); pushRender(); odRender(); padRender(); fotoSettings(); bdSettings(); wasteSettings(); wxfxSettings(); seasonSettings();
+    renderThemes(); gcalRender(); pushRender(); odRender(); padRender(); fotoSettings(); bdSettings(); wasteSettings(); presSettings(); wxfxSettings(); seasonSettings();
     if (isAdmin()) renderSettings();
     applyAvatars();
   }
@@ -8628,6 +8636,33 @@
   const wasteTitle = w => (WASTE[w.t] || WASTE.sonst)[0] + ' ' + (w.n || (WASTE[w.t] || WASTE.sonst)[1]);
   const wasteNext = iso => { const q = iso.split('-').map(Number); return isoDate(new Date(q[0], q[1] - 1, q[2] + 1)); };
   const wasteEvents = () => wasteList.filter(w => w && /^\d{4}-\d{2}-\d{2}$/.test(w.d)).map(w => ({ a: true, s: w.d, e: wasteNext(w.d), t: wasteTitle(w) }));
+  // ---- Anwesenheit (wer war wann online): jeder schreibt nur sich selbst, nur Eltern lesen ----
+  let presLast = 0;
+  function presBeat(force) {
+    if (!cloudEnabled || !currentUser || document.visibilityState !== 'visible' || document.body.classList.contains('pad-mode')) return;
+    if (!force && Date.now() - presLast < 110000) return;
+    presLast = Date.now();
+    const ua = navigator.userAgent, dev = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iPod/i.test(ua) ? 'iPhone/iPad' : 'PC';
+    kvMerge('presence', userKey(currentUser), { at: Date.now(), dev, ver: APP_VERSION }).catch(() => {});
+  }
+  setInterval(() => presBeat(false), 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') presBeat(false); });
+  setTimeout(() => presBeat(true), 4000);
+  function presText(at) {
+    if (!at) return 'noch nie gesehen';
+    const d = new Date(at), n = new Date(), mins = Math.round((n - d) / 60000), hm = d.toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' });
+    if (mins < 4) return '🟢 gerade online';
+    if (isoDate(d) === isoDate(n)) return 'zuletzt aktiv heute ' + hm + ' (vor ' + (mins < 60 ? mins + ' Min.' : Math.floor(mins / 60) + ' Std.') + ')';
+    if (isoDate(d) === isoDate(new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1))) return 'zuletzt aktiv gestern ' + hm;
+    return 'zuletzt aktiv ' + d.toLocaleDateString('de-CH', { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' ' + hm;
+  }
+  async function presSettings() {
+    const c = document.getElementById('prCard'); if (!c) return;
+    const ok = cloudEnabled && isParentU(); c.classList.toggle('hidden', !ok); if (!ok) return;
+    const keys = Object.keys(ACCOUNTS).filter(k => k !== 'pad'), rows = [];
+    for (const k of keys) { let d = null; try { d = await kvGet('presence', k); } catch (e) { d = 'err'; } rows.push([k, d]); }
+    document.getElementById('prList').innerHTML = rows.map(([k, d]) => `<div class="set-row"><span>${escapeHtml(ACCOUNTS[k] || k)}</span><span style="text-align:right;">${d === 'err' ? 'nicht lesbar (Regeln?)' : escapeHtml(presText(d && d.at)) + (d && d.at && d.dev ? '<br><small>' + escapeHtml(d.dev) + '</small>' : '')}</span></div>`).join('');
+  }
   async function wasteSettings() {
     const c = document.getElementById('wsCard'); if (!c) return;
     const ok = cloudEnabled && isParentU(); c.classList.toggle('hidden', !ok); if (!ok) return;
@@ -10127,7 +10162,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.126';
+  const APP_VERSION = '2.127';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
