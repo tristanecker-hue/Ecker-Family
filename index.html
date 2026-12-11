@@ -5278,7 +5278,7 @@
     const lab = rev || /\+$/.test(spec), nm = spec.replace(/[+!]$/, ''), i = nm.indexOf(':'), k = i < 0 ? nm : nm.slice(0, i), a = i < 0 ? '' : nm.slice(i + 1);
     try {
       return k === 'torso' ? fgTorso(a, lab) : k === 'arm' ? fgLimb('arm', a, lab) : k === 'leg' ? fgLimb('leg', a, lab) : k === 'buecken' ? fgBuecken(lab) : k === 'muskel' ? fgMuskel(a, lab) :
-        k === 'band' ? fgBand(a, lab) : k === 'gelenk' ? fgGelenk(a, lab) : k === 'atem' ? fgAtem(a, lab) : k === 'alveole' ? fgAlveole(lab) : k === 'luft' ? fgLuft(false, lab) : k === 'luft2' ? fgLuft(true, lab) : k === 'flow' ? fgFlow(a, lab) : k === 'stufen' ? fgStufen(a) : k === 'zeit' ? fgZeit(a, lab) : k === 'passiv' ? fgPassiv(lab) : '';
+        k === 'band' ? fgBand(a, lab) : k === 'gelenk' ? fgGelenk(a, lab) : k === 'atem' ? fgAtem(a, lab) : k === 'alveole' ? fgAlveole(lab) : k === 'luft' ? fgLuft(false, lab) : k === 'luft2' ? fgLuft(true, lab) : k === 'flow' ? fgFlow(a, lab) : k === 'stufen' ? fgStufen(a) : k === 'dia' ? (a === 'weg' ? fgWeg() : a === 'kolumbus' ? fgKol() : a === 'anden' ? fgAnden() : (GDIA[a] ? GDIA[a]() : '')) : k === 'time' ? (GTIME[a] ? GTIME[a]() : '') : k === 'zeit' ? fgZeit(a, lab) : k === 'passiv' ? fgPassiv(lab) : '';
     } catch (e) { return ''; }
   }
   // Bild-Zuordnung: pro Lernziel ein Bild je Frage (Reihenfolge wie Fragen); '+' = mit Beschriftung, '!' = erst nach der Antwort
@@ -5440,6 +5440,168 @@
   MAT_SECS.forEach(x => { HAUSI_QUIZ['kt' + x.n] = { t: 'Abschnitt-Test ' + x.n, h: 'Abschnitt-Test ' + x.n, e: '🎲', k: 1, q: x.ids.flatMap(i => HAUSI_QUIZ[i].q) }; });
   HAUSI_QUIZ.mall = { t: 'Mathe-Test', h: 'Mathematik · Gesamttest', e: '🎓', k: 1, q: MAT_SECS.flatMap(x => x.ids).flatMap(i => HAUSI_QUIZ[i].q) };
   HAUSI_FACH.push({ id: 'mat', e: '📐', n: 'Mathematik', f: 'Masse umwandeln', t: 'Masse umwandeln · Länge, Fläche, Volumen', secs: MAT_SECS, all: 'mall' });
+  // ---------- Geschichte: Prüfung Inhalte 01–07 ----------
+  function fgDia(W, H, nodes, edges) {
+    let s = '';
+    const C = n => [n[0] + n[2] / 2, n[1] + n[3] / 2];
+    (edges || []).forEach(e => {
+      const a = nodes[e[0]], b = nodes[e[1]], ca = C(a), cb = C(b), dx = cb[0] - ca[0], dy = cb[1] - ca[1], col = e[3] || '#262319';
+      let x1, y1, x2, y2;
+      if (Math.abs(dx) * a[3] > Math.abs(dy) * a[2]) { x1 = dx > 0 ? a[0] + a[2] : a[0]; y1 = ca[1]; x2 = dx > 0 ? b[0] : b[0] + b[2]; y2 = cb[1]; } else { x1 = ca[0]; y1 = dy > 0 ? a[1] + a[3] : a[1]; x2 = cb[0]; y2 = dy > 0 ? b[1] : b[1] + b[3]; }
+      s += FG.arrow(x1, y1, x2, y2, col, 3) + (e[2] ? FG.t((x1 + x2) / 2, (y1 + y2) / 2 - 5, e[2], { a: 'middle', s: 12, b: 1, c: col }) : '');
+    });
+    nodes.forEach(n => {
+      s += '<rect x="' + n[0] + '" y="' + n[1] + '" width="' + n[2] + '" height="' + n[3] + '" rx="12" fill="' + (n[6] || '#FFF3C4') + '" stroke="#262319" stroke-width="2.5"/>';
+      const ls = String(n[5]).split('|'), tot = (n[4] ? 30 : 0) + ls.length * 14, y0 = n[1] + (n[3] - tot) / 2;
+      if (n[4]) s += '<text x="' + (n[0] + n[2] / 2) + '" y="' + (y0 + 24) + '" font-size="22" text-anchor="middle">' + n[4] + '</text>';
+      ls.forEach((l, i) => { s += FG.t(n[0] + n[2] / 2, y0 + (n[4] ? 30 : 0) + 11 + i * 14, l, { a: 'middle', s: i ? 11 : 12, b: i === 0 }); });
+    });
+    return FG.svg(W + ' ' + H, s);
+  }
+  function fgTime(ev, a, b) {
+    let s = FG.ln(14, 100, 326, 100, '#262319', 4);
+    if (a) s += '<rect x="14" y="94" width="' + (a - 14) + '" height="12" fill="#D9C7A3"/><rect x="' + a + '" y="94" width="' + (326 - a) + '" height="12" fill="#9FD8E0"/>' + FG.t((14 + a) / 2, 124, 'Mittelalter', { a: 'middle', s: 12, b: 1 }) + FG.t((a + 326) / 2, 124, 'Neuzeit', { a: 'middle', s: 12, b: 1 });
+    ev.forEach((e, i) => { const up = i % 2 === 0, y = up ? 30 : 140;
+      s += FG.ln(e[0], 100, e[0], up ? 62 : 138, '#262319', 1.5) + '<circle cx="' + e[0] + '" cy="100" r="6" fill="#E5392B" stroke="#262319" stroke-width="2"/>' +
+        '<text x="' + e[0] + '" y="' + (up ? 50 : 160) + '" font-size="22" text-anchor="middle">' + e[1] + '</text>' + FG.t(e[0], up ? 28 : 178, e[2], { a: 'middle', s: 12, b: 1 }) + FG.t(e[0], up ? 14 : 194, e[3], { a: 'middle', s: 11 }); });
+    return FG.svg('340 204', s);
+  }
+  function fgWeg() {
+    let s = '<rect x="6" y="60" width="64" height="70" rx="12" fill="#B5E3A8" stroke="#262319" stroke-width="2.5"/>' + FG.t(38, 92, '🇪🇺', { a: 'middle', s: 22 }) + FG.t(38, 114, 'Europa', { a: 'middle', s: 12, b: 1 }) +
+      '<rect x="270" y="60" width="64" height="70" rx="12" fill="#F7D28A" stroke="#262319" stroke-width="2.5"/>' + FG.t(302, 92, '🌶️', { a: 'middle', s: 22 }) + FG.t(302, 114, 'Indien', { a: 'middle', s: 12, b: 1 }) +
+      '<path d="M120 112 C110 150 130 205 170 214 C200 218 214 190 196 160 C186 140 176 122 164 112Z" fill="#E8C4A0" stroke="#262319" stroke-width="2"/>' + FG.t(160, 172, 'Afrika', { a: 'middle', s: 12, b: 1 }) +
+      '<path d="M70 80 C120 30 220 30 270 80" fill="none" stroke="#B3261E" stroke-width="4" stroke-dasharray="8 5"/>' + FG.t(170, 18, 'Landweg: lang · Zölle · Zwischenhändler', { a: 'middle', s: 12, b: 1, c: '#B3261E' }) + '<circle cx="170" cy="40" r="8" fill="#E5392B" stroke="#262319" stroke-width="2"/>' + FG.t(170, 66, 'Konstantinopel 1453', { a: 'middle', s: 11 }) +
+      '<path d="M60 134 C80 200 110 240 150 242 C220 246 270 200 290 134" fill="none" stroke="#1E5BB8" stroke-width="4"/>' + FG.t(170, 262, 'Seeweg um Afrika: direkt, ohne Zwischenhändler', { a: 'middle', s: 12, b: 1, c: '#1E5BB8' });
+    return FG.svg('340 272', s);
+  }
+  function fgKol() {
+    let s = '<rect x="4" y="50" width="50" height="110" rx="14" fill="#B5E3A8" stroke="#262319" stroke-width="2.5"/>' + FG.t(29, 110, 'Europa', { a: 'middle', s: 12, b: 1 }) +
+      '<rect x="286" y="50" width="50" height="110" rx="14" fill="#F7D28A" stroke="#262319" stroke-width="2.5"/>' + FG.t(311, 100, 'Asien', { a: 'middle', s: 12, b: 1 }) + FG.t(311, 116, '(Indien)', { a: 'middle', s: 11 }) +
+      '<path d="M130 70 C150 60 170 80 165 110 C160 140 175 165 150 175 C130 180 120 150 124 120 C120 100 118 80 130 70Z" fill="#F4A6A6" stroke="#262319" stroke-width="2.5" stroke-dasharray="6 4"/>' + FG.t(145, 124, 'Amerika', { a: 'middle', s: 12, b: 1 }) + FG.t(145, 140, '(unbekannt!)', { a: 'middle', s: 11, c: '#B3261E' }) +
+      '<path d="M56 100 C120 20 230 20 284 100" fill="none" stroke="#1E5BB8" stroke-width="3.5" stroke-dasharray="8 5"/>' + FG.arrow(272, 66, 284, 98, '#1E5BB8', 3.5) + FG.t(170, 26, 'Kolumbus: Westroute nach «Indien»', { a: 'middle', s: 12, b: 1, c: '#1E5BB8' }) +
+      FG.t(170, 200, 'Toscanelli-Karte: Erde kleiner gerechnet,', { a: 'middle', s: 12 }) + FG.t(170, 216, 'Asien scheinbar nur ein kurzes Stück nach Westen', { a: 'middle', s: 12 });
+    return FG.svg('340 226', s);
+  }
+  function fgAnden() {
+    const Z = [['🌊', 'Küste', 'Baumwolle|Fische', '#9FD8E0', 28], ['🌽', 'Tal', 'Mais', '#F7D28A', 56], ['🥔', 'Hochland', 'Kartoffeln', '#C9A66B', 92], ['🦙', 'Weide', 'Lamas|Alpakas', '#B5E3A8', 130], ['❄️', 'Gipfel', 'Schnee', '#E6F0F8', 160]];
+    let s = '';
+    Z.forEach((z, i) => { const x = 8 + i * 65, h = z[4] + 56, y = 236 - h;
+      s += '<rect x="' + x + '" y="' + y + '" width="62" height="' + h + '" fill="' + z[3] + '" stroke="#262319" stroke-width="2.5"/><text x="' + (x + 31) + '" y="' + (y + 24) + '" font-size="22" text-anchor="middle">' + z[0] + '</text>' + FG.t(x + 31, y + 40, z[1], { a: 'middle', s: 12, b: 1 }) + z[2].split('|').map((l, j) => FG.t(x + 31, y + 54 + j * 13, l, { a: 'middle', s: 11 })).join(''); });
+    s += FG.t(170, 258, 'Jede Höhenstufe liefert andere Produkte →', { a: 'middle', s: 12, b: 1 }) + FG.t(170, 276, 'Ayllus mussten tauschen (Tauschhandel)', { a: 'middle', s: 12 });
+    return FG.svg('340 284', s);
+  }
+  const GDIA = {
+    renaissance: () => fgDia(340, 150, [[6, 8, 160, 134, '🇮🇹', 'Medici|Florenz|Bank + Kunst-Förderer|stellten Päpste', '#F4A6B8'], [174, 8, 160, 134, '🇩🇪', 'Fugger|Augsburg|Bergbau + Handel|Kredite an Kaiser', '#AFC8F0']]),
+    kette: () => fgDia(340, 120, [[4, 30, 58, 60, '🌶️', 'Indien|1×', '#B5E3A8'], [76, 30, 58, 60, '🧔', 'Händler|2×', '#FFF3C4'], [148, 30, 58, 60, '🧔', 'Händler|4×', '#FFF3C4'], [220, 30, 54, 60, '💰', 'Zoll|6×', '#F4A6A6'], [284, 30, 52, 60, '🏙️', 'Europa|8×', '#AFC8F0']], [[0, 1], [1, 2], [2, 3], [3, 4]]).replace('</svg>', FG.t(170, 112, 'Jeder Händler + jeder Zoll macht es teurer', { a: 'middle', s: 12, b: 1 }) + '</svg>'),
+    tech: () => fgDia(340, 150, [[6, 8, 160, 64, '🧭', 'Kompass|zeigt immer Norden', '#FFF3C4'], [174, 8, 160, 64, '⛵', 'Karavelle|wendig, segelt am Wind', '#B5E3A8'], [6, 82, 160, 64, '📏', 'Jakobstab|misst die Sonnenhöhe', '#AFC8F0'], [174, 82, 160, 64, '🗺️', 'Karten|zeigen Küsten, Wege', '#F7D28A']]),
+    portugal: () => fgDia(340, 120, [[6, 24, 90, 72, '⚓', 'Stützpunkt|Lager + Schutz', '#B5E3A8'], [124, 24, 90, 72, '📦', 'Schiffsladung|Pfeffer, Gewürze', '#FFF3C4'], [244, 24, 90, 72, '💰', 'Gewinn|Verkauf − Kosten', '#F7D28A']], [[0, 1], [1, 2]]).replace('</svg>', FG.t(170, 114, '💣 Kanonen sichern das Monopol (bewaffneter Handel)', { a: 'middle', s: 12, b: 1 }) + '</svg>'),
+    inka: () => fgDia(340, 190, [[100, 6, 140, 52, '👑', 'Sapa Inca (Herrscher)', '#F7D28A'], [100, 76, 140, 44, '', 'Beamte (verwalten)', '#FFF3C4'], [100, 138, 140, 44, '', 'Ayllus (Dörfer)', '#B5E3A8'], [4, 76, 78, 44, '🛣️', 'Strassen', '#AFC8F0'], [258, 76, 78, 44, '🗣️', 'Quechua', '#AFC8F0']], [[0, 1], [1, 2]]),
+    grund: () => fgDia(340, 262, [[100, 100, 140, 56, '🏛️', 'Untergang|des Inkareichs', '#F4A6A6'], [4, 6, 104, 64, '🦠', 'Pocken|', '#FFF3C4'], [118, 6, 104, 64, '⚔️', 'Erbfolgestreit|+ Bürgerkrieg', '#FFF3C4'], [232, 6, 104, 64, '🔫', 'Waffen|Pferde, Stahl', '#FFF3C4'], [14, 188, 148, 64, '🤝', 'Verbündete|der Spanier', '#FFF3C4'], [178, 188, 148, 64, '🛣️', 'gute Organisation|Herrscher fangen', '#FFF3C4']], [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0]]),
+    immun: () => fgDia(340, 220, [[2, 6, 104, 70, '🐄🐖', 'Europa|viele Nutztiere', '#B5E3A8'], [118, 6, 104, 70, '🦠', 'Krankheiten|(Pocken …)', '#FFF3C4'], [234, 6, 104, 70, '🛡️', 'Immunität|überlebt', '#B5E3A8'], [2, 124, 104, 70, '🦙', 'Amerika|wenige Nutztiere', '#F4A6A6'], [118, 124, 104, 70, '🚫', 'kaum solche|Krankheiten', '#FFF3C4'], [234, 124, 104, 70, '💀', 'keine Immunität|Millionen sterben', '#F4A6A6']], [[0, 1], [1, 2], [3, 4], [4, 5]]),
+    hochk: () => fgDia(340, 130, [[6, 12, 160, 106, '🏔️', 'Inka (Anden, Peru)|Hauptstadt Cusco|Strassen, Quipu|Terrassenfelder', '#F7D28A'], [174, 12, 160, 106, '🌋', 'Azteken (Mexiko)|Hauptstadt Tenochtitlan|auf einer Seeinsel|Pyramiden-Tempel', '#F4A6B8']])
+  };
+  const GTIME = {
+    neuzeit: () => fgTime([[48, '🏰', '1453', 'Konstantinopel'], [108, '⛵', '1492', 'Kolumbus'], [170, '🇵🇹', '1498', 'Vasco da Gama'], [238, '📜', '1517', 'Luther'], [300, '🦙', '1532', 'Inka-Eroberung']], 170, 0),
+    inka: () => fgTime([[40, '🦠', '~1527', 'Pocken'], [110, '⚔️', '1529–32', 'Bürgerkrieg'], [185, '🤝', '1532', 'Cajamarca'], [265, '⚰️', '1533', 'Atahualpa tot']], 0, 0)
+  };
+  const HG = (id, e, h, t, m, fi, q) => ({ t, h, e, k: 1, m, fi, q: q.map(x => [x[0], x[1], x[2], x[3] || '', x[4] || '']) });
+  Object.assign(HAUSI_QUIZ, {
+    g1: HG('g1', '🌍', '01 · Neue Welten, neue Zeiten', 'Ich kann erklären, warum man die Zeit um 1500 als Beginn der Neuzeit bezeichnet, die Veränderungen in Gesellschaft, Wissen, Karten und Glauben miteinander verbinden, begründen warum Fugger und Medici reich wurden und die Rosselli-Karte (1508) mit heute vergleichen.',
+      'Um 1500 ändert sich vieles gleichzeitig: Buchdruck, Entdeckung Amerikas (1492), neues Weltbild (Kopernikus), Reformation (1517), mächtige Bankiers und Kaufleute. Deshalb gilt ~1500 als Beginn der Neuzeit (nach dem Mittelalter).', 'time:neuzeit', [
+        ['Warum sagt man, dass um 1500 die Neuzeit beginnt?', 'Viele grosse Veränderungen geschahen fast gleichzeitig', ['Weil 1500 eine runde Zahl ist', 'Weil damals alle Könige abgesetzt wurden'], 'Entdeckungen, Buchdruck, neues Weltbild und Reformation veränderten die Welt in kurzer Zeit.', 'time:neuzeit'],
+        ['Welche Epoche kommt vor der Neuzeit?', 'Das Mittelalter', ['Die Steinzeit', 'Die Moderne'], 'Reihenfolge: Antike → Mittelalter → Neuzeit.', 'time:neuzeit'],
+        ['Welche Erfindung brachte um 1450 Wissen schnell zu vielen Menschen?', 'Der Buchdruck mit beweglichen Lettern (Gutenberg)', ['Die Dampfmaschine', 'Das Telefon'], 'Gedruckte Bücher und Flugblätter waren billig und verbreiteten Ideen rasch.'],
+        ['Wer stellte die Sonne ins Zentrum des Weltalls und veränderte so das Weltbild?', 'Nikolaus Kopernikus', ['Christoph Kolumbus', 'Johannes Gutenberg'], 'Nach Kopernikus dreht sich die Erde um die Sonne, nicht umgekehrt.'],
+        ['Was löste Martin Luther 1517 aus?', 'Die Reformation (Veränderung im Glauben)', ['Die Entdeckung Amerikas', 'Den Buchdruck'], 'Luther kritisierte die Kirche. Dadurch spaltete sich der Glaube in Europa.'],
+        ['Warum wurden Kaufmannsfamilien wie die Fugger und Medici um 1500 so reich?', 'Durch Handel, Bank- und Kreditgeschäfte (Fugger auch Bergbau)', ['Sie bekamen jedes Jahr Geld vom Papst geschenkt', 'Sie fanden Gold auf ihren Feldern'], 'Sie verdienten am Handel, liehen Fürsten Geld gegen Zinsen und besassen Bergwerke.', 'dia:renaissance!'],
+        ['Was zeigt die Weltkarte von Rosselli (1508) im Vergleich zu heute?', 'Viele Küsten stimmen nur ungefähr, Amerika ist erst unvollständig bekannt', ['Sie ist genauer als eine heutige Karte', 'Sie zeigt schon alle Kontinente richtig'], 'Die Entdeckungen waren ganz neu. Wissen kam nur durch Berichte von Seefahrern.', 'dia:kolumbus!'],
+        ['Warum waren Karten um 1500 noch ungenau?', 'Es gab keine Satelliten, nur Berichte und Skizzen von Seefahrern', ['Man wollte die Karten absichtlich falsch zeichnen', 'Die Erde sah damals anders aus'], 'Heute messen Satelliten die Erde genau.']
+      ]),
+    g2: HG('g2', '🎨', '02 · Der Mensch rückt ins Zentrum', 'Ich kann «Renaissance» und «Humanismus» erklären, begründen warum Florenz Zentrum wurde und den Einfluss und Vergleich der Medici und Fugger beschreiben.',
+      'Renaissance = «Wiedergeburt» der Antike (Kunst, Wissen). Der Mensch und seine Fähigkeiten werden wichtig. Humanismus: Bildung und der Mensch im Mittelpunkt (z. B. Erasmus). Florenz: reiche Kaufleute (Medici) bezahlten Künstler. Medici: Florenz, Bank, Kunst, Päpste. Fugger: Augsburg, Bergbau, Handel, Kredite an Kaiser.', 'dia:renaissance', [
+        ['Was bedeutet das Wort «Renaissance»?', 'Wiedergeburt (der Antike)', ['Neue Kirche', 'Grosse Entdeckung'], 'Man wollte Kunst und Wissen der alten Griechen und Römer neu beleben.'],
+        ['Was wurde für die Menschen der Renaissance wichtig?', 'Der Mensch, seine Fähigkeiten, Kunst und Wissenschaft', ['Nur noch der Gehorsam gegenüber der Kirche', 'Nur der Krieg'], 'Der Mensch rückt ins Zentrum.'],
+        ['Was ist Humanismus?', 'Ein Denken, das den Menschen und seine Bildung in den Mittelpunkt stellt', ['Ein Glaube an viele Götter', 'Eine neue Kriegskunst'], 'Humanisten lasen antike Schriften und glaubten an Bildung und Vernunft.'],
+        ['Welcher Satz drückt humanistisches Denken aus?', 'Durch Bildung kann sich jeder Mensch weiterentwickeln', ['Der Mensch soll nur gehorchen und nicht denken', 'Bildung ist nur etwas für Adlige'], 'Humanisten trauten dem einzelnen Menschen viel zu.'],
+        ['Wer war ein bekannter Humanist?', 'Erasmus von Rotterdam', ['Vasco da Gama', 'Atahualpa'], 'Erasmus schrieb Bücher für gebildete Menschen in ganz Europa.'],
+        ['Warum wurde Florenz zum Zentrum der neuen Ideen?', 'Reiche Kaufleute und Bankiers (Medici) bezahlten Künstler und Gelehrte', ['Weil der Kaiser dort wohnte', 'Weil es dort keine Kirchen gab'], 'Wo viel Geld ist, können Künstler arbeiten: Florenz war eine reiche Handels- und Bankenstadt.'],
+        ['Welcher Künstler gehört zur Renaissance?', 'Leonardo da Vinci', ['Francisco Pizarro', 'Jakob Fugger'], 'Leonardo war Maler, Erfinder und Forscher.'],
+        ['In welcher Stadt war die Familie Medici zuhause?', 'Florenz', ['Augsburg', 'Lissabon'], 'Die Medici waren Bankiers in Florenz.'],
+        ['In welcher Stadt war die Familie Fugger zuhause?', 'Augsburg', ['Florenz', 'Madrid'], 'Die Fugger waren Kaufleute und Bankiers in Augsburg.'],
+        ['Welche Familie verdiente viel mit Bergbau (Silber, Kupfer)?', 'Die Fugger', ['Die Medici', 'Keine von beiden'], 'Die Fugger besassen Bergwerke.'],
+        ['Wie nahmen die Fugger Einfluss auf den Kaiser?', 'Sie liehen dem Kaiser Geld, z. B. für die Wahl Karls V.', ['Sie wurden selbst Kaiser', 'Sie verboten dem Kaiser den Handel'], 'Wer Geld leiht, hat Einfluss.', 'dia:renaissance!'],
+        ['Wie nahmen die Medici Einfluss auf die Kirche?', 'Aus ihrer Familie stammten Päpste', ['Sie bauten alle Kirchen ab', 'Sie waren Matrosen auf Papstschiffen'], 'Leo X. und Clemens VII. waren Medici.', 'dia:renaissance!']
+      ]),
+    g3: HG('g3', '🧭', '03 · Die Europäer suchen neue Wege', 'Ich kann Gründe für neue Handelswege ordnen (politisch, wirtschaftlich, technisch), erklären warum Zwischenhändler und Zölle Waren verteuerten, die Bedeutung von 1453 begründen, Land- und Seeweg vergleichen und erklären wie Kompass, Karavelle, Jakobstab und Karten halfen.',
+      'Gründe: wirtschaftlich (Gewürze teuer), politisch (Osmanen erobern 1453 Konstantinopel), technisch (Kompass, Karavelle, Jakobstab, Karten). Zwischenhändler + Zölle machten Waren teuer. Seeweg: viele Waren, kein Zoll, aber gefährlich.', 'dia:weg dia:kette dia:tech', [
+        ['Zu welchem Grund gehört: «Gewürze aus Asien waren in Europa sehr teuer»?', 'Wirtschaftlich', ['Politisch', 'Technisch'], 'Man wollte billiger an Waren kommen und mehr verdienen.', 'dia:kette!'],
+        ['Zu welchem Grund gehört: «Die Osmanen kontrollierten den Weg nach Asien»?', 'Politisch', ['Wirtschaftlich', 'Technisch'], 'Politische Macht blockierte die alten Handelswege.'],
+        ['Zu welchem Grund gehört: «Kompass und Karavelle waren erfunden»?', 'Technisch', ['Politisch', 'Wirtschaftlich'], 'Neue Technik machte lange Seereisen möglich.', 'dia:tech!'],
+        ['Warum waren Waren aus Asien in Europa so teuer?', 'Jeder Zwischenhändler und jeder Zoll machte sie teurer', ['Weil es in Asien zu wenig davon gab', 'Weil die Schiffe zu klein waren'], 'Auf dem Landweg verdienten viele Händler mit und an Grenzen mussten Zölle bezahlt werden.', 'dia:kette!'],
+        ['Was geschah 1453?', 'Die Osmanen eroberten Konstantinopel', ['Kolumbus erreichte Amerika', 'Gutenberg erfand den Buchdruck'], 'Danach kontrollierten die Osmanen einen wichtigen Handelsweg, Zölle und Preise stiegen.', 'dia:weg!'],
+        ['Warum war 1453 ein wichtiger Auslöser für die Suche nach neuen Wegen?', 'Der alte Handelsweg wurde teurer und unsicherer', ['Weil es keine Gewürze mehr gab', 'Weil Konstantinopel zerstört wurde und alle Schiffe sanken'], 'Europäer suchten deshalb einen Weg ohne die Osmanen.'],
+        ['Was ist ein Vorteil des Seewegs gegenüber dem Landweg?', 'Viele Waren auf einmal, ohne Zwischenhändler und Zölle', ['Er ist völlig ungefährlich', 'Er ist viel kürzer als jeder Landweg'], 'Schiffe tragen viel mehr als Karawanen.', 'dia:weg!'],
+        ['Was ist ein Nachteil des Seewegs?', 'Er ist gefährlich (Stürme, unbekannte Meere, Krankheiten)', ['Man braucht keine Schiffe', 'Man muss mehr Zölle zahlen'], 'Viele Seeleute überlebten die langen Reisen nicht.'],
+        ['Wofür braucht man den Kompass?', 'Er zeigt die Himmelsrichtung (Norden)', ['Er misst die Wassertiefe', 'Er zeigt die Uhrzeit'], 'So findet man den Kurs auch bei bedecktem Himmel.', 'dia:tech!'],
+        ['Was kann die Karavelle besonders gut?', 'Sie ist wendig und kann schräg gegen den Wind segeln', ['Sie fährt mit Dampf', 'Sie fliegt über die Wellen'], 'Das war wichtig für lange Fahrten auf dem Ozean.', 'dia:tech!'],
+        ['Wofür braucht man den Jakobstab?', 'Um die Höhe der Sonne oder Sterne zu messen und so die Position zu bestimmen', ['Um die Schiffsgeschwindigkeit zu messen', 'Um Fische zu fangen'], 'So wusste man, wie weit nördlich oder südlich man war.', 'dia:tech!']
+      ]),
+    g4: HG('g4', '⚓', '04 · Der bewaffnete Handel', 'Ich kann die Ziele Portugals im Indischen Ozean, den Zusammenhang Stützpunkte–Schiffsladung–Gewinn, den «bewaffneten Handel», die Zusammenarbeit mit deutschen Kaufleuten und die Schwierigkeit für Spanien erklären.',
+      'Portugal fuhr um Afrika nach Indien (Vasco da Gama 1498). Es wollte Gewürze direkt kaufen und den Handel kontrollieren (Monopol). Stützpunkte (z. B. Goa) + Schiffe mit Kanonen = «bewaffneter Handel». Deutsche Kaufleute gaben Geld für Schiffe und bekamen Anteil am Gewinn.', 'dia:portugal dia:weg', [
+        ['Was wollte Portugal im Indischen Ozean?', 'Gewürze direkt kaufen und den Handel selbst kontrollieren', ['Neue Länder für Bauern suchen', 'Den Ozean erforschen, ohne Handel'], 'Direkter Einkauf spart die Zwischenhändler.', 'dia:portugal!'],
+        ['Wer erreichte 1498 auf dem Seeweg um Afrika Indien?', 'Vasco da Gama', ['Christoph Kolumbus', 'Francisco Pizarro'], 'Er fuhr für Portugal bis nach Calicut.'],
+        ['Was ist ein Handelsstützpunkt?', 'Ein Hafen mit Lager und Schutz, von dem aus man Handel betreibt', ['Ein Schiff mit Kanonen', 'Ein Markt in Europa'], 'Dort wurden Waren gelagert und Schiffe versorgt.', 'dia:portugal!'],
+        ['Wie hängen Stützpunkte, Schiffsladung und Gewinn zusammen?', 'Stützpunkte sichern den Einkauf, die Schiffsladung bringt Waren heim, der Verkauf bringt Gewinn', ['Der Gewinn bezahlt die Stützpunkte vorher', 'Die Schiffsladung ist der Gewinn'], 'Gewinn = Verkaufspreis − Kosten.', 'dia:portugal!'],
+        ['Was bedeutet «bewaffneter Handel»?', 'Handel mit Kriegsschiffen und Kanonen, um andere zu zwingen', ['Handel nur mit Soldaten', 'Handel mit Waffen als Ware'], 'Portugal setzte Gewalt ein, um das Handelsmonopol durchzusetzen.', 'dia:portugal!'],
+        ['Warum konnte Portugal sein Handelsmonopol durchsetzen?', 'Seine Schiffe hatten Kanonen, die Händler vor Ort hatten kaum Kriegsschiffe', ['Weil alle Händler freiwillig verzichteten', 'Weil Indien Portugal gehörte'], 'Die Kanonen waren überlegen.'],
+        ['Wie arbeiteten deutsche Kaufleute (z. B. Fugger) mit Portugal zusammen?', 'Sie gaben Geld für die Schiffe und erhielten einen Teil der Gewinne', ['Sie bauten die Kanonen', 'Sie waren die Matrosen'], 'Beide profitierten: Portugal bekam Kapital, die Kaufleute Gewinn.'],
+        ['Warum war es für Spanien schwierig, die portugiesische Route zu nutzen?', 'Portugal kontrollierte die Route mit Stützpunkten und Kriegsschiffen', ['Spanien hatte keine Schiffe', 'Die Route war damals unbekannt'], 'Darum suchte Spanien (mit Kolumbus) einen eigenen Weg nach Westen.', 'dia:kolumbus!']
+      ]),
+    g5: HG('g5', '⛵', '05 · Die Europäer entdecken Amerika', 'Ich kann erklären warum Kolumbus glaubte, Indien im Westen zu erreichen (Toscanelli-Karte), warum er die Westroute wählte und Unterstützung suchte, wie Amerika zu seinem Namen kam und warum der Titel «Die Europäer entdecken Amerika» problematisch ist.',
+      'Toscanelli-Karte: Asien scheint im Westen nah. Kolumbus (1492) wählte die Westroute, weil die Ostroute portugiesisch war. Er brauchte Geld von Königen (Spanien half). Er landete auf Inseln in Amerika und glaubte, in Indien zu sein. Name «Amerika» nach Amerigo Vespucci. «Entdeckt» ist problematisch: dort lebten schon Menschen.', 'dia:kolumbus', [
+        ['Warum glaubte Kolumbus, im Westen nach Indien zu kommen?', 'Die Toscanelli-Karte zeigte Asien scheinbar nah im Westen', ['Er hatte Indien schon besucht', 'Ein Kompass zeigte nach Indien'], 'Man rechnete die Erde viel zu klein.', 'dia:kolumbus!'],
+        ['Warum wählte Kolumbus die Westroute?', 'Der Ostweg um Afrika wurde von Portugal beherrscht', ['Weil der Westweg schon bekannt war', 'Weil es im Osten keine Gewürze gab'], 'Spanien brauchte einen eigenen Weg.'],
+        ['Warum musste Kolumbus Unterstützung suchen?', 'Eine Expedition mit Schiffen und Mannschaft war sehr teuer', ['Weil er keine Karte hatte', 'Weil es verboten war zu reisen'], 'Er fand schliesslich Unterstützung beim spanischen Königspaar.'],
+        ['In welchem Jahr erreichte Kolumbus Amerika?', '1492', ['1453', '1517'], 'Er landete auf Inseln in der Karibik.'],
+        ['Was glaubte Kolumbus, wo er gelandet war?', 'In Indien', ['In Afrika', 'In Europa'], 'Darum nannte man die Ureinwohner «Indianer».'],
+        ['Wie kam Amerika zu seinem Namen?', 'Nach Amerigo Vespucci, der erkannte, dass es ein neuer Kontinent ist', ['Nach Kolumbus', 'Nach einem Fluss namens Amer'], 'Kartenzeichner Waldseemüller schrieb 1507 «America» auf seine Karte.'],
+        ['Warum ist der Titel «Die Europäer entdecken Amerika» problematisch?', 'Dort lebten schon Menschen mit Hochkulturen, nur für die Europäer war es neu', ['Weil Amerika gar nicht existiert', 'Weil Kolumbus nie dort war'], 'Der Titel zeigt nur die europäische Sicht.'],
+        ['Welchen Fehler machte Kolumbus bei seiner Rechnung?', 'Er schätzte die Erde viel zu klein', ['Er dachte die Erde sei flach', 'Er verwechselte Norden und Süden'], 'Zwischen Europa und Asien lag ein ganzer unbekannter Kontinent.', 'dia:kolumbus!']
+      ]),
+    g6: HG('g6', '🦙', '06 · Die Hochkultur der Inka', 'Ich kann die Organisation des Inkareichs erklären, «Hochkultur» definieren, die Höhenstufen der Anden und den Tauschhandel der Ayllus beschreiben, die Nutztiere und das Fehlen von Zugtieren erklären und Landwirtschaft sowie Cusco mit Europa und Florenz vergleichen.',
+      'Inka: Sapa Inca (Herrscher), Beamte, Strassen, Quechua. Hochkultur: Städte, Staat mit Verwaltung, Arbeitsteilung, grosse Bauwerke, Religion. Höhenstufen der Anden mit unterschiedlichen Produkten, darum Tauschhandel der Ayllus. Lamas tragen Lasten, aber keine Zugtiere → kein Pflug, kein Wagen.', 'dia:inka dia:anden dia:hochk', [
+        ['Wie hiess der Herrscher der Inka?', 'Sapa Inca', ['Quechua', 'Cusco'], 'Er galt als Sohn der Sonne.', 'dia:inka!'],
+        ['Wie war das Inkareich organisiert?', 'Herrscher an der Spitze, Beamte verwalteten, Strassen verbanden alles', ['Jedes Dorf war unabhängig', 'Es gab keine Beamten'], 'Eine zentrale Verwaltung hielt das grosse Reich zusammen.', 'dia:inka!'],
+        ['Welche Sprache sprach man im ganzen Inkareich als Amtssprache?', 'Quechua', ['Spanisch', 'Latein'], 'So konnte man sich im ganzen Reich verständigen.'],
+        ['Wofür brauchten die Inka ihr Strassennetz?', 'Für Boten, Heere und Waren', ['Für Autos', 'Nur zum Spazieren'], 'Läufer (Chasquis) brachten Nachrichten schnell durchs Reich.'],
+        ['Was ist ein Merkmal einer Hochkultur?', 'Städte, Staat mit Verwaltung, Arbeitsteilung und grosse Bauwerke', ['Nur kleine Dörfer ohne Herrscher', 'Nur Jäger und Sammler'], 'Inka und Azteken erfüllen diese Merkmale.', 'dia:hochk!'],
+        ['Wo lag das Reich der Azteken?', 'In Mexiko (Hauptstadt Tenochtitlan)', ['In den Anden in Peru', 'In Afrika'], 'Die Inka lebten in den Anden (Hauptstadt Cusco).', 'dia:hochk!'],
+        ['Was sind «Ayllus»?', 'Dorfgemeinschaften der Inka', ['Lamas', 'Beamte des Königs'], 'Jeder Ayllu lebte auf einer Höhenstufe.', 'dia:anden!'],
+        ['Warum mussten die Ayllus Tauschhandel betreiben?', 'In jeder Höhenstufe wachsen andere Produkte, keine Gruppe hatte alles', ['Weil es kein Land gab', 'Weil Geld verboten war'], 'Mais, Kartoffeln und Wolle kommen aus verschiedenen Höhen.', 'dia:anden!'],
+        ['Welche Pflanze wächst im Hochland der Anden besonders gut?', 'Die Kartoffel', ['Reis', 'Weizen'], 'Die Kartoffel stammt aus den Anden.', 'dia:anden!'],
+        ['Wie nutzten die Inka Lamas und Alpakas?', 'Als Lasttiere, für Wolle und Fleisch', ['Als Zugtiere vor dem Pflug', 'Als Reittiere für das Heer'], 'Lamas tragen Lasten, ziehen aber keinen Pflug.'],
+        ['Welche Folge hatte das Fehlen von Zugtieren?', 'Kein Pflug und kein Wagen, Menschen trugen die Lasten', ['Es gab keine Landwirtschaft', 'Strassen waren unnötig'], 'Die Inka arbeiteten mit Hand und Grabstock.'],
+        ['Was war in der Landwirtschaft der Inka anders als in Europa?', 'Terrassenfelder, Mais und Kartoffeln, Arbeit von Hand statt Pflug mit Tieren', ['Sie hatten Traktoren', 'Sie bauten nur Weizen an'], 'In Europa zogen Ochsen den Pflug.', 'dia:anden!'],
+        ['Was haben Cusco und Florenz gemeinsam?', 'Beide waren wichtige Städte ihres Reiches', ['Beide lagen am Meer', 'Beide hatten einen König'], 'Cusco war Hauptstadt und religiöses Zentrum, Florenz Handels- und Kunststadt.']
+      ]),
+    g7: HG('g7', '⚔️', '07 · Der Untergang des Inkareichs', 'Ich kann Gründe für den Untergang nennen und gewichten, den Verlauf der Eroberung (Cajamarca 1532, Hinrichtung Atahualpas 1533) erzählen, Nutztiere–Krankheiten–Immunität erklären, die Rolle der Organisation und den Satz «Bevor die Schlachten geschlagen wurden, waren sie schon entschieden» erklären.',
+      'Gründe: Pocken, Erbfolgestreit + Bürgerkrieg, Waffen und Pferde, Verbündete der Spanier. 1532 nahm Pizarro in Cajamarca den Herrscher Atahualpa gefangen, 1533 wurde er hingerichtet. Europäer hatten Immunität (Nutztiere), Amerikaner nicht. Krankheit und Bürgerkrieg schwächten das Reich schon vor den Schlachten.', 'time:inka dia:grund dia:immun', [
+        ['Welche Gründe führten zum Untergang des Inkareichs?', 'Pocken, Streit um die Nachfolge, Waffen und Verbündete der Spanier', ['Nur ein grosses Erdbeben', 'Der Ausbruch eines Vulkans'], 'Mehrere Gründe kamen zusammen.', 'dia:grund!'],
+        ['Wer führte die Spanier bei der Eroberung an?', 'Francisco Pizarro', ['Hernán Cortés (Azteken)', 'Vasco da Gama'], 'Er kam mit nur wenigen Männern nach Peru.'],
+        ['Was geschah 1532 in Cajamarca?', 'Die Spanier nahmen den Herrscher Atahualpa gefangen', ['Die Inka siegten über die Spanier', 'Die Spanier gründeten Cusco'], 'Ohne Herrscher war das Reich gelähmt.', 'time:inka!'],
+        ['Was geschah 1533 mit Atahualpa?', 'Er wurde hingerichtet', ['Er wurde König von Spanien', 'Er floh nach Europa'], 'Davor zahlten die Inka noch ein grosses Lösegeld in Gold und Silber.', 'time:inka!'],
+        ['Warum kam es im Inkareich zum Bürgerkrieg?', 'Streit um die Nachfolge des an Pocken gestorbenen Herrschers', ['Weil die Spanier Truppen schickten', 'Weil es zu wenig Mais gab'], 'Zwei Söhne (Atahualpa und Huáscar) kämpften um die Macht.', 'time:inka!'],
+        ['Warum hatten die Europäer eine Immunität gegen Pocken?', 'Sie lebten mit Nutztieren, von denen Krankheiten kamen, und hatten sich daran gewöhnt', ['Weil sie sich öfter wuschen', 'Weil sie bessere Ärzte hatten'], 'Viele Krankheiten springen von Nutztieren auf Menschen über.', 'dia:immun!'],
+        ['Warum starben so viele Inka an eingeschleppten Krankheiten?', 'Sie hatten keine Immunität (kaum Nutztiere, andere Krankheiten)', ['Weil sie nie krank wurden', 'Weil sie keine Nahrung hatten'], 'Pocken töteten Millionen.', 'dia:immun!'],
+        ['Warum erleichterte die gute Organisation des Reichs die Eroberung?', 'Wer den Herrscher fing, lähmte das ganze Reich; Strassen halfen den Spaniern', ['Weil jeder Ort eigene Herrscher hatte', 'Weil es keine Strassen gab'], 'Alles hing an einer Person an der Spitze.', 'dia:inka!'],
+        ['Was bedeutet «Bevor die Schlachten geschlagen wurden, waren sie schon entschieden»?', 'Krankheit und Bürgerkrieg hatten das Reich schon vor den Kämpfen geschwächt', ['Die Spanier gewannen jede Schlacht in einer Stunde', 'Die Inka hatten gar keine Armee'], 'Die Spanier trafen auf ein geschwächtes Reich.', 'dia:grund!'],
+        ['Welcher Grund wirkte schon, bevor die Spanier ankamen?', 'Die Pocken', ['Die Kanonen', 'Die Gefangennahme Atahualpas'], 'Die Krankheit eilte den Eroberern voraus.', 'time:inka!']
+      ])
+  });
+  const GES_SECS = [{ n: '5', t: 'Europa um 1500 (01–05)', ids: ['g1', 'g2', 'g3', 'g4', 'g5'] }, { n: '6', t: 'Inka und Azteken (06–07)', ids: ['g6', 'g7'] }];
+  GES_SECS.forEach(x => { HAUSI_QUIZ['kt' + x.n] = { t: 'Abschnitt-Test ' + x.n, h: 'Abschnitt-Test ' + x.n, e: '🎲', k: 1, q: x.ids.flatMap(i => HAUSI_QUIZ[i].q) }; });
+  HAUSI_QUIZ.gall = { t: 'Geschichts-Prüfung', h: 'Geschichte · Gesamttest 01–07', e: '🎓', k: 1, q: GES_SECS.flatMap(x => x.ids).flatMap(i => HAUSI_QUIZ[i].q) };
+  HAUSI_FACH.push({ id: 'ges', e: '🏰', n: 'Geschichte', f: 'Prüfung 01–07', t: 'Neuzeit · Entdeckungen · Inka', secs: GES_SECS, all: 'gall' });
   let hqFach = null;
   let hq = null;
   const hqKey = id => 'ef-hausi-' + userKey(currentUser) + '-' + id;
@@ -9965,7 +10127,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.124';
+  const APP_VERSION = '2.125';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
