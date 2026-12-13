@@ -1929,7 +1929,7 @@
       <div class="gp-glob">
         <button id="gpUndo" disabled aria-label="Rückgängig">↶</button><button id="gpRedo" disabled aria-label="Wiederholen">↷</button>
         <span class="sp"></span>
-        <button id="gpExp" class="q">Als Bild</button><button id="gpStart" class="q">Startplan</button><button id="gpNew" class="q">Neu erstellen</button>
+        <button id="gpExp" class="q">Als Bild</button>
       </div>
     </div>
   </div>
@@ -2255,7 +2255,7 @@
     <div class="card hidden" id="gpCard">
       <details>
       <summary style="cursor:pointer;" class="card-title">🏠 Grundriss</summary>
-      <div class="set-note" style="margin-top:0;">Plan der Wohnung mit Möbeln und Lampen. Wände, Türen, Fenster und Böden bearbeiten, Möbel und Lampen setzen und verschieben oder den Plan ganz neu zeichnen.</div>
+      <div class="set-note" style="margin-top:0;">Plan der Wohnung. Wände, Böden, Türen und Fenster sind fest. Möbel und Lampen kannst du setzen, verschieben und mit Hue verbinden.</div>
       <button class="btn" onclick="gpOpen()" style="margin-top:8px;">Grundriss öffnen</button>
       </details>
     </div>
@@ -8959,7 +8959,7 @@
   }
 
   // ---------- Werkzeuge, Leisten ----------
-  const GP_TOOLS = [['sel', '👆 Auswahl'], ['wall', '▬ Wand'], ['room', '▭ Boden'], ['door', '🚪 Tür'], ['win', '🪟 Fenster'], ['moebel', '🛋️ Möbel'], ['lamp', '💡 Lampe']];
+  const GP_TOOLS = [['sel', '👆 Auswahl'], ['moebel', '🛋️ Möbel'], ['lamp', '💡 Lampe']];
   function gpTools() {
     gpEl('gpTabs').innerHTML = GP_TOOLS.map(t => '<button class="' + (gpTool === t[0] ? 'on' : '') + '" data-tool="' + t[0] + '">' + t[1] + '</button>').join('');
     let o = '';
@@ -9045,11 +9045,8 @@
     for (let i = P.lamps.length - 1; i >= 0; i--) { const l = P.lamps[i]; if (Math.hypot(p.x - l.x, p.y - l.y) <= Math.max(20, (l.k === 'disc' ? 24 : 16) * (l.s || 1) + 4 * k)) return { c: 'lamps', id: l.id }; }
     const hitItem = it => { const th = -it.rot * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th), dx = p.x - it.cx, dy = p.y - it.cy, lx = dx * cs - dy * sn, ly = dx * sn + dy * cs; return Math.abs(lx) <= it.w / 2 + 3 && Math.abs(ly) <= it.h / 2 + 3; };
     for (let i = P.items.length - 1; i >= 0; i--) { const it = P.items[i]; if (!GP_T[it.type].under && hitItem(it)) return { c: 'items', id: it.id }; }
-    for (let i = P.doors.length - 1; i >= 0; i--) { const d = P.doors[i], q = gpDoorPts(d); if (gpSegDist(p.x, p.y, d.hx, d.hy, q.cx, q.cy) <= 10 + 4 * k || gpSegDist(p.x, p.y, d.hx, d.hy, q.ox, q.oy) <= 8 + 3 * k) return { c: 'doors', id: d.id }; }
-    for (let i = P.wins.length - 1; i >= 0; i--) { const n = P.wins[i], th = -n.a * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th), dx = p.x - n.x, dy = p.y - n.y, lx = dx * cs - dy * sn, ly = dx * sn + dy * cs; if (Math.abs(lx) <= n.len / 2 + 4 && Math.abs(ly) <= n.t / 2 + 6 + 3 * k) return { c: 'wins', id: n.id }; }
-    for (let i = P.walls.length - 1; i >= 0; i--) { const w = P.walls[i]; if (gpSegDist(p.x, p.y, w.x1, w.y1, w.x2, w.y2) <= w.t / 2 + 5 + 3 * k) return { c: 'walls', id: w.id }; }
+    // Wände, Böden, Türen und Fenster sind gesperrt (nicht auswählbar)
     for (let i = P.items.length - 1; i >= 0; i--) { const it = P.items[i]; if (GP_T[it.type].under && hitItem(it)) return { c: 'items', id: it.id }; }
-    for (let i = P.rooms.length - 1; i >= 0; i--) { if (gpInPoly(p.x, p.y, P.rooms[i].pts)) return { c: 'rooms', id: P.rooms[i].id }; }
     return null;
   }
   function gpSnapPt(p, skipId) {
@@ -9255,8 +9252,8 @@
     gpEl('gpZout').onclick = () => { const c = gpCenter(); gpZoomAt(gpView.z / 1.5, c[0], c[1]); };
     gpEl('gpFit').onclick = () => { gpView.z = 1; gpView.cx = GP_BASE.x + GP_BASE.w / 2; gpView.cy = GP_BASE.y + GP_BASE.h / 2; gpApplyView(); };
     gpEl('gpUndo').onclick = gpDoUndo; gpEl('gpRedo').onclick = gpDoRedo; gpEl('gpExp').onclick = gpExport;
-    gpEl('gpNew').onclick = function () { gpTwoTap(this, () => { gpPush(); gpPlan = gpNormalize({}); gpSel = null; gpRender(); gpSaveSoon(); showToast('Leerer Plan'); }); };
-    gpEl('gpStart').onclick = function () { gpTwoTap(this, () => { gpPush(); gpPlan = gpNormalize(gpDefaultPlan()); gpSel = null; gpRender(); gpSaveSoon(); showToast('Startplan geladen'); }); };
+    if (gpEl('gpNew')) gpEl('gpNew').onclick = function () { gpTwoTap(this, () => { gpPush(); gpPlan = gpNormalize({}); gpSel = null; gpRender(); gpSaveSoon(); showToast('Leerer Plan'); }); };
+    if (gpEl('gpStart')) gpEl('gpStart').onclick = function () { gpTwoTap(this, () => { gpPush(); gpPlan = gpNormalize(gpDefaultPlan()); gpSel = null; gpRender(); gpSaveSoon(); showToast('Startplan geladen'); }); };
     gpEl('gpTabs').onclick = e => { const b = e.target.closest('[data-tool]'); if (!b) return; gpTool = b.dataset.tool; if (gpTool !== 'sel') gpSel = null; gpPrev = null; gpRender(); };
     gpEl('gpOpts').onclick = e => {
       let b;
@@ -10802,7 +10799,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.129';
+  const APP_VERSION = '2.130';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
