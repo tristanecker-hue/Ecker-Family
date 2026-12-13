@@ -301,6 +301,7 @@
   .hz-bri { display:flex; align-items:center; gap:10px; margin-top:8px; }
   .hz-bri input { flex:1; height:34px; accent-color:#262319; }
   .hz-bri b { min-width:48px; text-align:right; font-size:18px; }
+  .hz-scx { margin-top:10px; border:2.5px solid #262319; background:#fffdf6; border-radius:999px; padding:5px 14px; font:inherit; font-size:clamp(15px,2.4vmin,20px); cursor:pointer; display:flex; align-items:center; gap:8px; }
   .hz-sc { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .hz-sc button { border:2.5px solid #262319; background:#fffdf6; border-radius:999px; padding:5px 14px 5px 10px; font:inherit; font-size:clamp(15px,2.4vmin,20px); cursor:pointer; display:flex; align-items:center; gap:7px; }
   .hz-sc em { width:16px; height:16px; border-radius:50%; border:2px solid #262319; display:inline-block; }
@@ -9653,7 +9654,7 @@
         const sc = st.scenes.filter(x => x.room === r.id).slice(0, 8);
         return '<div class="hue-zone' + (r.on ? ' on' : '') + '"><button class="hz-head" data-gl="' + r.gl + '" data-on="' + (r.on ? 1 : 0) + '"><span class="hz-bulb">💡</span><span class="hz-name">' + escapeHtml(r.name.replace(/ \(Zone\)$/, '')) + '</span><span class="hz-sw"></span></button>' +
           (r.on && r.bri != null ? '<div class="hz-bri"><input type="range" min="1" max="100" value="' + r.bri + '" data-zbri="' + r.gl + '" oninput="this.nextElementSibling.textContent=this.value+\' %\'"><b>' + r.bri + ' %</b></div>' : '') +
-          (sc.length ? '<div class="hz-sc">' + sc.map(x => '<button data-sc="' + x.id + '"><em style="background:' + dotCol(x.name) + '"></em>' + escapeHtml(x.name) + '</button>').join('') + '</div>' : '') + '</div>';
+          (sc.length ? '<button class="hz-scx" data-scx="' + r.id + '">Stimmungen <span>' + (hueOpen.has('sc:' + r.id) ? '▴' : '▾') + '</span></button><div class="hz-sc" style="display:' + (hueOpen.has('sc:' + r.id) ? 'flex' : 'none') + '">' + sc.map(x => '<button data-sc="' + x.id + '"><em style="background:' + dotCol(x.name) + '"></em>' + escapeHtml(x.name) + '</button>').join('') + '</div>' : '') + '</div>';
       }).join('');
     }
     const lbl = box.querySelector('.hue-stoplbl'); if (lbl) { const n = st.lights.length ? st.lights.filter(l => l.on).length : st.rooms.filter(r => r.on).length; lbl.textContent = 'NOT-AUS · ' + (n ? n + (st.lights.length ? ' Lichter an' : ' an') : 'alles aus'); }
@@ -9969,6 +9970,10 @@
         hueListClosed = !hueListClosed; try { localStorage.setItem('ef-hue-list-closed', hueListClosed ? '1' : '0'); } catch (e) {}
         document.querySelectorAll('#hueBox, #padHue').forEach(b => { b.classList.toggle('hue-lcl', hueListClosed); b.querySelectorAll('.hue-lhead span:last-child').forEach(x => x.textContent = hueListClosed ? '▾' : '▴'); });
         return;
+      }
+      if (t.dataset.scx) {
+        const k = 'sc:' + t.dataset.scx; if (hueOpen.has(k)) hueOpen.delete(k); else hueOpen.add(k);
+        const o = hueOpen.has(k); t.querySelector('span').textContent = o ? '▴' : '▾'; t.nextElementSibling.style.display = o ? 'flex' : 'none'; return;
       }
       if (t.dataset.exp) {
         const id = t.dataset.exp; if (hueOpen.has(id)) hueOpen.delete(id); else hueOpen.add(id);
@@ -10801,7 +10806,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.131';
+  const APP_VERSION = '2.132';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
