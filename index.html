@@ -1624,6 +1624,12 @@
     text-align: center;
   }
   /* Grundriss-Editor */
+  .hue-plan.gp { aspect-ratio:1180/1250; }
+  .hue-plan.gp .gp-bg { position:absolute; inset:0; }
+  .hue-plan.gp .gp-bg svg { width:100%; height:100%; display:block; border-radius:12px; border:2px solid #262319; background:#F4F1EA; }
+  #padHue .hue-plan.gp, #hueBox .hue-plan.gp { width:min(100%, calc(44vh * 0.944)); }
+  #hueBox .hue-plan.gp { width:min(100%, calc(62vh * 0.944)); }
+  #padScreen.tab-l #padHue .hue-plan.gp { width:min(100%, calc((100vh - 124px) * 0.944)); }
   #gpScreen { position:fixed; inset:0; z-index:9100; background:#F4F1EA; display:flex; flex-direction:column; color:var(--ink); }
   #gpScreen.hidden { display:none !important; }
   #gpScreen button { font:inherit; font-size:14px; color:var(--ink); background:#fff; border:2px solid var(--ink); border-radius:12px; padding:0 10px; min-height:40px; cursor:pointer; }
@@ -8828,7 +8834,7 @@
     const s = JSON.stringify(gpPlan);
     try { localStorage.setItem('ef-gp-plan', s); } catch (e) {}
     gpState = 'saving'; gpStatus();
-    try { await kvMerge('padcfg', 'grundriss', { plan: s, at: Date.now(), by: userKey(currentUser) }); gpState = 'ok'; } catch (e) { gpState = 'err'; }
+    try { await kvMerge('padcfg', 'grundriss', { plan: s, at: Date.now(), by: userKey(currentUser) }); gpState = 'ok'; huePlanAt = 0; } catch (e) { gpState = 'err'; }
     gpStatus();
   }
   function gpStatus() {
@@ -8884,11 +8890,13 @@
     else { g = '<circle r="12" fill="#FFF4CC" stroke="#C9B26A" stroke-width="1.5"/><circle r="4" fill="#F2D675"/>'; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g += '<path d="M' + gpF(Math.cos(a) * 15) + ' ' + gpF(Math.sin(a) * 15) + 'L' + gpF(Math.cos(a) * 21) + ' ' + gpF(Math.sin(a) * 21) + '" stroke="#C9B26A" stroke-width="1.6" stroke-linecap="round"/>'; } }
     const rad = l.k === 'disc' ? 24 : 18;
     return '<g data-c="lamps" data-id="' + l.id + '" transform="translate(' + l.x + ' ' + l.y + ')"><g transform="scale(' + s + ')">' + g + '</g>' +
+      (l.hue ? '<circle r="' + gpF((l.k === 'disc' ? 24 : 18) * s + 5) + '" fill="none" stroke="#3FA7D6" stroke-width="2.5" stroke-dasharray="3 3"/>' : '') +
       (l.n ? '<text y="' + gpF(rad * s + 13) + '" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" fill="#5C4A1E" stroke="#fff" stroke-width="3" paint-order="stroke">' + escapeHtml(l.n) + '</text>' : '') + '</g>';
   }
-  function gpRenderLayer() {
-    if (!gpPlan) return;
-    const P = gpPlan; let h = '';
+  function gpLayerHtml(P, lamps) {
+    const old = gpPlan; gpPlan = P;
+    try {
+    let h = '';
     P.rooms.forEach(r => { h += '<polygon data-c="rooms" data-id="' + r.id + '" points="' + r.pts.map(p => gpF(p[0]) + ',' + gpF(p[1])).join(' ') + '" fill="' + (['oak', 'oakL', 'tileS', 'tileB', 'pave', 'blush', 'mint', 'lav'].includes(r.k) ? 'url(#gp-' + r.k + ')' : GP_KINDS[r.k][1]) + '" stroke="rgba(60,50,30,.12)" stroke-width="1"/>'; });
     P.walls.forEach(w => { h += '<polygon data-c="walls" data-id="' + w.id + '" points="' + gpWallPts(w).map(p => gpF(p[0]) + ',' + gpF(p[1])).join(' ') + '" fill="#2F343B" stroke="#2F343B" stroke-width="0.6" stroke-linejoin="miter"/>'; });
     P.wins.forEach(n => { const L = n.len / 2, T = n.t / 2; h += '<g data-c="wins" data-id="' + n.id + '" transform="translate(' + n.x + ' ' + n.y + ') rotate(' + n.a + ')"><rect x="' + (-L) + '" y="' + (-T) + '" width="' + n.len + '" height="' + n.t + '" fill="#CFE6F0" stroke="#2F343B" stroke-width="1.6"/><path d="M' + (-L) + ' 0H' + L + '" stroke="#2F343B" stroke-width="1.2"/></g>'; });
@@ -8904,9 +8912,19 @@
     const itemSvg = it => { const T = GP_T[it.type]; return '<g data-c="items" data-id="' + it.id + '" transform="translate(' + it.cx + ' ' + it.cy + ') rotate(' + it.rot + ')"><g transform="translate(' + (-it.w / 2) + ' ' + (-it.h / 2) + ') scale(' + (it.w / T.w) + ' ' + (it.h / T.h) + ')">' + T.d + '</g></g>'; };
     P.items.filter(i => GP_T[i.type].under).forEach(i => { h += itemSvg(i); });
     P.items.filter(i => !GP_T[i.type].under).forEach(i => { h += itemSvg(i); });
-    P.lamps.forEach(l => { h += gpLampSvg(l); });
-    gpEl('gpLayer').innerHTML = h;
+    if (lamps) P.lamps.forEach(l => { h += gpLampSvg(l); });
+    return h;
+    } finally { gpPlan = old; }
+  }
+  function gpRenderLayer() {
+    if (!gpPlan) return;
+    gpEl('gpLayer').innerHTML = gpLayerHtml(gpPlan, true);
     gpDrawUi();
+  }
+  // Statische Ansicht (Pad, Licht-Kachel): eigene Muster-IDs «gq-», weil die Editor-Muster in einem versteckten Bereich liegen
+  function gpStaticSvg(P) {
+    const defs = gpEl('gpSvg').querySelector('defs').innerHTML.replace(/id="gp-/g, 'id="gq-');
+    return '<svg viewBox="40 40 1180 1250" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + defs + '</defs><rect x="-100" y="-100" width="1500" height="1600" fill="#F4F1EA"/>' + gpLayerHtml(P, false).replace(/url\(#gp-/g, 'url(#gq-') + '</svg>';
   }
   function gpRender() { gpRenderLayer(); gpTools(); }
   const gpSc = () => { const m = gpEl('gpSvg').getScreenCTM(); return m ? m.a : 1; };
@@ -8967,7 +8985,8 @@
     if (c === 'wins') h += B('lm', 'Breite −') + B('lp', 'Breite +');
     if (c === 'lamps') h += B('sm', 'Kleiner') + B('sp', 'Grösser');
     h += B('dup', 'Kopieren') + B('del', 'Löschen', 'danger') + '</div>';
-    if (c === 'lamps') h += '<div class="gp-row"><input id="gpName" type="text" maxlength="24" placeholder="Name der Lampe" value="' + escapeHtml(o.n || '') + '"><select id="gpLk">' + Object.keys(GP_LAMPS).map(k => '<option value="' + k + '"' + (o.k === k ? ' selected' : '') + '>' + GP_LAMPS[k] + '</option>').join('') + '</select></div>';
+    if (c === 'lamps') h += '<div class="gp-row"><input id="gpName" type="text" maxlength="24" placeholder="Name der Lampe" value="' + escapeHtml(o.n || '') + '"><select id="gpLk">' + Object.keys(GP_LAMPS).map(k => '<option value="' + k + '"' + (o.k === k ? ' selected' : '') + '>' + GP_LAMPS[k] + '</option>').join('') + '</select></div>' +
+      '<div class="gp-row"><select id="gpHue" style="flex:1;min-width:180px;"><option value="">💡 Keine Hue-Verbindung</option>' + gpHueOpts(o.hue) + '</select></div>' + (gpHueNote ? '<div class="gp-n">' + escapeHtml(gpHueNote) + '</div>' : '');
     if (c === 'rooms') h += '<div class="gp-row"><select id="gpRk">' + Object.keys(GP_KINDS).map(k => '<option value="' + k + '"' + (o.k === k ? ' selected' : '') + '>' + GP_KINDS[k][0] + '</option>').join('') + '</select>' + B('back', 'Nach hinten') + B('front', 'Nach vorne') + '</div>';
     h += '<div class="gp-row gp-nudge"><button data-n="-1,0">◀</button><button data-n="0,-1">▲</button><button data-n="0,1">▼</button><button data-n="1,0">▶</button><button data-act="step" class="q">Schritt: ' + (gpStep ? 'grob' : 'fein') + '</button></div>';
     b.innerHTML = h;
@@ -9181,12 +9200,25 @@
   }
 
   // ---------- Öffnen, Schliessen, Aktionen ----------
+  let gpHueSt = null, gpHueNote = '';
+  const gpHueItem = v => { if (!gpHueSt || !v) return null; const q = v.split(':'); return (q[0] === 'room' ? gpHueSt.rooms : gpHueSt.lights).find(x => x.id === q[1]) || null; };
+  function gpHueOpts(cur) {
+    if (!gpHueSt) return cur ? '<option value="' + escapeHtml(cur) + '" selected>(verbunden)</option>' : '';
+    const ok = x => x.enabled !== false;
+    return gpHueSt.rooms.filter(ok).map(r => '<option value="room:' + r.id + '"' + (cur === 'room:' + r.id ? ' selected' : '') + '>🏠 ' + escapeHtml(r.name) + '</option>').join('') + gpHueSt.lights.filter(ok).map(l => '<option value="light:' + l.id + '"' + (cur === 'light:' + l.id ? ' selected' : '') + '>💡 ' + escapeHtml(l.name) + '</option>').join('');
+  }
+  async function gpHueLoad() {
+    gpHueNote = ''; if (!cloudEnabled) { gpHueNote = 'Hue nur mit Cloud-Anmeldung.'; return; }
+    try { const st = await hueApi('/hue/state', { all: isAdmin() }); if (!st.connected) { gpHueSt = null; gpHueNote = 'Hue ist nicht verbunden (Einstellungen → Philips Hue).'; } else gpHueSt = st; }
+    catch (e) { gpHueSt = null; gpHueNote = 'Hue nicht erreichbar (' + e.message + ').'; }
+    gpSelBar();
+  }
   async function gpOpen() {
     gpEl('gpScreen').classList.remove('hidden'); document.body.style.overflow = 'hidden';
     if (!gpPlan) gpPlan = await gpLoad();
     gpSel = null; gpUndo = []; gpRedo = []; gpTool = 'sel'; gpState = ''; gpStatus();
     gpView.z = 1; gpView.cx = GP_BASE.x + GP_BASE.w / 2; gpView.cy = GP_BASE.y + GP_BASE.h / 2; gpSetVb();
-    gpRender();
+    gpRender(); gpHueLoad();
   }
   async function gpClose() {
     if (gpSaveT || gpState === 'dirty') await gpSaveNow();
@@ -9244,7 +9276,8 @@
     };
     gpEl('gpSel').onchange = e => {
       const o = gpSelObj(); if (!o) return; gpPush();
-      if (e.target.id === 'gpLk') o.k = e.target.value; else if (e.target.id === 'gpRk') o.k = e.target.value; else if (e.target.id === 'gpName') o.n = e.target.value.slice(0, 24);
+      if (e.target.id === 'gpHue') { const v = e.target.value; if (v) { o.hue = v; const it = gpHueItem(v); if (it && !o.n) o.n = it.name.replace(/ \(Zone\)$/, '').slice(0, 24); } else delete o.hue; }
+      else if (e.target.id === 'gpLk') o.k = e.target.value; else if (e.target.id === 'gpRk') o.k = e.target.value; else if (e.target.id === 'gpName') o.n = e.target.value.slice(0, 24);
       gpRender(); gpSaveSoon();
     };
     gpEl('gpSel').oninput = e => { if (e.target.id === 'gpName') { const o = gpSelObj(); if (o) { o.n = e.target.value.slice(0, 24); gpRenderLayer(); gpSaveSoon(); } } };
@@ -9594,13 +9627,17 @@
     hueSt = st;
     if (box.contains(document.activeElement) && document.activeElement.type === 'range') return;
     if (!box.querySelector('.hue-list')) box.innerHTML = '<div class="hue-stopwrap"><button class="hue-stop" data-stop="1" aria-label="Alle Lichter aus"><span>AUS</span></button><div class="hue-stoplbl">NOT-AUS</div><div class="hue-zones"></div></div><div class="hue-planwrap"></div><div class="hue-list"></div>';
-    const pw = box.querySelector('.hue-planwrap');
-    if (huePlan && huePlan.img && huePlan.pins && huePlan.pins.length) {
+    const pw = box.querySelector('.hue-planwrap'), gpp = hueGpPins();
+    if (gpp.length) {
+      if (!pw.querySelector('.hue-plan.gp')) pw.innerHTML = '<div class="hue-plan gp"><div class="gp-bg"></div><div class="hue-pins"></div></div>';
+      const bg = pw.querySelector('.gp-bg'); if (bg.dataset.k !== hueGpKey) { bg.innerHTML = gpStaticSvg(hueGp); bg.dataset.k = hueGpKey; }
+      pw.querySelector('.hue-pins').innerHTML = huePinsHtml(gpp, st);
+    } else if (huePlan && huePlan.img && huePlan.pins && huePlan.pins.length) {
       if (!pw.querySelector('img')) pw.innerHTML = '<div class="hue-plan"><img alt="Plan"><div class="hue-pins"></div></div>';
       const im = pw.querySelector('img'); if (im.dataset.v !== String(huePlan.img.length)) { im.src = huePlan.img; im.dataset.v = String(huePlan.img.length); }
       pw.querySelector('.hue-pins').innerHTML = huePinsHtml(huePlan.pins, st);
     } else pw.innerHTML = '';
-    box.classList.toggle('hp', !!(huePlan && huePlan.img && huePlan.pins && huePlan.pins.length));
+    box.classList.toggle('hp', !!(gpp.length || (huePlan && huePlan.img && huePlan.pins && huePlan.pins.length)));
     const chip = l => '<button data-lt="' + l.id + '" data-on="' + (l.on ? 1 : 0) + '" style="' + (l.on ? 'background:#FFD84D;' : '') + '">' + (l.on ? '💡 ' : '') + escapeHtml(l.name) + '</button>';
     const sub = (id, inner, extra) => {
       if (!inner) return '';
@@ -9634,9 +9671,18 @@
       list.insertAdjacentHTML('beforeend', '<div class="hue-room"><div class="hue-row"><div class="hue-tog" style="cursor:default;">Weitere Lampen</div>' + sub('rest', inner) + '</div><div class="hue-sub" data-sub="rest" style="display:' + (hueOpen.has('rest') ? 'flex' : 'none') + '">' + inner + '</div></div>');
     }
   }
+  let hueGp = null, hueGpKey = '';
   async function huePlanFetch(force) {
     if (!force && huePlanAt && Date.now() - huePlanAt < 300000) return;
     try { huePlan = await hueApi('/hue/plan'); huePlanAt = Date.now(); } catch (e) {}
+    try { const g = await kvGet('padcfg', 'grundriss'); hueGp = g && g.plan ? gpNormalize(JSON.parse(g.plan)) : null; hueGpKey = g && g.plan ? String(g.at || '') + ':' + g.plan.length : ''; huePlanAt = Date.now(); } catch (e) {}
+  }
+  // Lampen aus dem Grundriss, die mit Hue verbunden sind (Position als Anteil 0..1)
+  function hueGpPins() {
+    if (!hueGp) return [];
+    const seen = new Set(), out = [];
+    hueGp.lamps.forEach(l => { if (!l.hue || seen.has(l.hue)) return; seen.add(l.hue); const q = l.hue.split(':'); out.push({ k: q[0], id: q[1], x: Math.min(1, Math.max(0, (l.x - 40) / 1180)), y: Math.min(1, Math.max(0, (l.y - 40) / 1250)) }); });
+    return out;
   }
   async function hueLoad(box, card) {
     if (hueBusy > Date.now()) return;
@@ -10756,7 +10802,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.128';
+  const APP_VERSION = '2.129';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
