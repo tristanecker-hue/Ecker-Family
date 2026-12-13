@@ -8788,7 +8788,7 @@
     A('garden', 'Gartentisch', 130, 130, '<g fill="' + CH + '" stroke="' + CHS + '" stroke-width="1.2"><circle cx="65" cy="13" r="12"/><circle cx="65" cy="117" r="12"/><circle cx="13" cy="65" r="12"/><circle cx="117" cy="65" r="12"/></g><circle cx="65" cy="65" r="32" fill="' + TOP + '" stroke="' + TOPS + '" stroke-width="2"/>');
     // Küche, Bad, Ofen (im Startplan fest eingebaut, hier frei verschiebbar)
     const FS = 'fill="#F8F5EF" stroke="#A99F8E" stroke-width="1.5"';
-    A('kuechenzeile', 'Küchenzeile', 235, 285, '<rect x="0" y="0" width="55" height="283" rx="2" ' + FS + '/><rect x="55" y="228" width="180" height="57" rx="2" ' + FS + '/>');
+    A('kuechenzeile', 'Küchenzeile', 235, 285, '<rect x="0" y="0" width="55" height="283" rx="2" ' + FS + '/><rect x="55" y="228" width="180" height="57" rx="2" ' + FS + '/>', true);
     A('theke', 'Theke', 237, 47, '<rect x="0" y="0" width="237" height="47" rx="2" fill="#EDE7DA" stroke="#A99F8E" stroke-width="1.5"/><path d="M82 0V47M132 0V47M185 0V47" stroke="#A99F8E" stroke-width="1.2"/>');
     A('hochschrank', 'Hochschrank', 51, 103, '<rect x="0" y="0" width="51" height="103" fill="#EDE7DA" stroke="#A99F8E" stroke-width="1.5"/><path d="M0 0L51 51M51 0L0 51M0 51L51 103M51 51L0 103" stroke="#A99F8E" stroke-width="1.2"/>');
     A('herd', 'Herd', 43, 58, '<rect x="0" y="0" width="43" height="58" rx="5" fill="#3A3F46"/><g fill="none" stroke="#9AA1AA" stroke-width="1.6"><circle cx="12" cy="15" r="7"/><circle cx="31" cy="15" r="7"/><circle cx="12" cy="43" r="7"/><circle cx="31" cy="43" r="7"/></g>');
@@ -8910,8 +8910,8 @@
       h += '<g data-c="doors" data-id="' + d.id + '">' + g + '</g>';
     });
     const itemSvg = it => { const T = GP_T[it.type]; return '<g data-c="items" data-id="' + it.id + '" transform="translate(' + it.cx + ' ' + it.cy + ') rotate(' + it.rot + ')"><g transform="translate(' + (-it.w / 2) + ' ' + (-it.h / 2) + ') scale(' + (it.w / T.w) + ' ' + (it.h / T.h) + ')">' + T.d + '</g></g>'; };
-    P.items.filter(i => GP_T[i.type].under).forEach(i => { h += itemSvg(i); });
-    P.items.filter(i => !GP_T[i.type].under).forEach(i => { h += itemSvg(i); });
+    P.items.filter(i => gpIsBack(i)).forEach(i => { h += itemSvg(i); });
+    P.items.filter(i => !gpIsBack(i)).forEach(i => { h += itemSvg(i); });
     if (lamps) P.lamps.forEach(l => { h += gpLampSvg(l); });
     return h;
     } finally { gpPlan = old; }
@@ -8959,6 +8959,7 @@
   }
 
   // ---------- Werkzeuge, Leisten ----------
+  const gpIsBack = i => i.bk !== undefined ? !!i.bk : !!GP_T[i.type].under;
   const GP_TOOLS = [['sel', '👆 Auswahl'], ['moebel', '🛋️ Möbel'], ['lamp', '💡 Lampe']];
   function gpTools() {
     gpEl('gpTabs').innerHTML = GP_TOOLS.map(t => '<button class="' + (gpTool === t[0] ? 'on' : '') + '" data-tool="' + t[0] + '">' + t[1] + '</button>').join('');
@@ -8979,7 +8980,7 @@
     b.classList.remove('hidden'); const c = gpSel.c; let h = '';
     const B = (a, t, cls) => '<button data-act="' + a + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + t + '</button>';
     h += '<div class="gp-row">' + B('rot90', '↻ 90°');
-    if (c === 'items') h += B('rotm', '⟲') + B('rotp', '⟳');
+    if (c === 'items') h += B('rotm', '⟲') + B('rotp', '⟳') + B('back', gpIsBack(o) ? '⬆ Nach vorne' : '⬇ In den Hintergrund');
     if (c === 'walls') h += B('tm', 'Dicke −') + B('tp', 'Dicke +');
     if (c === 'doors') h += B('flip', '⇄ Seite') + B('lm', 'Breite −') + B('lp', 'Breite +');
     if (c === 'wins') h += B('lm', 'Breite −') + B('lp', 'Breite +');
@@ -9011,6 +9012,7 @@
       else if (c === 'walls') { const mx = (o.x1 + o.x2) / 2, my = (o.y1 + o.y2) / 2, r = (x, y) => [mx - (y - my), my + (x - mx)]; const p1 = r(o.x1, o.y1), p2 = r(o.x2, o.y2); o.x1 = p1[0]; o.y1 = p1[1]; o.x2 = p2[0]; o.y2 = p2[1]; }
       else if (c === 'rooms') { const cx = o.pts.reduce((s, p) => s + p[0], 0) / o.pts.length, cy = o.pts.reduce((s, p) => s + p[1], 0) / o.pts.length; o.pts = o.pts.map(p => [gpF(cx - (p[1] - cy)), gpF(cy + (p[0] - cx))]); }
     }
+    else if (a === 'back') { o.bk = !gpIsBack(o); gpPlan.items = gpPlan.items.filter(x => x !== o); if (o.bk) gpPlan.items.unshift(o); else gpPlan.items.push(o); }
     else if (a === 'rotm') o.rot = ((o.rot - 15) % 360 + 360) % 360;
     else if (a === 'rotp') o.rot = (o.rot + 15) % 360;
     else if (a === 'tm') o.t = Math.max(4, o.t - 3);
@@ -9044,9 +9046,9 @@
     const P = gpPlan, k = 1 / gpSc();
     for (let i = P.lamps.length - 1; i >= 0; i--) { const l = P.lamps[i]; if (Math.hypot(p.x - l.x, p.y - l.y) <= Math.max(20, (l.k === 'disc' ? 24 : 16) * (l.s || 1) + 4 * k)) return { c: 'lamps', id: l.id }; }
     const hitItem = it => { const th = -it.rot * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th), dx = p.x - it.cx, dy = p.y - it.cy, lx = dx * cs - dy * sn, ly = dx * sn + dy * cs; return Math.abs(lx) <= it.w / 2 + 3 && Math.abs(ly) <= it.h / 2 + 3; };
-    for (let i = P.items.length - 1; i >= 0; i--) { const it = P.items[i]; if (!GP_T[it.type].under && hitItem(it)) return { c: 'items', id: it.id }; }
+    for (let i = P.items.length - 1; i >= 0; i--) { const it = P.items[i]; if (!gpIsBack(it) && hitItem(it)) return { c: 'items', id: it.id }; }
     // Wände, Böden, Türen und Fenster sind gesperrt (nicht auswählbar)
-    for (let i = P.items.length - 1; i >= 0; i--) { const it = P.items[i]; if (GP_T[it.type].under && hitItem(it)) return { c: 'items', id: it.id }; }
+    for (let i = P.items.length - 1; i >= 0; i--) { const it = P.items[i]; if (gpIsBack(it) && hitItem(it)) return { c: 'items', id: it.id }; }
     return null;
   }
   function gpSnapPt(p, skipId) {
@@ -10799,7 +10801,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.130';
+  const APP_VERSION = '2.131';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
