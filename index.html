@@ -1623,6 +1623,38 @@
     color: var(--danger);
     text-align: center;
   }
+  /* Grundriss-Editor */
+  #gpScreen { position:fixed; inset:0; z-index:9100; background:#F4F1EA; display:flex; flex-direction:column; color:var(--ink); }
+  #gpScreen.hidden { display:none !important; }
+  #gpScreen button { font:inherit; font-size:14px; color:var(--ink); background:#fff; border:2px solid var(--ink); border-radius:12px; padding:0 10px; min-height:40px; cursor:pointer; }
+  #gpScreen button:disabled { opacity:.35; cursor:default; }
+  #gpScreen button.on { background:#FFD84D; }
+  #gpScreen button.danger { color:#A8352A; }
+  #gpScreen button.q { border-color:transparent; background:transparent; color:#5B6169; font-size:13px; }
+  .gp-top { display:flex; align-items:center; gap:10px; padding:8px 10px; padding-top:calc(8px + env(safe-area-inset-top)); background:#FFFDF8; border-bottom:1px solid var(--line); }
+  .gp-top b { font-size:17px; flex:1; }
+  #gpStat { font-size:13px; color:var(--ink-soft); }
+  .gp-wrap { position:relative; flex:1; min-height:120px; }
+  #gpSvg { width:100%; height:100%; display:block; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .gp-zoom { position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:6px; }
+  .gp-zoom button { width:44px; padding:0; font-size:22px; line-height:1; background:rgba(255,255,255,.94) !important; }
+  .gp-panel { background:#FFFDF8; border-top:1px solid var(--line); max-height:48vh; overflow-y:auto; padding:6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .gp-tabs, .gp-opts, .gp-row, .gp-glob { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .gp-tabs { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; }
+  .gp-tabs button { flex:0 0 auto; }
+  .gp-opts { padding:4px 0; min-height:30px; }
+  .gp-opts button { min-height:34px !important; font-size:13px !important; }
+  .gp-l { font-size:12px; color:var(--ink-soft); font-weight:700; }
+  .gp-n { font-size:12.5px; color:var(--ink-soft); }
+  .gp-pal { display:flex; gap:6px; overflow-x:auto; width:100%; padding:2px 0 4px; -webkit-overflow-scrolling:touch; }
+  #gpScreen .gp-chip { flex:0 0 auto; width:84px; min-height:64px; padding:4px 2px; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; line-height:1.1; text-align:center; border-width:1.5px; }
+  .gp-sel { border-top:1px dashed var(--line); margin-top:4px; padding-top:6px; display:flex; flex-direction:column; gap:6px; }
+  .gp-sel input[type=text], .gp-sel select { font:inherit; font-size:14px; padding:8px 10px; border:2px solid var(--ink); border-radius:10px; background:#fff; min-height:40px; }
+  .gp-sel input[type=text] { flex:1; min-width:120px; }
+  .gp-nudge button { width:42px; padding:0 !important; }
+  .gp-nudge button.q { width:auto; padding:0 8px !important; }
+  .gp-glob { margin-top:6px; padding-top:6px; border-top:1px solid var(--line); }
+  .gp-glob .sp { flex:1; }
 </style>
 </head>
 <body class="login-bg">
@@ -1862,6 +1894,39 @@
   </div>
 
   <!-- Spiele -->
+  <div id="gpScreen" class="hidden">
+    <div class="gp-top"><button id="gpBack">← Fertig</button><b>Grundriss</b><span id="gpStat"></span></div>
+    <div class="gp-wrap">
+      <svg id="gpSvg" viewBox="40 40 1180 1250" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grundriss-Editor">
+        <defs>
+          <pattern id="gp-oak" width="120" height="40" patternUnits="userSpaceOnUse"><rect width="120" height="40" fill="#E6D2B0"/><path d="M0 0H120M0 20H120" stroke="#D3BC93" stroke-width="1.2"/><path d="M45 0V20M105 20V40" stroke="#D3BC93" stroke-width="1.2"/></pattern>
+          <pattern id="gp-oakL" width="120" height="40" patternUnits="userSpaceOnUse"><rect width="120" height="40" fill="#EFE4CD"/><path d="M0 0H120M0 20H120" stroke="#DFCFAF" stroke-width="1.2"/><path d="M70 0V20M20 20V40" stroke="#DFCFAF" stroke-width="1.2"/></pattern>
+          <pattern id="gp-tileB" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#D5E3E9"/><path d="M0 0H28M0 0V28" stroke="#BBCFD8" stroke-width="1"/></pattern>
+          <pattern id="gp-tileS" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#E8E3D9"/><path d="M0 0H40M0 0V40" stroke="#D5CEC0" stroke-width="1"/></pattern>
+          <pattern id="gp-pave" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#DCD7CB"/><path d="M0 0H64M0 16H64M32 0V16M0 16V32" stroke="#C7C1B3" stroke-width="1.2"/></pattern>
+          <pattern id="gp-blush" width="120" height="40" patternUnits="userSpaceOnUse"><rect width="120" height="40" fill="#FBE3DB"/><path d="M0 0H120M0 20H120" stroke="#F3CFC3" stroke-width="1.2"/><path d="M70 0V20M20 20V40" stroke="#F3CFC3" stroke-width="1.2"/></pattern>
+          <pattern id="gp-mint" width="120" height="40" patternUnits="userSpaceOnUse"><rect width="120" height="40" fill="#DDF1E4"/><path d="M0 0H120M0 20H120" stroke="#C5E3D0" stroke-width="1.2"/><path d="M70 0V20M20 20V40" stroke="#C5E3D0" stroke-width="1.2"/></pattern>
+          <pattern id="gp-lav" width="120" height="40" patternUnits="userSpaceOnUse"><rect width="120" height="40" fill="#E9E3F6"/><path d="M0 0H120M0 20H120" stroke="#D6CCEC" stroke-width="1.2"/><path d="M70 0V20M20 20V40" stroke="#D6CCEC" stroke-width="1.2"/></pattern>
+          <pattern id="gp-gridp" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#E4DDCB" stroke-width="1"/></pattern>
+        </defs>
+        <rect x="-3000" y="-3000" width="7000" height="7000" fill="#F4F1EA"/>
+        <rect id="gpGrid" x="-3000" y="-3000" width="7000" height="7000" fill="url(#gp-gridp)"/>
+        <g id="gpLayer"></g>
+        <g id="gpUi"></g>
+      </svg>
+      <div class="gp-zoom"><button id="gpZin" aria-label="Hineinzoomen">+</button><button id="gpZout" aria-label="Herauszoomen">−</button><button id="gpFit" aria-label="Ganze Wohnung zeigen" style="font-size:16px">⤢</button></div>
+    </div>
+    <div class="gp-panel">
+      <div id="gpTabs" class="gp-tabs"></div>
+      <div id="gpOpts" class="gp-opts"></div>
+      <div id="gpSel" class="gp-sel hidden"></div>
+      <div class="gp-glob">
+        <button id="gpUndo" disabled aria-label="Rückgängig">↶</button><button id="gpRedo" disabled aria-label="Wiederholen">↷</button>
+        <span class="sp"></span>
+        <button id="gpExp" class="q">Als Bild</button><button id="gpStart" class="q">Startplan</button><button id="gpNew" class="q">Neu erstellen</button>
+      </div>
+    </div>
+  </div>
   <div id="hausiScreen" class="hidden">
     <div class="summary-header">
       <button class="back-btn" onclick="if(hq){hausiMenu()}else if(hqFach){hqFach=null;hausiMenu(true)}else{goHome()}">←</button>
@@ -2179,6 +2244,13 @@
       <div class="set-note" style="margin-top:0;">Nur für Tristan und Claudia sichtbar. «Online» = in den letzten 4 Minuten aktiv, sonst zuletzt aktiv.</div>
       <div id="prList"></div>
       <button class="btn" onclick="presSettings()" style="margin-top:6px;">Aktualisieren</button>
+      </details>
+    </div>
+    <div class="card hidden" id="gpCard">
+      <details>
+      <summary style="cursor:pointer;" class="card-title">🏠 Grundriss</summary>
+      <div class="set-note" style="margin-top:0;">Plan der Wohnung mit Möbeln und Lampen. Wände, Türen, Fenster und Böden bearbeiten, Möbel und Lampen setzen und verschieben oder den Plan ganz neu zeichnen.</div>
+      <button class="btn" onclick="gpOpen()" style="margin-top:8px;">Grundriss öffnen</button>
       </details>
     </div>
     <div class="card hidden" id="wsCard">
@@ -3531,7 +3603,7 @@
     document.getElementById('settingsScreen').classList.remove('hidden');
     window.scrollTo(0, 0);
     document.getElementById('settingsAdmin').classList.toggle('hidden', !isAdmin());
-    renderThemes(); gcalRender(); pushRender(); odRender(); padRender(); fotoSettings(); bdSettings(); wasteSettings(); presSettings(); wxfxSettings(); seasonSettings();
+    renderThemes(); gcalRender(); pushRender(); odRender(); padRender(); fotoSettings(); bdSettings(); wasteSettings(); presSettings(); gpSettings(); wxfxSettings(); seasonSettings();
     if (isAdmin()) renderSettings();
     applyAvatars();
   }
@@ -8663,6 +8735,528 @@
     for (const k of keys) { let d = null; try { d = await kvGet('presence', k); } catch (e) { d = 'err'; } rows.push([k, d]); }
     document.getElementById('prList').innerHTML = rows.map(([k, d]) => `<div class="set-row"><span>${escapeHtml(ACCOUNTS[k] || k)}</span><span style="text-align:right;">${d === 'err' ? 'nicht lesbar (Regeln?)' : escapeHtml(presText(d && d.at)) + (d && d.at && d.dev ? '<br><small>' + escapeHtml(d.dev) + '</small>' : '')}</span></div>`).join('');
   }
+  // ===================== Grundriss-Editor (Einstellungen) =====================
+  // Plan = { v, walls[{id,x1,y1,x2,y2,t}], rooms[{id,pts,k}], wins[{id,x,y,len,a,t}],
+  //          doors[{id,hx,hy,len,a,s}], items[{id,type,cx,cy,w,h,rot}], lamps[{id,x,y,k,n,s}] }
+  // Einheit: ca. 1 cm. Speicherung: Firestore padcfg/grundriss (nur Tristan und Claudia schreiben), lokal als Rückfall.
+  const GP_KINDS = { oak: ['Parkett', '#E6D2B0'], oakL: ['Parkett hell', '#EFE4CD'], tileS: ['Fliesen sand', '#E8E3D9'], tileB: ['Fliesen blau', '#D5E3E9'], pave: ['Pflaster', '#DCD7CB'], grey: ['Beton grau', '#D8D5CD'], blush: ['Rosa', '#FBE3DB'], mint: ['Mint', '#DDF1E4'], lav: ['Lavendel', '#E9E3F6'], grass: ['Wiese', '#DDEBC8'] };
+  const GP_LAMPS = { decke: 'Decke', haenge: 'Hängelampe', disc: 'Deckenlampe flach', steh: 'Stehlampe', wand: 'Wandlampe' };
+  const GP_DEFAULT_JSON = '{"v":1,"walls":[{"id":"w1","x1":222,"y1":73.0,"x2":1165,"y2":73.0,"t":14},{"id":"w2","x1":1157.5,"y1":66,"x2":1157.5,"y2":1030,"t":15},{"id":"w3","x1":228.0,"y1":66,"x2":228.0,"y2":397,"t":12},{"id":"w4","x1":222,"y1":361.0,"x2":270,"y2":361.0,"t":12},{"id":"w5","x1":361.0,"y1":66,"x2":361.0,"y2":417,"t":12},{"id":"w6","x1":345,"y1":363.5,"x2":602,"y2":363.5,"t":13},{"id":"w7","x1":605.0,"y1":280,"x2":605.0,"y2":420,"t":10},{"id":"w8","x1":226.5,"y1":500,"x2":226.5,"y2":525,"t":13},{"id":"w9","x1":220,"y1":518.5,"x2":340,"y2":518.5,"t":13},{"id":"w10","x1":78,"y1":533.5,"x2":320,"y2":533.5,"t":13},{"id":"w11","x1":84.5,"y1":527,"x2":84.5,"y2":727,"t":13},{"id":"w12","x1":78,"y1":712.0,"x2":320,"y2":712.0,"t":20},{"id":"w13","x1":314.0,"y1":520,"x2":314.0,"y2":590,"t":12},{"id":"w14","x1":314.0,"y1":670,"x2":314.0,"y2":702,"t":12},{"id":"w15","x1":83.0,"y1":712,"x2":83.0,"y2":1130,"t":16},{"id":"w16","x1":438.5,"y1":512,"x2":438.5,"y2":1130,"t":13},{"id":"w17","x1":75,"y1":1122.5,"x2":170,"y2":1122.5,"t":15},{"id":"w18","x1":415,"y1":1122.5,"x2":445,"y2":1122.5,"t":15},{"id":"w19","x1":432,"y1":1018.0,"x2":515,"y2":1018.0,"t":16},{"id":"w20","x1":750,"y1":1018.0,"x2":925,"y2":1018.0,"t":16},{"id":"w21","x1":1050,"y1":1018.0,"x2":1165,"y2":1018.0,"t":16},{"id":"w22","x1":858.5,"y1":542,"x2":858.5,"y2":1018,"t":13},{"id":"w23","x1":955,"y1":636.5,"x2":1147,"y2":636.5,"t":13},{"id":"w24","x1":972.5,"y1":447,"x2":972.5,"y2":547,"t":11},{"id":"w25","x1":972.5,"y1":620,"x2":972.5,"y2":642,"t":11},{"id":"w26","x1":866.5,"y1":66,"x2":866.5,"y2":447,"t":13},{"id":"w27","x1":957,"y1":443.5,"x2":1147,"y2":443.5,"t":13}],"rooms":[{"pts":[[90,1135],[445,1135],[445,1030],[1180,1030],[1180,1255],[90,1255]],"k":"pave","id":"r49"},{"pts":[[605,72],[862,72],[862,447],[960,447],[960,645],[858,645],[858,1012],[440,1012],[440,525],[222,525],[222,357],[345,357],[345,370],[605,370]],"k":"oak","id":"r50"},{"pts":[[367,72],[605,72],[605,357],[367,357]],"k":"tileS","id":"r51"},{"pts":[[231,72],[355,72],[355,357],[231,357]],"k":"grey","id":"r52"},{"pts":[[231,357],[445,357],[445,525],[231,525]],"k":"tileS","id":"r53"},{"pts":[[91,722],[432,722],[432,1115],[91,1115]],"k":"oakL","id":"r54"},{"pts":[[320,525],[432,525],[432,725],[320,725]],"k":"oakL","id":"r55"},{"pts":[[873,80],[1150,80],[1150,440],[873,440]],"k":"oakL","id":"r56"},{"pts":[[865,645],[1150,645],[1150,1010],[865,1010]],"k":"oakL","id":"r57"},{"pts":[[91,540],[308,540],[308,702],[91,702]],"k":"tileB","id":"r58"},{"pts":[[978,450],[1150,450],[1150,630],[978,630]],"k":"tileB","id":"r59"}],"wins":[{"id":"n28","x":502.5,"y":73.0,"len":115,"a":0,"t":14},{"id":"n29","x":730.0,"y":73.0,"len":120,"a":0,"t":14},{"id":"n30","x":952.5,"y":73.0,"len":115,"a":0,"t":14},{"id":"n31","x":1157.5,"y":548.5,"len":77,"a":90,"t":15},{"id":"n32","x":577.5,"y":1018.0,"len":125,"a":0,"t":16},{"id":"n33","x":695.0,"y":1018.0,"len":110,"a":0,"t":16},{"id":"n34","x":987.5,"y":1018.0,"len":125,"a":0,"t":16},{"id":"n35","x":292.5,"y":1122.5,"len":245,"a":0,"t":15}],"doors":[{"id":"d36","hx":235,"hy":500,"len":92,"a":-90,"s":1},{"id":"d37","hx":345,"hy":355,"len":75,"a":180,"s":1},{"id":"d38","hx":305,"hy":590,"len":80,"a":90,"s":1},{"id":"d39","hx":422,"hy":520,"len":82,"a":180,"s":-1},{"id":"d40","hx":877,"hy":436,"len":76,"a":0,"s":-1},{"id":"d41","hx":872,"hy":645,"len":76,"a":0,"s":1},{"id":"d42","hx":980,"hy":618,"len":71,"a":-90,"s":1},{"id":"d43","hx":640,"hy":1016,"len":55,"a":0,"s":-1},{"id":"d44","hx":750,"hy":1016,"len":55,"a":180,"s":1},{"id":"d45","hx":930,"hy":1016,"len":60,"a":0,"s":-1},{"id":"d46","hx":1050,"hy":1016,"len":60,"a":180,"s":1},{"id":"d47","hx":300,"hy":1122,"len":52,"a":0,"s":-1},{"id":"d48","hx":404,"hy":1122,"len":52,"a":180,"s":1}],"items":[{"id":"i60","type":"kuechenzeile","cx":484.5,"cy":214.5,"w":235,"h":285,"rot":0},{"id":"i61","type":"theke","cx":483.5,"cy":393.5,"w":237,"h":47,"rot":0},{"id":"i62","type":"hochschrank","cx":394.5,"cy":143.5,"w":51,"h":103,"rot":0},{"id":"i63","type":"herd","cx":395.5,"cy":244.0,"w":43,"h":58,"rot":0},{"id":"i64","type":"spuele","cx":479.0,"cy":329.5,"w":54,"h":27,"rot":0},{"id":"i65","type":"rundobjekt","cx":325.0,"cy":102.0,"w":60,"h":60,"rot":0},{"id":"i66","type":"ofen","cx":814.0,"cy":602.5,"w":68,"h":125,"rot":0},{"id":"i67","type":"badewanne","cx":122.0,"cy":623.0,"w":58,"h":162,"rot":0},{"id":"i68","type":"wc","cx":201.0,"cy":581.0,"w":30,"h":72,"rot":0},{"id":"i69","type":"dusche","cx":1018.0,"cy":492.0,"w":66,"h":68,"rot":0},{"id":"i70","type":"wc2","cx":1104.0,"cy":483.0,"w":28,"h":56,"rot":0},{"id":"i71","type":"rugRound","cx":580,"cy":610,"w":null,"h":null,"rot":0},{"id":"i72","type":"bedDouble","cx":245,"cy":837,"w":null,"h":null,"rot":0},{"id":"i73","type":"nightstand","cx":145,"cy":765,"w":null,"h":null,"rot":0},{"id":"i74","type":"nightstand","cx":345,"cy":765,"w":null,"h":null,"rot":0},{"id":"i75","type":"wardrobe","cx":112,"cy":1030,"w":140,"h":40,"rot":90},{"id":"i76","type":"bedDouble","cx":1025,"cy":187,"w":null,"h":null,"rot":0},{"id":"i77","type":"nightstand","cx":925,"cy":115,"w":null,"h":null,"rot":0},{"id":"i78","type":"nightstand","cx":1125,"cy":115,"w":null,"h":null,"rot":0},{"id":"i79","type":"bedSingle","cx":1085,"cy":745,"w":90,"h":170,"rot":0},{"id":"i80","type":"desk","cx":935,"cy":813,"w":100,"h":46,"rot":0},{"id":"i81","type":"chair","cx":936,"cy":857,"w":36,"h":30,"rot":0},{"id":"i82","type":"woodDiningBank","cx":735,"cy":270,"w":null,"h":null,"rot":90},{"id":"i83","type":"corner","cx":556,"cy":870,"w":null,"h":null,"rot":270},{"id":"i84","type":"woodTable","cx":600,"cy":800,"w":115,"h":63,"rot":90},{"id":"i85","type":"eggChair","cx":580,"cy":610,"w":null,"h":null,"rot":0},{"id":"i86","type":"hutch","cx":745,"cy":106,"w":126,"h":52,"rot":0},{"id":"i87","type":"stoneTop","cx":632,"cy":132,"w":null,"h":null,"rot":0},{"id":"i88","type":"doubleBasin","cx":268,"cy":550,"w":70,"h":36,"rot":0},{"id":"i89","type":"doubleBasin","cx":1104,"cy":583,"w":90,"h":45,"rot":90},{"id":"i90","type":"tvBoard","cx":829,"cy":800,"w":null,"h":null,"rot":90},{"id":"i91","type":"kallax","cx":834,"cy":925,"w":null,"h":null,"rot":90},{"id":"i92","type":"cornerCab","cx":834,"cy":107,"w":null,"h":null,"rot":90},{"id":"i93","type":"sideboard","cx":632,"cy":330,"w":null,"h":null,"rot":270},{"id":"i94","type":"dogBed","cx":500,"cy":690,"w":null,"h":null,"rot":0},{"id":"i95","type":"plant","cx":810,"cy":985,"w":null,"h":null,"rot":0},{"id":"i96","type":"garden","cx":742,"cy":1107,"w":null,"h":null,"rot":0}],"lamps":[{"id":"l97","x":600,"y":800,"k":"haenge","n":"Esstisch"},{"id":"l98","x":735,"y":270,"k":"disc","n":"Küche"}]}';
+  const GP_T = (() => {
+    const WH = '#FBF8F2', C1 = '#B8AE9C', TEAL = '#8FA7AB', TEALD = '#6F888C', WOOD = '#E4D9C4', WOODS = '#B5A78C', TOP = '#F6EFE2', TOPS = '#BFA57C', CH = '#B9A68A', CHS = '#8E7C5F';
+    const t = {};
+    const A = (k, n, w, h, d, under) => { t[k] = { n, w, h, d, under: !!under }; };
+    A('doubleBasin', 'Doppel-Lavabo', 100, 45, '<rect x="1" y="1" width="98" height="43" rx="4" fill="#FBFBF9" stroke="#9AA7AD" stroke-width="1.5"/><ellipse cx="27" cy="26" rx="18" ry="13" fill="#E3EEF2" stroke="#B2C3CA" stroke-width="1.3"/><ellipse cx="73" cy="26" rx="18" ry="13" fill="#E3EEF2" stroke="#B2C3CA" stroke-width="1.3"/><circle cx="27" cy="8" r="2.5" fill="#9AA7AD"/><circle cx="73" cy="8" r="2.5" fill="#9AA7AD"/>');
+    A('stoneTop', 'Arbeitsplatte schwarz', 60, 110, '<rect x="1" y="1" width="58" height="108" rx="2" fill="#2A2D32" stroke="#14161A" stroke-width="1.5"/><rect x="5" y="5" width="50" height="100" rx="1" fill="none" stroke="#454A52" stroke-width="1"/><path d="M12 20L30 8M20 60L48 30M14 98L40 78" stroke="#3A3F46" stroke-width="1.4" fill="none"/>');
+    A('woodDining', 'Holz-Esstisch', 230, 140, '<g fill="#B9A68A" stroke="#8E7C5F" stroke-width="1.2"><rect x="40" y="3" width="34" height="17" rx="5"/><rect x="98" y="3" width="34" height="17" rx="5"/><rect x="156" y="3" width="34" height="17" rx="5"/><rect x="40" y="120" width="34" height="17" rx="5"/><rect x="98" y="120" width="34" height="17" rx="5"/><rect x="156" y="120" width="34" height="17" rx="5"/></g><rect x="20" y="22" width="190" height="96" rx="4" fill="#A97B4A" stroke="#7C5630" stroke-width="1.6"/><path d="M20 54H210M20 86H210" stroke="#8F6538" stroke-width="1"/>');
+    A('woodDiningBank', 'Esstisch mit Bank', 230, 140, '<rect x="26" y="2" width="178" height="18" rx="3" fill="#B98B58" stroke="#7C5630" stroke-width="1.4"/><path d="M26 8H204M26 14H204" stroke="#8F6538" stroke-width="0.8"/><g fill="#B9A68A" stroke="#8E7C5F" stroke-width="1.2"><rect x="40" y="120" width="34" height="17" rx="5"/><rect x="98" y="120" width="34" height="17" rx="5"/><rect x="156" y="120" width="34" height="17" rx="5"/></g><rect x="20" y="22" width="190" height="96" rx="4" fill="#A97B4A" stroke="#7C5630" stroke-width="1.6"/><path d="M20 54H210M20 86H210" stroke="#8F6538" stroke-width="1"/>');
+    A('tvBoard', 'TV-Lowboard', 170, 45, '<rect x="1" y="1" width="168" height="43" rx="2" fill="#C9A56A" stroke="#8E6B3A" stroke-width="1.5"/><path d="M57 1V44M113 1V44M1 28H169" stroke="#8E6B3A" stroke-width="1.1"/><rect x="40" y="6" width="90" height="7" rx="2" fill="#3A3F46"/>');
+    A('kallax', 'Regal weiss', 70, 35, '<rect x="1" y="1" width="68" height="33" rx="2" fill="#FFFFFF" stroke="#BDB7AA" stroke-width="1.5"/><path d="M35 1V34M1 17H69" stroke="#BDB7AA" stroke-width="1.2"/>');
+    A('kallaxTall', 'Regal schmal', 35, 35, '<rect x="1" y="1" width="33" height="33" rx="2" fill="#FFFFFF" stroke="#BDB7AA" stroke-width="1.5"/><path d="M1 17H34" stroke="#BDB7AA" stroke-width="1.2"/>');
+    A('cornerCab', 'Eckschrank', 55, 55, '<path d="M1 1H54L1 54Z" fill="#C79A5E" stroke="#8E6B3A" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 14L40 14" stroke="#8E6B3A" stroke-width="1"/>');
+    A('sideboard', 'Sideboard', 110, 40, '<rect x="1" y="1" width="108" height="38" rx="2" fill="#FFFFFF" stroke="#BDB7AA" stroke-width="1.5"/><rect x="1" y="1" width="108" height="13" fill="#D9B98A" stroke="#BDB7AA" stroke-width="1.2"/><path d="M55 14V39" stroke="#BDB7AA" stroke-width="1.2"/>');
+    A('dogBed', 'Hundebett', 60, 50, '<ellipse cx="30" cy="25" rx="29" ry="24" fill="#CFC6B6" stroke="#A79E8C" stroke-width="1.5"/><ellipse cx="30" cy="25" rx="19" ry="14" fill="#B9B3A6"/>');
+    A('corner', 'Ecksofa', 270, 215, '<path d="M1 1H269V91H91V214H1Z" fill="#77796A" stroke="#55574A" stroke-width="1.5" stroke-linejoin="round"/><path d="M1 1H269V26H26V214H1Z" fill="#5E6052"/><path d="M91 26V91M180 26V91M26 91H91M26 150H91" stroke="#55574A" stroke-width="1.1" fill="none"/>');
+    A('bench', 'Bank', 115, 34, '<rect x="1" y="1" width="113" height="32" rx="3" fill="#B98B58" stroke="#7C5630" stroke-width="1.6"/><path d="M1 11.7H114M1 22.3H114" stroke="#8F6538" stroke-width="1"/>');
+    A('stoneTable', 'Steintisch', 160, 85, '<rect x="1" y="1" width="158" height="83" rx="3" fill="#B7B4AD" stroke="#6F6D67" stroke-width="1.6"/><rect x="6" y="6" width="148" height="73" rx="2" fill="#C9C6BF" stroke="#A09D96" stroke-width="1"/><path d="M30 14L58 40L44 70M110 10L96 36L128 58M70 76L86 54" fill="none" stroke="#A9A69F" stroke-width="1"/>');
+    A('drawer2', 'Kommode', 60, 45, '<rect x="1" y="1" width="58" height="43" rx="3" fill="#A97B4A" stroke="#7C5630" stroke-width="1.6"/><rect x="5" y="5" width="50" height="16" rx="2" fill="#B98B58" stroke="#7C5630" stroke-width="1"/><rect x="5" y="24" width="50" height="16" rx="2" fill="#B98B58" stroke="#7C5630" stroke-width="1"/><rect x="24" y="11" width="12" height="3" rx="1.5" fill="#5C3D1F"/><rect x="24" y="30" width="12" height="3" rx="1.5" fill="#5C3D1F"/>');
+    A('woodTable', 'Holztisch', 115, 63, '<rect x="1" y="1" width="113" height="61" rx="3" fill="#A97B4A" stroke="#7C5630" stroke-width="1.6"/><path d="M1 21H114M1 42H114" stroke="#8F6538" stroke-width="1"/>');
+    A('eggChair', 'Hängesessel', 80, 95, '<ellipse cx="40" cy="48" rx="38" ry="46" fill="#5C5247" stroke="#3B342C" stroke-width="1.5"/><ellipse cx="40" cy="48" rx="30" ry="38" fill="none" stroke="#7A6D5E" stroke-width="1.2" stroke-dasharray="5 3"/><ellipse cx="40" cy="54" rx="25" ry="28" fill="#4B4E55" stroke="#35373C" stroke-width="1.2"/><circle cx="40" cy="6" r="4" fill="#3A3F46"/>');
+    A('rugRound', 'Teppich rund', 150, 150, '<circle cx="75" cy="75" r="75" fill="#8B8C7E" opacity="0.7"/>', true);
+    A('hutch', 'Vitrine', 120, 48, '<rect x="1" y="1" width="118" height="46" rx="2" fill="#C79A5E" stroke="#8E6B3A" stroke-width="1.5"/><rect x="1" y="1" width="118" height="14" fill="#B4854A"/><path d="M40 15V47M80 15V47" stroke="#8E6B3A" stroke-width="1.2"/><rect x="7" y="21" width="27" height="20" rx="2" fill="#E8DCC4" opacity="0.75"/><rect x="46" y="21" width="28" height="20" rx="2" fill="#E8DCC4" opacity="0.75"/><rect x="86" y="21" width="27" height="20" rx="2" fill="#E8DCC4" opacity="0.75"/>');
+    A('bedDouble', 'Doppelbett', 150, 185, '<rect x="1" y="1" width="148" height="183" rx="8" fill="' + WH + '" stroke="' + C1 + '" stroke-width="1.6"/><rect x="1" y="92" width="148" height="92" rx="6" fill="#9DB4B8"/><rect x="14" y="13" width="56" height="30" rx="8" fill="#fff" stroke="#CFC7B8"/><rect x="80" y="13" width="56" height="30" rx="8" fill="#fff" stroke="#CFC7B8"/>');
+    A('bedSingle', 'Einzelbett', 90, 190, '<rect x="1" y="1" width="88" height="188" rx="8" fill="' + WH + '" stroke="' + C1 + '" stroke-width="1.6"/><rect x="1" y="95" width="88" height="94" rx="6" fill="#9DB4B8"/><rect x="12" y="12" width="66" height="30" rx="8" fill="#fff" stroke="#CFC7B8"/>');
+    A('nightstand', 'Nachttisch', 30, 30, '<rect x="1" y="1" width="28" height="28" rx="4" fill="' + WOOD + '" stroke="' + WOODS + '" stroke-width="1.4"/>');
+    A('wardrobe', 'Schrank', 120, 50, '<rect x="1" y="1" width="118" height="48" rx="3" fill="' + WOOD + '" stroke="' + WOODS + '" stroke-width="1.4"/><path d="M40 1V49M80 1V49" stroke="' + WOODS + '" stroke-width="1.2"/>');
+    A('desk', 'Schreibtisch', 120, 55, '<rect x="1" y="1" width="118" height="53" rx="4" fill="' + TOP + '" stroke="' + TOPS + '" stroke-width="1.6"/>');
+    A('chair', 'Stuhl', 40, 40, '<rect x="1" y="1" width="38" height="38" rx="9" fill="' + CH + '" stroke="' + CHS + '" stroke-width="1.2"/>');
+    A('dining', 'Esstisch', 190, 130, '<g fill="' + CH + '" stroke="' + CHS + '" stroke-width="1.2"><rect x="40" y="3" width="34" height="18" rx="5"/><rect x="116" y="3" width="34" height="18" rx="5"/><rect x="40" y="109" width="34" height="18" rx="5"/><rect x="116" y="109" width="34" height="18" rx="5"/><rect x="3" y="40" width="18" height="50" rx="5"/><rect x="169" y="40" width="18" height="50" rx="5"/></g><rect x="25" y="25" width="140" height="80" rx="12" fill="' + TOP + '" stroke="' + TOPS + '" stroke-width="2"/>');
+    A('sofa', 'Sofa', 190, 85, '<rect x="1" y="1" width="188" height="83" rx="12" fill="' + TEAL + '" stroke="#6C8387" stroke-width="1.5"/><rect x="1" y="1" width="188" height="24" rx="10" fill="' + TEALD + '"/><rect x="1" y="1" width="22" height="83" rx="10" fill="' + TEALD + '"/><rect x="167" y="1" width="22" height="83" rx="10" fill="' + TEALD + '"/><path d="M95 25V84" stroke="#6C8387" stroke-width="1.2"/>');
+    A('armchair', 'Sessel', 70, 70, '<rect x="1" y="1" width="68" height="68" rx="12" fill="' + TEAL + '" stroke="#6C8387" stroke-width="1.5"/><rect x="1" y="1" width="68" height="20" rx="10" fill="' + TEALD + '"/>');
+    A('coffee', 'Couchtisch', 100, 56, '<rect x="1" y="1" width="98" height="54" rx="8" fill="' + TOP + '" stroke="' + TOPS + '" stroke-width="2"/>');
+    A('table', 'Tisch', 140, 80, '<rect x="1" y="1" width="138" height="78" rx="10" fill="' + TOP + '" stroke="' + TOPS + '" stroke-width="2"/>');
+    A('tv', 'TV-Möbel', 140, 36, '<rect x="1" y="1" width="138" height="34" rx="3" fill="' + WOOD + '" stroke="' + WOODS + '" stroke-width="1.4"/><rect x="30" y="10" width="80" height="6" rx="2" fill="#3A3F46"/>');
+    A('shelf', 'Regal', 80, 30, '<rect x="1" y="1" width="78" height="28" rx="2" fill="' + WOOD + '" stroke="' + WOODS + '" stroke-width="1.4"/><path d="M27 1V29M53 1V29" stroke="' + WOODS + '" stroke-width="1.1"/>');
+    A('rug', 'Teppich', 180, 120, '<rect x="0" y="0" width="180" height="120" rx="10" fill="#CDBBA1" opacity="0.7"/>', true);
+    A('plant', 'Pflanze', 40, 40, '<circle cx="20" cy="20" r="19" fill="#86A582"/><circle cx="20" cy="20" r="10" fill="#6F9070"/>');
+    A('garden', 'Gartentisch', 130, 130, '<g fill="' + CH + '" stroke="' + CHS + '" stroke-width="1.2"><circle cx="65" cy="13" r="12"/><circle cx="65" cy="117" r="12"/><circle cx="13" cy="65" r="12"/><circle cx="117" cy="65" r="12"/></g><circle cx="65" cy="65" r="32" fill="' + TOP + '" stroke="' + TOPS + '" stroke-width="2"/>');
+    // Küche, Bad, Ofen (im Startplan fest eingebaut, hier frei verschiebbar)
+    const FS = 'fill="#F8F5EF" stroke="#A99F8E" stroke-width="1.5"';
+    A('kuechenzeile', 'Küchenzeile', 235, 285, '<rect x="0" y="0" width="55" height="283" rx="2" ' + FS + '/><rect x="55" y="228" width="180" height="57" rx="2" ' + FS + '/>');
+    A('theke', 'Theke', 237, 47, '<rect x="0" y="0" width="237" height="47" rx="2" fill="#EDE7DA" stroke="#A99F8E" stroke-width="1.5"/><path d="M82 0V47M132 0V47M185 0V47" stroke="#A99F8E" stroke-width="1.2"/>');
+    A('hochschrank', 'Hochschrank', 51, 103, '<rect x="0" y="0" width="51" height="103" fill="#EDE7DA" stroke="#A99F8E" stroke-width="1.5"/><path d="M0 0L51 51M51 0L0 51M0 51L51 103M51 51L0 103" stroke="#A99F8E" stroke-width="1.2"/>');
+    A('herd', 'Herd', 43, 58, '<rect x="0" y="0" width="43" height="58" rx="5" fill="#3A3F46"/><g fill="none" stroke="#9AA1AA" stroke-width="1.6"><circle cx="12" cy="15" r="7"/><circle cx="31" cy="15" r="7"/><circle cx="12" cy="43" r="7"/><circle cx="31" cy="43" r="7"/></g>');
+    A('spuele', 'Spüle', 54, 27, '<rect x="0" y="0" width="54" height="27" rx="6" fill="#D9E5EB" stroke="#8C9AA2" stroke-width="1.5"/><circle cx="28" cy="13" r="3.5" fill="#8C9AA2"/>');
+    A('rundobjekt', 'Rundes Objekt', 60, 60, '<circle cx="30" cy="30" r="30" fill="#CBC8C0" stroke="#8F8B80" stroke-width="1.5"/><circle cx="30" cy="30" r="20" fill="none" stroke="#8F8B80" stroke-width="1.2"/>');
+    A('ofen', 'Ofen', 68, 125, '<rect x="32" y="0" width="36" height="125" fill="#D6D0C4" stroke="#8F887B" stroke-width="1.5"/><rect x="37" y="43" width="26" height="42" fill="#B9B2A4"/><circle cx="50" cy="64" r="9" fill="#F4F1EA" stroke="#8F887B" stroke-width="1.5"/><path d="M28 32A28 28 0 0 0 28 88Z" fill="#E8E0D0" stroke="#8F887B" stroke-width="1.5"/>');
+    A('badewanne', 'Badewanne', 58, 162, '<rect x="0" y="0" width="58" height="162" rx="5" fill="#FBFBF9" stroke="#9AA7AD" stroke-width="1.6"/><rect x="7" y="7" width="44" height="148" rx="22" fill="#E3EEF2" stroke="#B2C3CA" stroke-width="1.2"/><circle cx="29" cy="136" r="4" fill="#9AA7AD"/>');
+    A('wc', 'WC', 30, 72, '<rect x="0" y="0" width="30" height="16" rx="3" fill="#FBFBF9" stroke="#9AA7AD" stroke-width="1.5"/><ellipse cx="15" cy="50" rx="15" ry="22" fill="#FBFBF9" stroke="#9AA7AD" stroke-width="1.5"/>');
+    A('wc2', 'WC klein', 28, 56, '<rect x="0" y="0" width="28" height="14" rx="3" fill="#FBFBF9" stroke="#9AA7AD" stroke-width="1.5"/><ellipse cx="14" cy="37" rx="14" ry="19" fill="#FBFBF9" stroke="#9AA7AD" stroke-width="1.5"/>');
+    A('dusche', 'Dusche', 66, 68, '<rect x="0" y="0" width="66" height="68" rx="4" fill="#E3EEF2" stroke="#9AA7AD" stroke-width="1.6"/><path d="M6 6L60 62" stroke="#B2C3CA" stroke-width="1.4"/><circle cx="33" cy="34" r="4" fill="#9AA7AD"/>');
+    return t;
+  })();
+  const GP_ORDER = ['bedDouble', 'bedSingle', 'nightstand', 'wardrobe', 'sofa', 'corner', 'armchair', 'eggChair', 'coffee', 'table', 'woodTable', 'woodDining', 'woodDiningBank', 'dining', 'stoneTable', 'garden', 'chair', 'bench', 'desk', 'tvBoard', 'tv', 'kallax', 'kallaxTall', 'shelf', 'sideboard', 'hutch', 'drawer2', 'cornerCab', 'stoneTop', 'dogBed', 'rug', 'rugRound', 'plant', 'kuechenzeile', 'theke', 'hochschrank', 'herd', 'spuele', 'ofen', 'rundobjekt', 'badewanne', 'dusche', 'wc', 'wc2', 'doubleBasin'];
+
+  let gpPlan = null, gpSel = null, gpTool = 'sel', gpWallT = 13, gpKind = 'oak', gpLampK = 'haenge', gpStep = false;
+  let gpUndo = [], gpRedo = [], gpDrag = null, gpPts = {}, gpPan = null, gpPinch = null, gpPrev = null, gpSaveT = null, gpState = '';
+  const GP_BASE = { x: 40, y: 40, w: 1180, h: 1250 };
+  const gpView = { z: 1, cx: GP_BASE.x + GP_BASE.w / 2, cy: GP_BASE.y + GP_BASE.h / 2 };
+  const gpUid = p => p + Math.random().toString(36).slice(2, 9);
+  const gpSn = v => Math.round(v / 5) * 5;
+  const gpClone = o => JSON.parse(JSON.stringify(o));
+  const gpEl = id => document.getElementById(id);
+  const gpCols = ['rooms', 'walls', 'wins', 'doors', 'items', 'lamps'];
+
+  function gpDefaultPlan() { return JSON.parse(GP_DEFAULT_JSON); }
+  function gpNormalize(p) {
+    const q = { v: 1 }; gpCols.forEach(c => { q[c] = Array.isArray(p && p[c]) ? p[c] : []; });
+    q.items = q.items.filter(i => GP_T[i.type]).map(i => { const T = GP_T[i.type]; return { ...i, w: i.w || T.w, h: i.h || T.h, rot: i.rot || 0 }; });
+    q.lamps = q.lamps.map(l => ({ s: 1, n: '', ...l, k: GP_LAMPS[l.k] ? l.k : 'decke' }));
+    q.rooms = q.rooms.filter(r => Array.isArray(r.pts) && r.pts.length >= 3).map(r => ({ ...r, k: GP_KINDS[r.k] ? r.k : 'oak' }));
+    gpCols.forEach(c => q[c].forEach(o => { if (!o.id) o.id = gpUid(c[0]); }));
+    return q;
+  }
+  async function gpLoad() {
+    let p = null;
+    try { const d = await kvGet('padcfg', 'grundriss'); if (d && d.plan) p = JSON.parse(d.plan); } catch (e) {}
+    if (!p) { try { p = JSON.parse(localStorage.getItem('ef-gp-plan') || 'null'); } catch (e) {} }
+    return gpNormalize(p || gpDefaultPlan());
+  }
+  function gpSaveSoon() { gpState = 'dirty'; gpStatus(); clearTimeout(gpSaveT); gpSaveT = setTimeout(gpSaveNow, 1200); }
+  async function gpSaveNow() {
+    clearTimeout(gpSaveT); gpSaveT = null; if (!gpPlan) return;
+    const s = JSON.stringify(gpPlan);
+    try { localStorage.setItem('ef-gp-plan', s); } catch (e) {}
+    gpState = 'saving'; gpStatus();
+    try { await kvMerge('padcfg', 'grundriss', { plan: s, at: Date.now(), by: userKey(currentUser) }); gpState = 'ok'; } catch (e) { gpState = 'err'; }
+    gpStatus();
+  }
+  function gpStatus() {
+    const e = gpEl('gpStat'); if (!e) return;
+    e.textContent = gpState === 'dirty' ? '… ungespeichert' : gpState === 'saving' ? '… speichert' : gpState === 'ok' ? '✓ gespeichert' : gpState === 'err' ? '⚠ nur lokal gespeichert' : '';
+  }
+  function gpSettings() {
+    const c = gpEl('gpCard'); if (!c) return;
+    c.classList.toggle('hidden', !(!cloudEnabled || isParentU()));
+  }
+
+  // ---------- Geometrie ----------
+  const gpSnap0 = () => JSON.stringify(gpPlan);
+  function gpPush() { gpUndo.push(gpSnap0()); if (gpUndo.length > 80) gpUndo.shift(); gpRedo = []; }
+  function gpDoUndo() { if (!gpUndo.length) return; gpRedo.push(gpSnap0()); gpPlan = JSON.parse(gpUndo.pop()); gpFixSel(); gpRender(); gpSaveSoon(); }
+  function gpDoRedo() { if (!gpRedo.length) return; gpUndo.push(gpSnap0()); gpPlan = JSON.parse(gpRedo.pop()); gpFixSel(); gpRender(); gpSaveSoon(); }
+  function gpFixSel() { if (gpSel && !gpGet(gpSel.c, gpSel.id)) gpSel = null; }
+  function gpGet(c, id) { return (gpPlan[c] || []).find(o => o.id === id) || null; }
+  function gpSelObj() { return gpSel ? gpGet(gpSel.c, gpSel.id) : null; }
+  function gpSegDist(px, py, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy; let t = l2 ? ((px - x1) * dx + (py - y1) * dy) / l2 : 0; t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  }
+  function gpInPoly(x, y, pts) {
+    let ins = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) ins = !ins;
+    }
+    return ins;
+  }
+  function gpJoined(w, end) {
+    const x = end ? w.x2 : w.x1, y = end ? w.y2 : w.y1;
+    return gpPlan.walls.some(o => o !== w && gpSegDist(x, y, o.x1, o.y1, o.x2, o.y2) <= o.t / 2 + 1.5);
+  }
+  function gpWallPts(w) {
+    const dx = w.x2 - w.x1, dy = w.y2 - w.y1, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, nx = -uy * w.t / 2, ny = ux * w.t / 2;
+    const e1 = gpJoined(w, 0) ? w.t / 2 : 0, e2 = gpJoined(w, 1) ? w.t / 2 : 0;
+    const ax = w.x1 - ux * e1, ay = w.y1 - uy * e1, bx = w.x2 + ux * e2, by = w.y2 + uy * e2;
+    return [[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]];
+  }
+  function gpDoorPts(d) {
+    const r = Math.PI / 180, cx = d.hx + d.len * Math.cos(d.a * r), cy = d.hy + d.len * Math.sin(d.a * r), ox = d.hx + d.len * Math.cos((d.a + d.s * 90) * r), oy = d.hy + d.len * Math.sin((d.a + d.s * 90) * r);
+    return { cx, cy, ox, oy };
+  }
+  const gpF = n => Math.round(n * 10) / 10;
+  function gpLampSvg(l) {
+    const s = l.s || 1; let g = '';
+    if (l.k === 'haenge') g = '<circle r="16" fill="#FFF4CC" stroke="#C9B26A" stroke-width="1.5" stroke-dasharray="4 2"/><circle r="5" fill="#F2D675"/>';
+    else if (l.k === 'disc') g = '<circle r="24" fill="#3A3F46" opacity="0.88"/><circle r="15" fill="none" stroke="#9AA0A8" stroke-width="1.3"/>';
+    else if (l.k === 'steh') g = '<circle r="10" fill="#FFF4CC" stroke="#8E6B3A" stroke-width="1.5"/><path d="M-6 0H6M0 -6V6" stroke="#8E6B3A" stroke-width="1.3"/>';
+    else if (l.k === 'wand') g = '<path d="M-14 8A14 14 0 0 1 14 8Z" fill="#FFF4CC" stroke="#C9B26A" stroke-width="1.5"/><path d="M-16 8H16" stroke="#8E6B3A" stroke-width="2"/>';
+    else { g = '<circle r="12" fill="#FFF4CC" stroke="#C9B26A" stroke-width="1.5"/><circle r="4" fill="#F2D675"/>'; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g += '<path d="M' + gpF(Math.cos(a) * 15) + ' ' + gpF(Math.sin(a) * 15) + 'L' + gpF(Math.cos(a) * 21) + ' ' + gpF(Math.sin(a) * 21) + '" stroke="#C9B26A" stroke-width="1.6" stroke-linecap="round"/>'; } }
+    const rad = l.k === 'disc' ? 24 : 18;
+    return '<g data-c="lamps" data-id="' + l.id + '" transform="translate(' + l.x + ' ' + l.y + ')"><g transform="scale(' + s + ')">' + g + '</g>' +
+      (l.n ? '<text y="' + gpF(rad * s + 13) + '" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" fill="#5C4A1E" stroke="#fff" stroke-width="3" paint-order="stroke">' + escapeHtml(l.n) + '</text>' : '') + '</g>';
+  }
+  function gpRenderLayer() {
+    if (!gpPlan) return;
+    const P = gpPlan; let h = '';
+    P.rooms.forEach(r => { h += '<polygon data-c="rooms" data-id="' + r.id + '" points="' + r.pts.map(p => gpF(p[0]) + ',' + gpF(p[1])).join(' ') + '" fill="' + (['oak', 'oakL', 'tileS', 'tileB', 'pave', 'blush', 'mint', 'lav'].includes(r.k) ? 'url(#gp-' + r.k + ')' : GP_KINDS[r.k][1]) + '" stroke="rgba(60,50,30,.12)" stroke-width="1"/>'; });
+    P.walls.forEach(w => { h += '<polygon data-c="walls" data-id="' + w.id + '" points="' + gpWallPts(w).map(p => gpF(p[0]) + ',' + gpF(p[1])).join(' ') + '" fill="#2F343B" stroke="#2F343B" stroke-width="0.6" stroke-linejoin="miter"/>'; });
+    P.wins.forEach(n => { const L = n.len / 2, T = n.t / 2; h += '<g data-c="wins" data-id="' + n.id + '" transform="translate(' + n.x + ' ' + n.y + ') rotate(' + n.a + ')"><rect x="' + (-L) + '" y="' + (-T) + '" width="' + n.len + '" height="' + n.t + '" fill="#CFE6F0" stroke="#2F343B" stroke-width="1.6"/><path d="M' + (-L) + ' 0H' + L + '" stroke="#2F343B" stroke-width="1.2"/></g>'; });
+    P.doors.forEach(d => {
+      const q = gpDoorPts(d), mx = (d.hx + q.cx) / 2, my = (d.hy + q.cy) / 2;
+      const onWall = P.walls.some(w => gpSegDist(mx, my, w.x1, w.y1, w.x2, w.y2) <= w.t / 2 + 1);
+      let g = '';
+      if (onWall) { const T = Math.max(...P.walls.filter(w => gpSegDist(mx, my, w.x1, w.y1, w.x2, w.y2) <= w.t / 2 + 1).map(w => w.t)) + 3; g += '<line x1="' + gpF(d.hx) + '" y1="' + gpF(d.hy) + '" x2="' + gpF(q.cx) + '" y2="' + gpF(q.cy) + '" stroke="#F8F5EF" stroke-width="' + T + '"/>'; }
+      g += '<path d="M' + gpF(q.cx) + ' ' + gpF(q.cy) + 'A' + d.len + ' ' + d.len + ' 0 0 ' + (d.s > 0 ? 1 : 0) + ' ' + gpF(q.ox) + ' ' + gpF(q.oy) + '" fill="none" stroke="#8A8478" stroke-width="1.3" stroke-dasharray="4 3"/>';
+      g += '<line x1="' + gpF(d.hx) + '" y1="' + gpF(d.hy) + '" x2="' + gpF(q.ox) + '" y2="' + gpF(q.oy) + '" stroke="#2F343B" stroke-width="2.6" stroke-linecap="round"/>';
+      h += '<g data-c="doors" data-id="' + d.id + '">' + g + '</g>';
+    });
+    const itemSvg = it => { const T = GP_T[it.type]; return '<g data-c="items" data-id="' + it.id + '" transform="translate(' + it.cx + ' ' + it.cy + ') rotate(' + it.rot + ')"><g transform="translate(' + (-it.w / 2) + ' ' + (-it.h / 2) + ') scale(' + (it.w / T.w) + ' ' + (it.h / T.h) + ')">' + T.d + '</g></g>'; };
+    P.items.filter(i => GP_T[i.type].under).forEach(i => { h += itemSvg(i); });
+    P.items.filter(i => !GP_T[i.type].under).forEach(i => { h += itemSvg(i); });
+    P.lamps.forEach(l => { h += gpLampSvg(l); });
+    gpEl('gpLayer').innerHTML = h;
+    gpDrawUi();
+  }
+  function gpRender() { gpRenderLayer(); gpTools(); }
+  const gpSc = () => { const m = gpEl('gpSvg').getScreenCTM(); return m ? m.a : 1; };
+  function gpPt(e) { const s = gpEl('gpSvg'), p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); }
+  function gpDrawUi() {
+    const ui = gpEl('gpUi'), o = gpSelObj(); let h = '';
+    const k = 1 / gpSc(), A = '#2F6F8F', hit = (hh, x, y) => '<circle data-h="' + hh + '" cx="' + x + '" cy="' + y + '" r="' + (24 * k) + '" fill="transparent" style="cursor:pointer"/>';
+    const dot = (x, y, sq) => sq ? '<rect x="' + (x - 7 * k) + '" y="' + (y - 7 * k) + '" width="' + (14 * k) + '" height="' + (14 * k) + '" rx="' + (3 * k) + '" fill="' + A + '" stroke="#fff" stroke-width="' + (2 * k) + '" pointer-events="none"/>' : '<circle cx="' + x + '" cy="' + y + '" r="' + (8 * k) + '" fill="#fff" stroke="' + A + '" stroke-width="' + (2.4 * k) + '" pointer-events="none"/>';
+    if (o) {
+      const c = gpSel.c, dash = ' fill="none" stroke="' + A + '" stroke-width="' + (1.8 * k) + '" stroke-dasharray="' + (6 * k) + ' ' + (4 * k) + '" pointer-events="none"';
+      if (c === 'items') {
+        const hw = o.w / 2, hh = o.h / 2, ry = -hh - 34 * k;
+        h = '<g transform="translate(' + o.cx + ' ' + o.cy + ') rotate(' + o.rot + ')"><rect x="' + (-hw) + '" y="' + (-hh) + '" width="' + o.w + '" height="' + o.h + '"' + dash + '/><line x1="0" y1="' + (-hh) + '" x2="0" y2="' + ry + '" stroke="' + A + '" stroke-width="' + (1.6 * k) + '" pointer-events="none"/>' + dot(0, ry) +
+          '<rect x="' + (hw - 5 * k) + '" y="' + (-10 * k) + '" width="' + (10 * k) + '" height="' + (20 * k) + '" rx="' + (3 * k) + '" fill="#fff" stroke="' + A + '" stroke-width="' + (2 * k) + '" pointer-events="none"/><rect x="' + (-10 * k) + '" y="' + (hh - 5 * k) + '" width="' + (20 * k) + '" height="' + (10 * k) + '" rx="' + (3 * k) + '" fill="#fff" stroke="' + A + '" stroke-width="' + (2 * k) + '" pointer-events="none"/>' + dot(hw, hh, 1) +
+          hit('rot', 0, ry) + hit('w', hw, 0) + hit('h', 0, hh) + hit('s', hw, hh) + '</g>';
+      } else if (c === 'walls') {
+        h = '<line x1="' + o.x1 + '" y1="' + o.y1 + '" x2="' + o.x2 + '" y2="' + o.y2 + '" stroke="' + A + '" stroke-width="' + (o.t + 8 * k) + '" opacity=".28" pointer-events="none"/>' + dot(o.x1, o.y1) + dot(o.x2, o.y2) + hit('p1', o.x1, o.y1) + hit('p2', o.x2, o.y2);
+      } else if (c === 'rooms') {
+        h = '<polygon points="' + o.pts.map(p => p.join(',')).join(' ') + '"' + dash + '/>' + o.pts.map((p, i) => dot(p[0], p[1], 1) + hit('v' + i, p[0], p[1])).join('');
+      } else if (c === 'doors') {
+        const q = gpDoorPts(o);
+        h = '<line x1="' + o.hx + '" y1="' + o.hy + '" x2="' + q.cx + '" y2="' + q.cy + '" stroke="' + A + '" stroke-width="' + (5 * k) + '" opacity=".35" pointer-events="none"/>' + dot(o.hx, o.hy, 1) + dot(q.cx, q.cy) + hit('dc', q.cx, q.cy);
+      } else if (c === 'wins') {
+        const L = o.len / 2, T = o.t / 2;
+        h = '<g transform="translate(' + o.x + ' ' + o.y + ') rotate(' + o.a + ')"><rect x="' + (-L - 3) + '" y="' + (-T - 3) + '" width="' + (o.len + 6) + '" height="' + (o.t + 6) + '"' + dash + '/>' + dot(-L, 0) + dot(L, 0) + hit('e1', -L, 0) + hit('e2', L, 0) + '</g>';
+      } else if (c === 'lamps') {
+        h = '<circle cx="' + o.x + '" cy="' + o.y + '" r="' + (24 * (o.s || 1) + 6) + '"' + dash + '/>';
+      }
+    }
+    if (gpPrev) h += gpPrev;
+    ui.innerHTML = h;
+  }
+
+  // ---------- Werkzeuge, Leisten ----------
+  const GP_TOOLS = [['sel', '👆 Auswahl'], ['wall', '▬ Wand'], ['room', '▭ Boden'], ['door', '🚪 Tür'], ['win', '🪟 Fenster'], ['moebel', '🛋️ Möbel'], ['lamp', '💡 Lampe']];
+  function gpTools() {
+    gpEl('gpTabs').innerHTML = GP_TOOLS.map(t => '<button class="' + (gpTool === t[0] ? 'on' : '') + '" data-tool="' + t[0] + '">' + t[1] + '</button>').join('');
+    let o = '';
+    if (gpTool === 'wall') o = '<span class="gp-l">Dicke</span>' + [[8, 'dünn'], [13, 'normal'], [24, 'dick']].map(a => '<button class="' + (gpWallT === a[0] ? 'on' : '') + '" data-wt="' + a[0] + '">' + a[1] + '</button>').join('') + '<span class="gp-n">Ziehen zeichnet eine Wand.</span>';
+    else if (gpTool === 'room') o = '<span class="gp-l">Boden</span>' + Object.keys(GP_KINDS).map(k => '<button class="' + (gpKind === k ? 'on' : '') + '" data-kind="' + k + '">' + GP_KINDS[k][0] + '</button>').join('') + '<span class="gp-n">Ziehen zeichnet ein Rechteck.</span>';
+    else if (gpTool === 'door') o = '<span class="gp-n">Auf eine Wand tippen: Tür setzen (öffnet zur angetippten Seite).</span>';
+    else if (gpTool === 'win') o = '<span class="gp-n">Auf eine Wand tippen: Fenster setzen.</span>';
+    else if (gpTool === 'lamp') o = '<span class="gp-l">Art</span>' + Object.keys(GP_LAMPS).map(k => '<button class="' + (gpLampK === k ? 'on' : '') + '" data-lk="' + k + '">' + GP_LAMPS[k] + '</button>').join('') + '<span class="gp-n">Auf den Plan tippen: Lampe setzen.</span>';
+    else if (gpTool === 'moebel') o = '<div class="gp-pal">' + GP_ORDER.map(k => { const T = GP_T[k]; return '<button class="gp-chip" data-add="' + k + '"><svg viewBox="0 0 ' + T.w + ' ' + T.h + '" width="56" height="38" preserveAspectRatio="xMidYMid meet">' + T.d + '</svg><span>' + T.n + '</span></button>'; }).join('') + '</div>';
+    else o = '<span class="gp-n">Antippen wählt aus. Hintergrund ziehen verschiebt die Ansicht, zwei Finger zoomen.</span>';
+    gpEl('gpOpts').innerHTML = o;
+    gpSelBar();
+    gpEl('gpUndo').disabled = !gpUndo.length; gpEl('gpRedo').disabled = !gpRedo.length;
+  }
+  function gpSelBar() {
+    const o = gpSelObj(), b = gpEl('gpSel'); if (!o) { b.classList.add('hidden'); b.innerHTML = ''; return; }
+    b.classList.remove('hidden'); const c = gpSel.c; let h = '';
+    const B = (a, t, cls) => '<button data-act="' + a + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + t + '</button>';
+    h += '<div class="gp-row">' + B('rot90', '↻ 90°');
+    if (c === 'items') h += B('rotm', '⟲') + B('rotp', '⟳');
+    if (c === 'walls') h += B('tm', 'Dicke −') + B('tp', 'Dicke +');
+    if (c === 'doors') h += B('flip', '⇄ Seite') + B('lm', 'Breite −') + B('lp', 'Breite +');
+    if (c === 'wins') h += B('lm', 'Breite −') + B('lp', 'Breite +');
+    if (c === 'lamps') h += B('sm', 'Kleiner') + B('sp', 'Grösser');
+    h += B('dup', 'Kopieren') + B('del', 'Löschen', 'danger') + '</div>';
+    if (c === 'lamps') h += '<div class="gp-row"><input id="gpName" type="text" maxlength="24" placeholder="Name der Lampe" value="' + escapeHtml(o.n || '') + '"><select id="gpLk">' + Object.keys(GP_LAMPS).map(k => '<option value="' + k + '"' + (o.k === k ? ' selected' : '') + '>' + GP_LAMPS[k] + '</option>').join('') + '</select></div>';
+    if (c === 'rooms') h += '<div class="gp-row"><select id="gpRk">' + Object.keys(GP_KINDS).map(k => '<option value="' + k + '"' + (o.k === k ? ' selected' : '') + '>' + GP_KINDS[k][0] + '</option>').join('') + '</select>' + B('back', 'Nach hinten') + B('front', 'Nach vorne') + '</div>';
+    h += '<div class="gp-row gp-nudge"><button data-n="-1,0">◀</button><button data-n="0,-1">▲</button><button data-n="0,1">▼</button><button data-n="1,0">▶</button><button data-act="step" class="q">Schritt: ' + (gpStep ? 'grob' : 'fein') + '</button></div>';
+    b.innerHTML = h;
+  }
+  function gpMoveObj(c, o, dx, dy) {
+    if (c === 'walls') { o.x1 += dx; o.x2 += dx; o.y1 += dy; o.y2 += dy; }
+    else if (c === 'rooms') o.pts.forEach(p => { p[0] += dx; p[1] += dy; });
+    else if (c === 'doors') { o.hx += dx; o.hy += dy; }
+    else if (c === 'wins' || c === 'lamps') { o.x += dx; o.y += dy; }
+    else { o.cx += dx; o.cy += dy; }
+  }
+  function gpAct(a) {
+    const o = gpSelObj(); if (!o) return; const c = gpSel.c;
+    if (a === 'step') { gpStep = !gpStep; gpSelBar(); return; }
+    gpPush();
+    if (a === 'del') { gpPlan[c] = gpPlan[c].filter(x => x !== o); gpSel = null; }
+    else if (a === 'dup') { const n = gpClone(o); n.id = gpUid(c[0]); gpMoveObj(c, n, 24, 24); gpPlan[c].push(n); gpSel = { c, id: n.id }; }
+    else if (a === 'rot90') {
+      if (c === 'items') o.rot = (Math.round(o.rot / 90) * 90 + 90) % 360;
+      else if (c === 'doors') o.a = ((o.a + 90) % 360 + 360) % 360;
+      else if (c === 'wins') o.a = (o.a + 90) % 180;
+      else if (c === 'walls') { const mx = (o.x1 + o.x2) / 2, my = (o.y1 + o.y2) / 2, r = (x, y) => [mx - (y - my), my + (x - mx)]; const p1 = r(o.x1, o.y1), p2 = r(o.x2, o.y2); o.x1 = p1[0]; o.y1 = p1[1]; o.x2 = p2[0]; o.y2 = p2[1]; }
+      else if (c === 'rooms') { const cx = o.pts.reduce((s, p) => s + p[0], 0) / o.pts.length, cy = o.pts.reduce((s, p) => s + p[1], 0) / o.pts.length; o.pts = o.pts.map(p => [gpF(cx - (p[1] - cy)), gpF(cy + (p[0] - cx))]); }
+    }
+    else if (a === 'rotm') o.rot = ((o.rot - 15) % 360 + 360) % 360;
+    else if (a === 'rotp') o.rot = (o.rot + 15) % 360;
+    else if (a === 'tm') o.t = Math.max(4, o.t - 3);
+    else if (a === 'tp') o.t = Math.min(40, o.t + 3);
+    else if (a === 'flip') o.s = -o.s;
+    else if (a === 'lm') o.len = Math.max(30, o.len - 10);
+    else if (a === 'lp') o.len = Math.min(400, o.len + 10);
+    else if (a === 'sm') o.s = Math.max(0.5, (o.s || 1) - 0.25);
+    else if (a === 'sp') o.s = Math.min(3, (o.s || 1) + 0.25);
+    else if (a === 'back') { gpPlan.rooms = gpPlan.rooms.filter(x => x !== o); gpPlan.rooms.unshift(o); }
+    else if (a === 'front') { gpPlan.rooms = gpPlan.rooms.filter(x => x !== o); gpPlan.rooms.push(o); }
+    gpRender(); gpSaveSoon();
+  }
+
+  // ---------- Ansicht (Zoom/Verschieben) ----------
+  function gpSetVb() {
+    gpView.z = Math.max(1, Math.min(8, gpView.z));
+    const w = GP_BASE.w / gpView.z, h = GP_BASE.h / gpView.z;
+    gpView.cx = Math.max(GP_BASE.x + w / 2, Math.min(GP_BASE.x + GP_BASE.w - w / 2, gpView.cx));
+    gpView.cy = Math.max(GP_BASE.y + h / 2, Math.min(GP_BASE.y + GP_BASE.h - h / 2, gpView.cy));
+    gpEl('gpSvg').setAttribute('viewBox', (gpView.cx - w / 2) + ' ' + (gpView.cy - h / 2) + ' ' + w + ' ' + h);
+  }
+  function gpApplyView() { gpSetVb(); gpDrawUi(); }
+  function gpPtc(cx, cy) { const s = gpEl('gpSvg'), p = s.createSVGPoint(); p.x = cx; p.y = cy; return p.matrixTransform(s.getScreenCTM().inverse()); }
+  function gpZoomAt(z, cx, cy) { const b = gpPtc(cx, cy); gpView.z = z; gpSetVb(); const a = gpPtc(cx, cy); gpView.cx += b.x - a.x; gpView.cy += b.y - a.y; gpApplyView(); }
+  function gpCenter() { const r = gpEl('gpSvg').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+  function gpViewCenterPt() { const c = gpCenter(); return gpPtc(c[0], c[1]); }
+
+  // ---------- Treffer, Einrasten ----------
+  function gpPick(p) {
+    const P = gpPlan, k = 1 / gpSc();
+    for (let i = P.lamps.length - 1; i >= 0; i--) { const l = P.lamps[i]; if (Math.hypot(p.x - l.x, p.y - l.y) <= Math.max(20, (l.k === 'disc' ? 24 : 16) * (l.s || 1) + 4 * k)) return { c: 'lamps', id: l.id }; }
+    const hitItem = it => { const th = -it.rot * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th), dx = p.x - it.cx, dy = p.y - it.cy, lx = dx * cs - dy * sn, ly = dx * sn + dy * cs; return Math.abs(lx) <= it.w / 2 + 3 && Math.abs(ly) <= it.h / 2 + 3; };
+    for (let i = P.items.length - 1; i >= 0; i--) { const it = P.items[i]; if (!GP_T[it.type].under && hitItem(it)) return { c: 'items', id: it.id }; }
+    for (let i = P.doors.length - 1; i >= 0; i--) { const d = P.doors[i], q = gpDoorPts(d); if (gpSegDist(p.x, p.y, d.hx, d.hy, q.cx, q.cy) <= 10 + 4 * k || gpSegDist(p.x, p.y, d.hx, d.hy, q.ox, q.oy) <= 8 + 3 * k) return { c: 'doors', id: d.id }; }
+    for (let i = P.wins.length - 1; i >= 0; i--) { const n = P.wins[i], th = -n.a * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th), dx = p.x - n.x, dy = p.y - n.y, lx = dx * cs - dy * sn, ly = dx * sn + dy * cs; if (Math.abs(lx) <= n.len / 2 + 4 && Math.abs(ly) <= n.t / 2 + 6 + 3 * k) return { c: 'wins', id: n.id }; }
+    for (let i = P.walls.length - 1; i >= 0; i--) { const w = P.walls[i]; if (gpSegDist(p.x, p.y, w.x1, w.y1, w.x2, w.y2) <= w.t / 2 + 5 + 3 * k) return { c: 'walls', id: w.id }; }
+    for (let i = P.items.length - 1; i >= 0; i--) { const it = P.items[i]; if (GP_T[it.type].under && hitItem(it)) return { c: 'items', id: it.id }; }
+    for (let i = P.rooms.length - 1; i >= 0; i--) { if (gpInPoly(p.x, p.y, P.rooms[i].pts)) return { c: 'rooms', id: P.rooms[i].id }; }
+    return null;
+  }
+  function gpSnapPt(p, skipId) {
+    const tol = 14 / gpSc(); let best = null, bd = tol;
+    gpPlan.walls.forEach(w => { if (w.id === skipId) return; [[w.x1, w.y1], [w.x2, w.y2]].forEach(q => { const d = Math.hypot(p.x - q[0], p.y - q[1]); if (d < bd) { bd = d; best = { x: q[0], y: q[1], hard: true }; } }); });
+    return best || { x: gpSn(p.x), y: gpSn(p.y), hard: false };
+  }
+  function gpNearWall(p, maxd) {
+    let best = null, bd = maxd;
+    gpPlan.walls.forEach(w => { const d = gpSegDist(p.x, p.y, w.x1, w.y1, w.x2, w.y2); if (d < bd) { bd = d; best = w; } });
+    return best;
+  }
+
+  // ---------- Zeiger ----------
+  function gpEnd() {
+    if (!gpDrag) return;
+    const d = gpDrag; gpDrag = null;
+    if (d.mode === 'draw-wall') {
+      gpPrev = null; const a = d.a, b = d.b;
+      if (b && Math.hypot(b.x - a.x, b.y - a.y) >= 10) { gpPush(); const w = { id: gpUid('w'), x1: a.x, y1: a.y, x2: b.x, y2: b.y, t: gpWallT }; gpPlan.walls.push(w); gpSel = { c: 'walls', id: w.id }; gpSaveSoon(); }
+      gpRender(); return;
+    }
+    if (d.mode === 'draw-room') {
+      gpPrev = null; const a = d.a, b = d.b;
+      if (b && Math.abs(b.x - a.x) >= 20 && Math.abs(b.y - a.y) >= 20) { gpPush(); const x1 = Math.min(a.x, b.x), x2 = Math.max(a.x, b.x), y1 = Math.min(a.y, b.y), y2 = Math.max(a.y, b.y); const r = { id: gpUid('r'), pts: [[x1, y1], [x2, y1], [x2, y2], [x1, y2]], k: gpKind }; gpPlan.rooms.push(r); gpSel = { c: 'rooms', id: r.id }; gpSaveSoon(); }
+      gpRender(); return;
+    }
+    if (d.moved && d.before !== gpSnap0()) { gpUndo.push(d.before); if (gpUndo.length > 80) gpUndo.shift(); gpRedo = []; gpSaveSoon(); }
+    gpTools();
+  }
+  function gpPlace(kind, p) {
+    gpPush(); const near = gpNearWall(p, 50);
+    if (kind === 'door') {
+      let d;
+      if (near) {
+        const dx = near.x2 - near.x1, dy = near.y2 - near.y1, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+        let t = (p.x - near.x1) * ux + (p.y - near.y1) * uy; t = gpSn(t); const qx = near.x1 + ux * t, qy = near.y1 + uy * t;
+        const s = (ux * (p.y - qy) - uy * (p.x - qx)) >= 0 ? 1 : -1, len = 90;
+        d = { id: gpUid('d'), hx: gpF(qx - ux * len / 2), hy: gpF(qy - uy * len / 2), len, a: Math.round(Math.atan2(uy, ux) * 180 / Math.PI), s };
+      } else d = { id: gpUid('d'), hx: gpSn(p.x - 45), hy: gpSn(p.y), len: 90, a: 0, s: 1 };
+      gpPlan.doors.push(d); gpSel = { c: 'doors', id: d.id };
+    } else {
+      let n;
+      if (near) {
+        const dx = near.x2 - near.x1, dy = near.y2 - near.y1, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+        let t = (p.x - near.x1) * ux + (p.y - near.y1) * uy; t = gpSn(t);
+        let a = Math.round(Math.atan2(uy, ux) * 180 / Math.PI); a = ((a % 180) + 180) % 180;
+        n = { id: gpUid('n'), x: gpF(near.x1 + ux * t), y: gpF(near.y1 + uy * t), len: 100, a, t: near.t + 2 };
+      } else n = { id: gpUid('n'), x: gpSn(p.x), y: gpSn(p.y), len: 100, a: 0, t: 14 };
+      gpPlan.wins.push(n); gpSel = { c: 'wins', id: n.id };
+    }
+    gpTool = 'sel'; gpRender(); gpSaveSoon();
+  }
+  function gpDown(e) {
+    if (e.isPrimary) { gpPts = {}; gpPinch = null; gpPan = null; if (gpDrag) gpEnd(); }
+    gpPts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    const ks = Object.keys(gpPts);
+    if (ks.length === 2) {
+      gpEnd(); gpPan = null; const a = gpPts[ks[0]], b = gpPts[ks[1]];
+      gpPinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z: gpView.z, m: gpPtc((a.x + b.x) / 2, (a.y + b.y) / 2) };
+      e.preventDefault(); return;
+    }
+    if (ks.length > 2) return;
+    const p = gpPt(e), hEl = e.target.closest && e.target.closest('[data-h]'), o = gpSelObj();
+    if (hEl && o) { gpDrag = { mode: hEl.getAttribute('data-h'), c: gpSel.c, id: o.id, p0: p, o: gpClone(o), before: gpSnap0(), moved: false }; e.preventDefault(); return; }
+    if (gpTool === 'wall') { const a = gpSnapPt(p); gpDrag = { mode: 'draw-wall', a, b: null }; e.preventDefault(); return; }
+    if (gpTool === 'room') { const a = { x: gpSn(p.x), y: gpSn(p.y) }; gpDrag = { mode: 'draw-room', a, b: null }; e.preventDefault(); return; }
+    if (gpTool === 'door' || gpTool === 'win') { gpPlace(gpTool, p); e.preventDefault(); return; }
+    if (gpTool === 'lamp') { gpPush(); const l = { id: gpUid('l'), x: gpSn(p.x), y: gpSn(p.y), k: gpLampK, n: '', s: 1 }; gpPlan.lamps.push(l); gpSel = { c: 'lamps', id: l.id }; gpTool = 'sel'; gpRender(); gpSaveSoon(); e.preventDefault(); return; }
+    const hit = gpPick(p);
+    if (hit) {
+      const wasSel = gpSel && gpSel.c === hit.c && gpSel.id === hit.id;
+      gpSel = hit; const ob = gpSelObj();
+      if (hit.c === 'rooms' && !wasSel) { gpPan = { x: e.clientX, y: e.clientY, cx: gpView.cx, cy: gpView.cy, moved: false, keepSel: true }; gpRender(); }
+      else { gpDrag = { mode: 'move', c: hit.c, id: ob.id, p0: p, o: gpClone(ob), before: gpSnap0(), moved: false }; gpRender(); }
+    } else gpPan = { x: e.clientX, y: e.clientY, cx: gpView.cx, cy: gpView.cy, moved: false };
+    e.preventDefault();
+  }
+  function gpMove(e) {
+    if (gpPts[e.pointerId]) { gpPts[e.pointerId].x = e.clientX; gpPts[e.pointerId].y = e.clientY; }
+    const ks = Object.keys(gpPts);
+    if (gpPinch && ks.length === 2) {
+      const a = gpPts[ks[0]], b = gpPts[ks[1]], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      gpView.z = gpPinch.z * d / gpPinch.d; gpSetVb(); const now = gpPtc((a.x + b.x) / 2, (a.y + b.y) / 2);
+      gpView.cx += gpPinch.m.x - now.x; gpView.cy += gpPinch.m.y - now.y; gpApplyView(); return;
+    }
+    if (gpPan) {
+      const dx = e.clientX - gpPan.x, dy = e.clientY - gpPan.y; if (Math.abs(dx) + Math.abs(dy) > 6) gpPan.moved = true;
+      if (gpPan.moved) { const k = gpSc(); gpView.cx = gpPan.cx - dx / k; gpView.cy = gpPan.cy - dy / k; gpApplyView(); }
+      return;
+    }
+    if (!gpDrag) return;
+    const D = gpDrag, p = gpPt(e);
+    if (D.mode === 'draw-wall') {
+      let b = gpSnapPt(p); const tol = 12 / gpSc();
+      if (!b.hard) { if (Math.abs(b.x - D.a.x) < tol) b.x = D.a.x; if (Math.abs(b.y - D.a.y) < tol) b.y = D.a.y; }
+      D.b = b; gpPrev = '<line x1="' + D.a.x + '" y1="' + D.a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="#2F6F8F" stroke-width="' + gpWallT + '" opacity=".6" pointer-events="none"/><text x="' + ((D.a.x + b.x) / 2) + '" y="' + ((D.a.y + b.y) / 2 - 14 / gpSc()) + '" text-anchor="middle" font-size="' + (15 / gpSc()) + '" fill="#2F6F8F" font-family="system-ui,sans-serif" stroke="#fff" stroke-width="' + (3 / gpSc()) + '" paint-order="stroke">' + Math.round(Math.hypot(b.x - D.a.x, b.y - D.a.y)) + ' cm</text>';
+      gpDrawUi(); return;
+    }
+    if (D.mode === 'draw-room') {
+      D.b = { x: gpSn(p.x), y: gpSn(p.y) };
+      gpPrev = '<rect x="' + Math.min(D.a.x, D.b.x) + '" y="' + Math.min(D.a.y, D.b.y) + '" width="' + Math.abs(D.b.x - D.a.x) + '" height="' + Math.abs(D.b.y - D.a.y) + '" fill="' + GP_KINDS[gpKind][1] + '" opacity=".7" stroke="#2F6F8F" stroke-width="' + (2 / gpSc()) + '" pointer-events="none"/>';
+      gpDrawUi(); return;
+    }
+    const o = gpGet(D.c, D.id); if (!o) return; const O = D.o, dx = p.x - D.p0.x, dy = p.y - D.p0.y;
+    if (Math.abs(dx) + Math.abs(dy) > 2) D.moved = true;
+    const m = D.mode, c = D.c;
+    if (m === 'move') {
+      const sx = c === 'items' || c === 'lamps' ? dx : gpSn(dx), sy = c === 'items' || c === 'lamps' ? dy : gpSn(dy);
+      if (c === 'walls') { o.x1 = O.x1 + sx; o.x2 = O.x2 + sx; o.y1 = O.y1 + sy; o.y2 = O.y2 + sy; }
+      else if (c === 'rooms') o.pts = O.pts.map(q => [q[0] + sx, q[1] + sy]);
+      else if (c === 'doors') { o.hx = O.hx + sx; o.hy = O.hy + sy; }
+      else if (c === 'wins') { o.x = O.x + sx; o.y = O.y + sy; }
+      else if (c === 'lamps') { o.x = O.x + sx; o.y = O.y + sy; }
+      else { o.cx = O.cx + sx; o.cy = O.cy + sy; }
+    } else if (c === 'walls' && (m === 'p1' || m === 'p2')) {
+      let q = gpSnapPt(p, o.id); const ox = m === 'p1' ? O.x2 : O.x1, oy = m === 'p1' ? O.y2 : O.y1, tol = 12 / gpSc();
+      if (!q.hard) { if (Math.abs(q.x - ox) < tol) q.x = ox; if (Math.abs(q.y - oy) < tol) q.y = oy; }
+      if (m === 'p1') { o.x1 = q.x; o.y1 = q.y; } else { o.x2 = q.x; o.y2 = q.y; }
+    } else if (c === 'rooms' && m[0] === 'v') {
+      const i = +m.slice(1), n = O.pts.length, np = [gpSn(p.x), gpSn(p.y)], pts = O.pts.map(q => q.slice()), old = O.pts[i], pr = (i + n - 1) % n, nx = (i + 1) % n;
+      pts[i] = np;
+      [pr, nx].forEach(j => { if (O.pts[j][0] === old[0]) pts[j][0] = np[0]; else if (O.pts[j][1] === old[1]) pts[j][1] = np[1]; });
+      o.pts = pts;
+    } else if (c === 'doors' && m === 'dc') {
+      const ang = Math.atan2(p.y - O.hy, p.x - O.hx) * 180 / Math.PI; let a = Math.round(ang / 15) * 15; a = ((a % 360) + 360) % 360;
+      o.a = a; o.len = Math.max(30, Math.round(Math.hypot(p.x - O.hx, p.y - O.hy) / 5) * 5);
+    } else if (c === 'wins' && (m === 'e1' || m === 'e2')) {
+      const r = O.a * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r), e1 = { x: O.x - ux * O.len / 2, y: O.y - uy * O.len / 2 }, e2 = { x: O.x + ux * O.len / 2, y: O.y + uy * O.len / 2 };
+      if (m === 'e2') { const t = Math.max(20, gpSn((p.x - e1.x) * ux + (p.y - e1.y) * uy)); o.len = t; o.x = e1.x + ux * t / 2; o.y = e1.y + uy * t / 2; }
+      else { const t = Math.max(20, gpSn((e2.x - p.x) * ux + (e2.y - p.y) * uy)); o.len = t; o.x = e2.x - ux * t / 2; o.y = e2.y - uy * t / 2; }
+    } else if (c === 'items') {
+      if (m === 'rot') { let a = Math.atan2(p.y - O.cy, p.x - O.cx) * 180 / Math.PI + 90; a = Math.round(a / 5) * 5; const r90 = Math.round(a / 90) * 90; if (Math.abs(a - r90) <= 6) a = r90; o.rot = ((a % 360) + 360) % 360; }
+      else {
+        const th = O.rot * Math.PI / 180, ex = p.x - O.cx, ey = p.y - O.cy, lx = ex * Math.cos(th) + ey * Math.sin(th), ly = -ex * Math.sin(th) + ey * Math.cos(th);
+        if (m === 'w') o.w = Math.max(14, 2 * lx); else if (m === 'h') o.h = Math.max(14, 2 * ly);
+        else { let f = (lx * O.w / 2 + ly * O.h / 2) / ((O.w / 2) * (O.w / 2) + (O.h / 2) * (O.h / 2)); f = Math.max(f, 14 / Math.min(O.w, O.h)); o.w = O.w * f; o.h = O.h * f; }
+      }
+    }
+    gpRenderLayer();
+  }
+  function gpUp(e) {
+    delete gpPts[e.pointerId];
+    if (gpPinch && Object.keys(gpPts).length < 2) gpPinch = null;
+    if (gpPan) { if (!gpPan.moved && !gpPan.keepSel) { gpSel = null; gpRender(); } gpPan = null; }
+    if (!Object.keys(gpPts).length) gpEnd();
+  }
+
+  // ---------- Öffnen, Schliessen, Aktionen ----------
+  async function gpOpen() {
+    gpEl('gpScreen').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+    if (!gpPlan) gpPlan = await gpLoad();
+    gpSel = null; gpUndo = []; gpRedo = []; gpTool = 'sel'; gpState = ''; gpStatus();
+    gpView.z = 1; gpView.cx = GP_BASE.x + GP_BASE.w / 2; gpView.cy = GP_BASE.y + GP_BASE.h / 2; gpSetVb();
+    gpRender();
+  }
+  async function gpClose() {
+    if (gpSaveT || gpState === 'dirty') await gpSaveNow();
+    gpEl('gpScreen').classList.add('hidden'); document.body.style.overflow = '';
+  }
+  let gpTwo = {};
+  function gpTwoTap(btn, fn) {
+    if (gpTwo[btn.id]) { clearTimeout(gpTwo[btn.id]); delete gpTwo[btn.id]; btn.textContent = btn.dataset.t; fn(); return; }
+    btn.dataset.t = btn.textContent; btn.textContent = 'Sicher?';
+    gpTwo[btn.id] = setTimeout(() => { delete gpTwo[btn.id]; btn.textContent = btn.dataset.t; }, 3000);
+  }
+  function gpExport() {
+    const svg = gpEl('gpSvg').cloneNode(true); svg.querySelector('#gpUi').innerHTML = ''; svg.querySelector('#gpGrid').remove();
+    svg.setAttribute('viewBox', GP_BASE.x + ' ' + GP_BASE.y + ' ' + GP_BASE.w + ' ' + GP_BASE.h); svg.setAttribute('width', 1600); svg.setAttribute('height', Math.round(1600 * GP_BASE.h / GP_BASE.w)); svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const img = new Image(), url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }));
+    img.onload = () => {
+      const cv = document.createElement('canvas'); cv.width = 1600; cv.height = Math.round(1600 * GP_BASE.h / GP_BASE.w); const cx = cv.getContext('2d'); cx.fillStyle = '#F4F1EA'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+      cv.toBlob(async b => {
+        if (!b) { showToast('Export fehlgeschlagen'); return; }
+        const f = new File([b], 'Grundriss.png', { type: 'image/png' });
+        try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Grundriss' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'Grundriss.png'; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    img.onerror = () => showToast('Export fehlgeschlagen'); img.src = url;
+  }
+  function gpInit() {
+    const s = gpEl('gpSvg'); if (!s || s.dataset.init) return; s.dataset.init = '1';
+    s.addEventListener('pointerdown', gpDown); s.addEventListener('pointermove', gpMove); s.addEventListener('pointerup', gpUp); s.addEventListener('pointercancel', gpUp);
+    s.addEventListener('wheel', e => { e.preventDefault(); gpZoomAt(gpView.z * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+    window.addEventListener('resize', () => { if (!gpEl('gpScreen').classList.contains('hidden')) gpDrawUi(); });
+    gpEl('gpBack').onclick = gpClose;
+    gpEl('gpZin').onclick = () => { const c = gpCenter(); gpZoomAt(gpView.z * 1.5, c[0], c[1]); };
+    gpEl('gpZout').onclick = () => { const c = gpCenter(); gpZoomAt(gpView.z / 1.5, c[0], c[1]); };
+    gpEl('gpFit').onclick = () => { gpView.z = 1; gpView.cx = GP_BASE.x + GP_BASE.w / 2; gpView.cy = GP_BASE.y + GP_BASE.h / 2; gpApplyView(); };
+    gpEl('gpUndo').onclick = gpDoUndo; gpEl('gpRedo').onclick = gpDoRedo; gpEl('gpExp').onclick = gpExport;
+    gpEl('gpNew').onclick = function () { gpTwoTap(this, () => { gpPush(); gpPlan = gpNormalize({}); gpSel = null; gpRender(); gpSaveSoon(); showToast('Leerer Plan'); }); };
+    gpEl('gpStart').onclick = function () { gpTwoTap(this, () => { gpPush(); gpPlan = gpNormalize(gpDefaultPlan()); gpSel = null; gpRender(); gpSaveSoon(); showToast('Startplan geladen'); }); };
+    gpEl('gpTabs').onclick = e => { const b = e.target.closest('[data-tool]'); if (!b) return; gpTool = b.dataset.tool; if (gpTool !== 'sel') gpSel = null; gpPrev = null; gpRender(); };
+    gpEl('gpOpts').onclick = e => {
+      let b;
+      if ((b = e.target.closest('[data-wt]'))) { gpWallT = +b.dataset.wt; gpTools(); }
+      else if ((b = e.target.closest('[data-kind]'))) { gpKind = b.dataset.kind; gpTools(); }
+      else if ((b = e.target.closest('[data-lk]'))) { gpLampK = b.dataset.lk; gpTools(); }
+      else if ((b = e.target.closest('[data-add]'))) {
+        gpPush(); const T = GP_T[b.dataset.add], c = gpViewCenterPt(), n = { id: gpUid('i'), type: b.dataset.add, cx: gpSn(c.x), cy: gpSn(c.y), w: T.w, h: T.h, rot: 0 };
+        if (T.under) gpPlan.items.unshift(n); else gpPlan.items.push(n);
+        gpSel = { c: 'items', id: n.id }; gpTool = 'sel'; gpRender(); gpSaveSoon();
+      }
+    };
+    gpEl('gpSel').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.act) gpAct(b.dataset.act);
+      else if (b.dataset.n) { const o = gpSelObj(); if (!o) return; gpPush(); const m = b.dataset.n.split(','), d = gpStep ? 10 : 2; gpMoveObj(gpSel.c, o, +m[0] * d, +m[1] * d); gpRender(); gpSaveSoon(); }
+    };
+    gpEl('gpSel').onchange = e => {
+      const o = gpSelObj(); if (!o) return; gpPush();
+      if (e.target.id === 'gpLk') o.k = e.target.value; else if (e.target.id === 'gpRk') o.k = e.target.value; else if (e.target.id === 'gpName') o.n = e.target.value.slice(0, 24);
+      gpRender(); gpSaveSoon();
+    };
+    gpEl('gpSel').oninput = e => { if (e.target.id === 'gpName') { const o = gpSelObj(); if (o) { o.n = e.target.value.slice(0, 24); gpRenderLayer(); gpSaveSoon(); } } };
+    document.addEventListener('keydown', e => {
+      if (gpEl('gpScreen').classList.contains('hidden')) return;
+      const t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+      if ((e.key === 'Delete' || e.key === 'Backspace') && gpSel) { e.preventDefault(); gpAct('del'); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? gpDoRedo() : gpDoUndo(); }
+      else if (e.key === 'Escape') { gpSel = null; gpTool = 'sel'; gpRender(); }
+    });
+  }
+  gpInit();
   async function wasteSettings() {
     const c = document.getElementById('wsCard'); if (!c) return;
     const ok = cloudEnabled && isParentU(); c.classList.toggle('hidden', !ok); if (!ok) return;
@@ -10162,7 +10756,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.127';
+  const APP_VERSION = '2.128';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
