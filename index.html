@@ -5725,7 +5725,9 @@
     const f = HAUSI_FACH.find(x => x.id === hqFach), ids = f.secs.flatMap(x => x.ids);
     document.getElementById('hausiSub').textContent = f.e + ' ' + f.n;
     const all = ids.map(hqStat), sure = all.filter(x => x.c === 'z3').length, nq = HAUSI_QUIZ[f.all].q.length;
-    let h = '<div class="hq-kap"><div class="hq-kt">' + f.e + ' ' + escapeHtml(f.n) + ' · ' + escapeHtml(f.f || f.t.split(' · ')[0]) + '</div><div class="hq-ks">' + sure + ' von ' + ids.length + ' Lernzielen sicher</div><div class="hq-prog"><div style="width:' + Math.round(sure / ids.length * 100) + '%"></div></div><button class="hq-mix" onclick="hausiStart(\'' + f.all + '\')">🎓 Gesamttest · ' + nq + ' Fragen gemischt</button></div>';
+    let h = '<div class="hq-kap" style="text-align:center;"><div class="hq-kt">' + f.e + ' ' + escapeHtml(f.n) + '</div><div class="hq-ks">Keine aktuellen Aufgaben. Alles Bisherige liegt im Archiv.</div></div>';
+    h += '<details class="hq-arch"' + (hqOpen['arch-' + f.id] ? ' open' : '') + ' ontoggle="hqOpen[\'arch-' + f.id + '\']=this.open"><summary>🗄️ Archiv · ' + escapeHtml(f.n) + ' (' + ids.length + ' Lernziele)</summary>';
+    h += '<div class="hq-kap"><div class="hq-kt">' + f.e + ' ' + escapeHtml(f.n) + ' · ' + escapeHtml(f.f || f.t.split(' · ')[0]) + '</div><div class="hq-ks">' + sure + ' von ' + ids.length + ' Lernzielen sicher</div><div class="hq-prog"><div style="width:' + Math.round(sure / ids.length * 100) + '%"></div></div><button class="hq-mix" onclick="hausiStart(\'' + f.all + '\')">🎓 Gesamttest · ' + nq + ' Fragen gemischt</button></div>';
     f.secs.forEach(x => {
       const st = x.ids.map(hqStat), ok = st.filter(y => y.c === 'z3').length, tid = 'kt' + x.n.replace('.', ''), ts = HAUSI_QUIZ[tid] && x.ids.length > 1 ? hqStat(tid) : null;
       h += '<div class="hq-sec"><div class="hq-sh"><b>' + (x.n.length > 1 ? x.n + ' ' : '') + escapeHtml(x.t) + '</b><small>' + ok + ' / ' + x.ids.length + ' sicher</small></div>' +
@@ -5734,19 +5736,20 @@
     });
     if (f.id === 'deu') {
     const arch = Object.keys(HAUSI_QUIZ).filter(id => !HAUSI_QUIZ[id].k);
-    h += '<details class="hq-arch"' + (hqOpen.arch ? ' open' : '') + ' ontoggle="hqOpen.arch=this.open"><summary>🗄️ Archiv · alte Hausaufgaben (Redewendungen)</summary>' + arch.map(id => {
+    h += '<div class="hq-sh" style="margin-top:14px;"><b>Alte Hausaufgaben (Redewendungen)</b></div>' + arch.map(id => {
       const z = HAUSI_QUIZ[id];
       return '<div class="hq-card"><span class="hq-emo">' + z.e + '</span><span class="hq-txt"><b>' + escapeHtml(z.t) + '</b><small>' + z.q.length + ' Redewendungen · ' + escapeHtml(z.s) + '</small><span class="hq-modes"><button onclick="hausiStart(\'' + id + '\')">Redewendung → Bedeutung</button><button onclick="hausiStart(\'' + id + '\',null,true)">Bedeutung → Redewendung</button></span></span></div>' + hqBoard(id, false) + hqBoard(id, true);
-    }).join('') + '</details>';
+    }).join('');
     }
+    h += '</details>';
     document.getElementById('hausiBody').innerHTML = h;
   }
   function hausiFach(id) { hqFach = id; hausiMenu(true); window.scrollTo(0, 0); }
   function hausiFaecher() {
     document.getElementById('hausiSub').textContent = 'Hausaufgaben nach Fächern 📚';
-    document.getElementById('hausiBody').innerHTML = HAUSI_FACH.map(f => {
+    document.getElementById('hausiBody').innerHTML = (isAdmin() ? '<button class="hq-mix" onclick="hausiVerlauf()">📊 Verlauf · wer hat wann wie oft geübt</button>' : '') + HAUSI_FACH.map(f => {
       const ids = f.secs.flatMap(x => x.ids), sure = ids.map(hqStat).filter(x => x.c === 'z3').length, nq = HAUSI_QUIZ[f.all].q.length;
-      return '<button class="hq-fach" onclick="hausiFach(\'' + f.id + '\')"><span class="hq-fe">' + f.e + '</span><span class="hq-ft"><b>' + escapeHtml(f.n) + '</b><small>' + escapeHtml(f.t) + '</small><small>' + ids.length + ' Lernziele · ' + nq + ' Fragen · ' + sure + ' sicher</small><span class="hq-prog"><span style="width:' + Math.round(sure / ids.length * 100) + '%"></span></span></span></button>';
+      return '<button class="hq-fach" onclick="hausiFach(\'' + f.id + '\')"><span class="hq-fe">' + f.e + '</span><span class="hq-ft"><b>' + escapeHtml(f.n) + '</b><small>' + escapeHtml(f.t) + '</small><small>' + ids.length + ' Lernziele im Archiv · ' + nq + ' Fragen · ' + sure + ' sicher</small><span class="hq-prog"><span style="width:' + Math.round(sure / ids.length * 100) + '%"></span></span></span></button>';
     }).join('');
   }
   function hausiIntro(id) {
@@ -5797,8 +5800,42 @@
     document.getElementById('hqFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   function hausiNext() { hq.i++; hq.done = false; hausiShow(); window.scrollTo(0, 0); }
+  // Verlauf: jeder Durchgang wird beim eigenen Konto gespeichert (scores/<Name>.hlog, JSON-Text), sichtbar nur für Tristan
+  function hqLogGet(u) {
+    let a = []; try { a = JSON.parse((scoresAll[u] || {}).hlog || '[]'); } catch (e) {}
+    if (u === userKey(currentUser)) { try { const b = JSON.parse(localStorage.getItem('ef-hlog-' + u) || '[]'), seen = new Set(a.map(x => x[0] + x[1])); b.forEach(x => { if (!seen.has(x[0] + x[1])) a.push(x); }); } catch (e) {} }
+    return a.sort((x, y) => x[0] - y[0]);
+  }
+  function hqLog(id, ok, n, rev, partial) {
+    const me = userKey(currentUser); let a = hqLogGet(me); a.push([Date.now(), id, ok, n, (rev ? 1 : 0) + (partial ? 2 : 0)]); a = a.slice(-500);
+    try { localStorage.setItem('ef-hlog-' + me, JSON.stringify(a)); } catch (e) {}
+    const str = JSON.stringify(a); (scoresAll[me] = scoresAll[me] || {}).hlog = str;
+    if (cloudEnabled) kvMerge('scores', me, { hlog: str }).catch(() => {});
+  }
+  function hqTitle(id) { const z = HAUSI_QUIZ[id]; if (!z) return id; const f = HAUSI_FACH.find(x => x.secs.some(y => y.ids.includes(id)) || x.all === id); return (f ? f.e + ' ' : '') + (z.k ? z.t : z.t); }
+  async function hausiVerlauf() {
+    if (!isAdmin()) return; hq = { vl: true }; hqFach = null;
+    document.getElementById('hausiSub').textContent = 'Verlauf 📊';
+    document.getElementById('hausiBody').innerHTML = '<div class="hq-kap">Lade …</div>';
+    await loadAllScores();
+    const fmt = t => { const d = new Date(t); return d.toLocaleDateString('de-CH', { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' }); };
+    const users = Object.keys(ACCOUNTS).filter(k => k !== 'pad'); let all = [], h = '';
+    users.forEach(u => {
+      const a = hqLogGet(u); a.forEach(x => all.push([u].concat(x)));
+      const per = {}; a.forEach(x => { (per[x[1]] = per[x[1]] || []).push(x); });
+      const ids = Object.keys(per).sort((p, q) => per[q][per[q].length - 1][0] - per[p][per[p].length - 1][0]);
+      h += '<details class="hq-board"' + (hqOpen['vl-' + u] ? ' open' : '') + ' ontoggle="hqOpen[\'vl-' + u + '\']=this.open"><summary>👤 ' + escapeHtml(ACCOUNTS[u] || u) + '<small> · ' + a.length + ' Durchgänge' + (a.length ? ' · zuletzt ' + fmt(a[a.length - 1][0]) : '') + '</small></summary>' +
+        (ids.length ? ids.map(id => { const r = per[id]; return '<details style="margin:4px 0 4px 8px;"><summary><b>' + escapeHtml(hqTitle(id)) + '</b> · ' + r.length + '×</summary>' + r.slice().reverse().map(x => '<div><span>' + fmt(x[0]) + (x[4] & 2 ? ' (Teil)' : '') + (x[4] & 1 ? ' ↔' : '') + '</span><b>' + x[2] + ' / ' + x[3] + '</b></div>').join('') + '</details>'; }).join('') : '<div style="opacity:.6">Noch nichts aufgezeichnet.</div>') + '</details>';
+    });
+    all.sort((p, q) => q[1] - p[1]);
+    h += '<div class="hq-sh" style="margin-top:14px;"><b>Letzte Durchgänge</b><small>' + all.length + ' insgesamt</small></div>' + (all.slice(0, 40).map(x => '<div class="hq-card" style="padding:8px 12px;"><span class="hq-txt"><b>' + escapeHtml(ACCOUNTS[x[0]] || x[0]) + ' · ' + x[3] + ' / ' + x[4] + '</b><small>' + fmt(x[1]) + ' · ' + escapeHtml(hqTitle(x[2])) + '</small></span></div>').join('') || '<div style="opacity:.6">Noch nichts aufgezeichnet.</div>') +
+      '<div class="set-note" style="margin-top:12px;">Aufgezeichnet wird ab dieser Version (v2.133). Frühere Durchgänge fehlen.</div>';
+    document.getElementById('hausiBody').innerHTML = h;
+    window.scrollTo(0, 0);
+  }
   function hausiEnd() {
     const n = hq.order.length, ok = hq.ok, pc = Math.round(ok / n * 100), id = hq.id;
+    hqLog(id, ok, n, hq.rev, hq.partial);
     const zk = HAUSI_QUIZ[id].k; let neu = false;
     if (zk) { if (!hq.partial) hqProgSave(id, ok); }
     else if (!hq.partial) { neu = saveScore('hausi-' + id + (hq.rev ? '-r' : ''), ok, true); const b = hqBest(id + (hq.rev ? '-r' : '')); if (!b || ok / n > b.ok / b.n) try { localStorage.setItem(hqKey(id + (hq.rev ? '-r' : '')), JSON.stringify({ ok, n })); } catch (e) {} }
@@ -10806,7 +10843,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.132';
+  const APP_VERSION = '2.133';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
