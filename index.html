@@ -554,6 +554,37 @@
   #padPopBody .pad-pn { font-size:clamp(24px,4vmin,44px); }
   #padPopBody .pad-t { font-size:clamp(18px,3vmin,34px); padding:6px 0; }
   #padPopBody .pad-row { font-size:clamp(18px,3vmin,34px); }
+  /* ---- Farbdesign «Sci-Fi-Konsole» (ganze App) ---- */
+  body.doodle.th-konsole { --bg:#000; --paper:#000; --ink:#ffcc99; --ink-soft:#cc99cc; --line:#3a2b1a; --gold:#ff9900; --gold-dark:#ff9900; --radius:24px; --radius-sm:14px;
+    --k-zeit:#ff9900; --k-todo:#cc99cc; --k-plan:#9999ff; --k-spiele:#cc6666; --k-punkte:#ffcc99; --k-essen:#ff9900; --btn:#ff9900; color-scheme:dark; }
+  body.doodle.th-konsole { --k-zeit-b:color-mix(in srgb, var(--k-zeit) 14%, #000); --k-zeit-h:color-mix(in srgb, var(--k-zeit) 45%, #000); --k-todo-b:color-mix(in srgb, var(--k-todo) 14%, #000); --k-todo-h:color-mix(in srgb, var(--k-todo) 45%, #000); --k-plan-b:color-mix(in srgb, var(--k-plan) 14%, #000); --k-plan-h:color-mix(in srgb, var(--k-plan) 45%, #000); --k-spiele-b:color-mix(in srgb, var(--k-spiele) 14%, #000); --k-spiele-h:color-mix(in srgb, var(--k-spiele) 45%, #000); --k-punkte-b:color-mix(in srgb, var(--k-punkte) 14%, #000); --k-punkte-h:color-mix(in srgb, var(--k-punkte) 45%, #000); --k-essen-b:color-mix(in srgb, var(--k-essen) 14%, #000); --k-essen-h:color-mix(in srgb, var(--k-essen) 45%, #000); }
+  body.doodle.th-konsole, body.doodle.th-konsole button, body.doodle.th-konsole input, body.doodle.th-konsole select, body.doodle.th-konsole textarea { font-family:'Antonio','Liberation Sans Narrow','Arial Narrow',sans-serif; letter-spacing:.04em; }
+  body.doodle.th-konsole, body.doodle.th-konsole.login-bg { background:#000; background-image:none; }
+  body.doodle.th-konsole .wrap, body.doodle.th-konsole .sub-nav { background:transparent; }
+  body.doodle.th-konsole h1, body.doodle.th-konsole .account-name, body.doodle.th-konsole .card-title { font-family:'Antonio','Liberation Sans Narrow',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--cc,#ff9900); background:none; }
+  body.doodle.th-konsole .sub, body.doodle.th-konsole .field label { font-family:inherit; color:var(--ink-soft); text-transform:uppercase; }
+  body.doodle.th-konsole .card { background:#000; border:0; border-left:16px solid var(--cc,#cc99cc); border-radius:0 30px 30px 0; color:var(--ink); }
+  body.doodle.th-konsole .save-btn, body.doodle.th-konsole .btn { background:var(--btn); color:#000; border:0; border-radius:999px; box-shadow:none; text-transform:uppercase; font-weight:700; }
+  body.doodle.th-konsole .save-btn:disabled { background:#2a2a2a; color:#777; }
+  body.doodle.th-konsole .nav-chip, body.doodle.th-konsole .back-btn, body.doodle.th-konsole .gear-btn, body.doodle.th-konsole .type-btn { background:var(--k-plan); color:#000; border:0; box-shadow:none; border-radius:999px; text-transform:uppercase; font-weight:700; }
+  body.doodle.th-konsole .nav-chip.active { background:var(--btn); }
+  body.doodle.th-konsole .account-btn { background:#000; border:0; border-left:18px solid var(--tc,#ff9900); border-radius:0 34px 34px 0; color:var(--ink); }
+  body.doodle.th-konsole input, body.doodle.th-konsole select, body.doodle.th-konsole textarea { background:#111; color:var(--ink); border:2px solid var(--cc,#cc99cc); border-radius:12px; }
+  body.doodle.th-konsole input, body.doodle.th-konsole select, body.doodle.th-konsole textarea, body.doodle.th-konsole .field input, body.doodle.th-konsole .field textarea, body.doodle.th-konsole .field select { background:#111 !important; color:var(--ink) !important; border:2px solid var(--cc,#cc99cc) !important; }
+  body.doodle.th-konsole input::placeholder, body.doodle.th-konsole textarea::placeholder { color:#8a6f55; }
+  body.doodle.th-konsole a, body.doodle.th-konsole .switch-btn, body.doodle.th-konsole .link-btn { color:#9999ff !important; }
+  body.doodle.th-konsole .type-btn, body.doodle.th-konsole .type-btn.allgemein, body.doodle.th-konsole .type-btn.garten { background:var(--k-plan) !important; color:#000 !important; border:0 !important; box-shadow:none !important; border-radius:26px !important; }
+  body.doodle.th-konsole .type-btn.garten { background:var(--k-zeit) !important; }
+  body.doodle.th-konsole .chip { background:#111; color:var(--ink); border:2px solid #cc99cc; }
+  body.doodle.th-konsole .chip.selected { background:var(--btn); color:#000; border-color:var(--btn); }
+  body.doodle.th-konsole .home-info .hi { background:#1a1206; color:var(--ink); }
+  body.doodle.th-konsole .home-info .hi.warn { background:#3a1010; }
+  body.doodle.th-konsole .home-quote { color:var(--ink-soft); }
+  body.doodle.th-konsole #homeScreen { background:transparent !important; }
+  body.doodle.th-konsole .theme-opt { background:#000; color:var(--ink); border:0; border-left:14px solid #9999ff; border-radius:0 22px 22px 0; }
+  body.doodle.th-konsole .theme-opt.on { background:#1a1206; box-shadow:none; border-left-color:#ff9900; }
+  body.doodle.th-konsole .theme-opt .tn { font-family:inherit; text-transform:uppercase; }
+  body.doodle.th-konsole .theme-opt .dots i { border-color:#555; }
   /* ---- Pad-Design «Sci-Fi-Konsole» (Vorschau: ?pt=sf aufrufen, ?pt=off zurück) ---- */
   #padScreen.th-sf { background:#000; color:#ffcc99; font-family:'Antonio','Liberation Sans Narrow','Arial Narrow',sans-serif; text-transform:uppercase; letter-spacing:.05em; }
   #padScreen.th-sf .pad-top { background:linear-gradient(90deg,#ff9900 0 34%,#cc99cc 34% 52%,#9999ff 52% 66%,#ffcc99 66% 100%) left bottom/100% 12px no-repeat; padding-bottom:22px; margin-bottom:clamp(10px,2vmin,22px); }
@@ -2265,6 +2296,7 @@
       <details>
       <summary class="card-title" style="cursor:pointer;">Pad-Modus (Wand-iPad)</summary>
       <div class="set-note" style="margin-top:0;">Der Benutzer «Pad» zeigt auf einem iPad an der Wand Uhr, Termine, Essen und alle offenen Aufgaben – nur anzeigen, nichts änderbar. In der Testphase erscheint die Anmeldung «Pad» nur, wo du sie hier einschaltest.</div>
+      <label class="set-row"><span>Design am Wand-Pad</span><select id="padLookSel" onchange="padLookSet(this.value)"><option value="">Standard</option><option value="sf">Sci-Fi-Konsole</option></select></label>
       <label class="set-row"><span>Pad-Anmeldung auf diesem Gerät zeigen</span><span class="switch"><input type="checkbox" id="padVis" onchange="padVisToggle(this.checked)"><span class="slider"></span></span></label>
       <div class="set-note" style="word-break:break-all;" id="padLink"></div>
       </details>
@@ -3659,6 +3691,7 @@
     { k: 'sonne', n: 'Sonnenuntergang', c: ['#F0903A', '#E8604C', '#F5B942', '#F0689A', '#F7C948', '#F28B54'] },
     { k: 'beere', n: 'Beere', c: ['#B05CC9', '#8E5CE0', '#D660A8', '#F078B4', '#E39AD0', '#C45A8A'] },
     { k: 'grau', n: 'Schwarz-Weiss', c: ['#4B5563', '#6B7280', '#9CA3AF', '#4B5563', '#6B7280', '#9CA3AF'] },
+    { k: 'konsole', n: 'Sci-Fi-Konsole', c: ['#ff9900', '#cc99cc', '#9999ff', '#cc6666', '#ffcc99', '#000000'] },
     { k: 'klassisch', n: 'Klassisch (alt)', c: ['#3D5A3A', '#B8873B', '#3E4A5C', '#A8352A', '#C9C1AE', '#E4DCC9'] }
   ];
   const themeKey = () => 'ef-theme-' + (currentUser ? userKey(currentUser) : 'x');
@@ -8816,6 +8849,7 @@
     const c = document.getElementById('padCard'); if (!c) return;
     c.classList.toggle('hidden', !isAdmin());
     document.getElementById('padVis').checked = padVisible();
+    kvGet('padcfg', 'look').then(d => { const e = document.getElementById('padLookSel'); if (e) e.value = (d && d.d) || ''; }).catch(() => {});
     hueSettings();
     document.getElementById('padLink').textContent = 'Direkter Link für das iPad: ' + location.origin + location.pathname.replace(/index\.html$/, '') + '#pad';
   }
@@ -10291,11 +10325,19 @@
       document.documentElement.style.backgroundColor = '';
     }
   }
+  let padLook = '';
+  async function padLookLoad() {
+    try { const d = await kvGet('padcfg', 'look'); padLook = (d && d.d) || ''; padThemeApply(); } catch (e) {}
+  }
+  async function padLookSet(v) {
+    padLook = v; padThemeApply();
+    try { await kvMerge('padcfg', 'look', { d: v }); showToast('Pad-Design gespeichert'); } catch (e) { showToast('Speichern nicht möglich'); }
+  }
   function padThemeApply() {
     try {
       const q = /[?&]pt=(\w+)/.exec(location.search);
       if (q) { if (q[1] === 'off') localStorage.removeItem('padTheme'); else localStorage.setItem('padTheme', q[1]); }
-      document.getElementById('padScreen').classList.toggle('th-sf', localStorage.getItem('padTheme') === 'sf');
+      document.getElementById('padScreen').classList.toggle('th-sf', localStorage.getItem('padTheme') === 'sf' || padLook === 'sf' || document.body.classList.contains('th-konsole'));
     } catch (e) {}
   }
   async function enterPad() {
@@ -10305,7 +10347,7 @@
     document.body.classList.add('pad-mode');
     padThemeColor(true);
     document.getElementById('padScreen').classList.remove('hidden');
-    padThemeApply();
+    padThemeApply(); padLookLoad();
     document.getElementById('padFoot').textContent = "Ecker's Family · Pad · Version " + APP_VERSION;
     padStop(true);
     padFitStart();
@@ -11042,7 +11084,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.142';
+  const APP_VERSION = '2.143';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
