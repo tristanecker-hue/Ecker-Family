@@ -321,7 +321,22 @@
   #hueSheet, #fotoSheet { position:fixed; inset:0; z-index:60; background:rgba(38,35,25,.5); display:flex; align-items:flex-end; justify-content:center; }
   #hueSheet .hs, #fotoSheet .hs { background:var(--paper,#fffdf6); width:100%; max-width:1100px; max-height:92vh; overflow:auto; border-radius:22px 22px 0 0; padding:16px 16px 28px; border:3px solid #262319; border-bottom:0; }
   #hueSheet .hs h3, #fotoSheet .hs h3 { margin:0 0 6px; display:flex; justify-content:space-between; align-items:center; }
-  #padScreen.tab-p .pad-main, #padScreen.tab-w .pad-main, #padScreen.tab-a .pad-main { display:none; }
+  #padScreen.tab-p .pad-main, #padScreen.tab-w .pad-main, #padScreen.tab-a .pad-main, #padScreen.tab-m .pad-main { display:none; }
+  #padScreen:not(.tab-m) #padSonos { display:none; }
+  #padSonos { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+  @media (max-width: 900px) { #padSonos { grid-template-columns:1fr; } }
+  .sn-card { background:#fffdf6; border:3px solid #262319; border-radius:22px; padding:16px 18px; box-shadow:4px 5px 0 #262319; }
+  .sn-card.on { background:#E7F6DA; }
+  .sn-nm { font-weight:800; font-size:clamp(20px,3.2vmin,32px); }
+  .sn-tt { margin:6px 0 10px; font-size:clamp(15px,2.4vmin,22px); min-height:1.3em; opacity:.85; }
+  .sn-bt { display:flex; gap:10px; align-items:center; }
+  .sn-bt button { border:2.5px solid #262319; background:#fff; border-radius:999px; width:64px; height:52px; font-size:24px; cursor:pointer; font-family:inherit; }
+  .sn-bt button.pp { width:90px; background:#FFD84D; }
+  .sn-vol { display:flex; align-items:center; gap:12px; margin-top:12px; font-weight:700; }
+  .sn-vol input { flex:1; height:30px; }
+  .sn-fav summary { cursor:pointer; font-weight:700; margin-top:12px; padding:4px 0; }
+  .sn-fav div { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .sn-fav button { border:2.5px solid #262319; background:#fff; border-radius:999px; padding:6px 14px; font:inherit; cursor:pointer; }
   #padScreen:not(.tab-a) #padAdv { display:none; }
 
   #padAdv { padding-top:clamp(22px,3.6vmin,34px) !important; flex:1; display:flex; flex-direction:column; min-height:0; border:3px solid #262319; border-radius:26px; padding:clamp(8px,1.6vmin,18px); box-shadow:4px 4px 0 #262319; background:radial-gradient(circle at 50% 0%,#2f6b4f 0%,#17402f 60%,#0e2a20 100%); color:#fff; position:relative; overflow:hidden; }
@@ -2053,7 +2068,7 @@
   <div id="padScreen" class="hidden">
     <div class="pad-top">
       <div id="padClock" title="1× antippen: App aktualisieren · 4× antippen: Pad-Modus beenden">--:--</div>
-      <div id="padTabs"><button id="padTabO" class="on" onclick="padTab('o')">🏠 Übersicht</button><button id="padTabP" onclick="padTab('p')">📚 Stundenplan</button><button id="padTabL" class="hidden" onclick="padTab('l')">💡 Licht</button><button id="padTabW" onclick="padTab('w')">☀️ Wetter</button><button id="padTabA" onclick="padTab('a')">🎄 Advent</button></div>
+      <div id="padTabs"><button id="padTabO" class="on" onclick="padTab('o')">🏠 Übersicht</button><button id="padTabP" onclick="padTab('p')">📚 Stundenplan</button><button id="padTabL" class="hidden" onclick="padTab('l')">💡 Licht</button><button id="padTabW" onclick="padTab('w')">☀️ Wetter</button><button id="padTabM" class="hidden" onclick="padTab('m')">🔊 Musik</button><button id="padTabA" onclick="padTab('a')">🎄 Advent</button></div>
       <div style="text-align:right"><div id="padDate"></div><div id="padBat" class="hidden"></div></div>
     </div>
     <div class="pad-main">
@@ -2067,6 +2082,7 @@
       <div class="pad-card hidden" id="padHueCard"><div class="pad-h">💡 Licht</div><div id="padHue"></div></div>
     </div>
     <div id="padPlans"></div>
+    <div id="padSonos"></div>
     <div id="padWeather"></div>
     <div id="padAdv"></div>
     <div id="padFoot"></div>
@@ -2302,6 +2318,15 @@
       <button class="btn" onclick="hueEdOpen()" style="margin-top:8px;">🗺️ Plan einrichten</button>
       <button class="btn" id="hueBtn" onclick="hueConnect()" style="margin-top:8px;">Hue verbinden</button>
       <button class="btn" id="hueOff" onclick="hueDisconnect()" style="margin-top:8px;display:none;">Hue trennen</button>
+      </details>
+    </div>
+    <div class="card hidden" id="sonosCard">
+      <details>
+      <summary style="cursor:pointer;" class="card-title">🔊 Sonos</summary>
+      <div class="set-note" style="margin-top:0;" id="sonosNote">…</div>
+      <div class="set-note">Redirect-URL für die Sonos-Integration (genau so eintragen):<br><b id="sonosRed" style="word-break:break-all;user-select:all;"></b></div>
+      <button class="btn" id="sonosBtn" onclick="sonosConnect()" style="margin-top:8px;">Sonos verbinden</button>
+      <button class="btn" id="sonosOff" onclick="sonosDisconnect()" style="margin-top:8px;display:none;">Sonos trennen</button>
       </details>
     </div>
     <div class="card" id="pushCard">
@@ -3610,7 +3635,7 @@
     document.getElementById('settingsScreen').classList.remove('hidden');
     window.scrollTo(0, 0);
     document.getElementById('settingsAdmin').classList.toggle('hidden', !isAdmin());
-    renderThemes(); gcalRender(); pushRender(); odRender(); padRender(); fotoSettings(); bdSettings(); wasteSettings(); presSettings(); gpSettings(); wxfxSettings(); seasonSettings();
+    renderThemes(); gcalRender(); pushRender(); odRender(); padRender(); fotoSettings(); bdSettings(); wasteSettings(); presSettings(); gpSettings(); sonosSettings(); wxfxSettings(); seasonSettings();
     if (isAdmin()) renderSettings();
     applyAvatars();
   }
@@ -9625,6 +9650,51 @@
     if (!r.ok) throw new Error((j.error || 'Fehler') + (j.detail ? ' – ' + j.detail : ''));
     return j;
   }
+  // ---- Sonos (Worker /sonos/*, Anmeldung einmalig durch Tristan) ----
+  let sonosSt = null, sonosAt = 0, sonosBusy = false;
+  async function padSonosLoad(force) {
+    if (!cloudEnabled || sonosBusy) return;
+    const tabM = document.getElementById('padScreen').classList.contains('tab-m');
+    if (!force && !tabM && Date.now() - sonosAt < 300000) return;
+    sonosBusy = true;
+    try {
+      sonosSt = await hueApi('/sonos/state'); sonosAt = Date.now();
+      const ok = !!(sonosSt.connected && sonosSt.groups && sonosSt.groups.length);
+      document.getElementById('padTabM').classList.toggle('hidden', !ok);
+      if (!ok && tabM) padTab('o'); else if (tabM) padSonosRender();
+    } catch (e) { if (tabM) document.getElementById('padSonos').innerHTML = '<div class="sn-card">Sonos nicht erreichbar (' + escapeHtml(e.message) + ').</div>'; }
+    sonosBusy = false;
+  }
+  function padSonosRender() {
+    const box = document.getElementById('padSonos'); if (!sonosSt || box.querySelector('input:active')) return;
+    const fav = sonosSt.favorites || [];
+    box.innerHTML = sonosSt.groups.map(g => '<div class="sn-card' + (g.playing ? ' on' : '') + '"><div class="sn-nm">🔊 ' + escapeHtml(g.name) + '</div><div class="sn-tt">' + (g.title ? escapeHtml(g.title) + (g.artist ? ' · ' + escapeHtml(g.artist) : '') : (g.playing ? 'läuft' : 'Pause')) + '</div>' +
+      '<div class="sn-bt"><button onclick="sonosCmd(\'' + g.id + '\',\'prev\')">⏮</button><button class="pp" onclick="sonosCmd(\'' + g.id + '\',\'toggle\')">' + (g.playing ? '⏸' : '▶') + '</button><button onclick="sonosCmd(\'' + g.id + '\',\'next\')">⏭</button></div>' +
+      (g.vol != null && !g.fixed ? '<div class="sn-vol">🔈<input type="range" min="0" max="100" value="' + g.vol + '" onchange="sonosCmd(\'' + g.id + '\',\'vol\',{v:this.value})" oninput="this.nextElementSibling.textContent=this.value"><b>' + g.vol + '</b></div>' : '') +
+      (fav.length ? '<details class="sn-fav"><summary>⭐ Favoriten</summary><div>' + fav.map(f => '<button onclick="sonosCmd(\'' + g.id + '\',\'fav\',{fav:\'' + escapeHtml(f.id).replace(/'/g, '') + '\'})">' + escapeHtml(f.name) + '</button>').join('') + '</div></details>' : '') + '</div>').join('');
+  }
+  async function sonosCmd(id, act, extra) {
+    try { await hueApi('/sonos/cmd', Object.assign({ id, act }, extra || {})); setTimeout(() => padSonosLoad(true), 900); } catch (e) { showToast('Sonos: ' + e.message); }
+  }
+  async function sonosSettings() {
+    const c = document.getElementById('sonosCard'); if (!c) return;
+    c.classList.toggle('hidden', !isAdmin() || !cloudEnabled); if (!isAdmin() || !cloudEnabled) return;
+    const red = new URL(PUSH_URL).origin + '/sonos/callback';
+    document.getElementById('sonosRed').textContent = red;
+    try {
+      const st = await hueApi('/sonos/state');
+      document.getElementById('sonosNote').textContent = st.connected ? '✅ Verbunden (' + (st.groups || []).length + ' Räume/Gruppen). Im Pad-Modus erscheint der Tab «Musik».' : 'Noch nicht verbunden.';
+      document.getElementById('sonosBtn').textContent = st.connected ? 'Neu verbinden' : 'Sonos verbinden';
+      document.getElementById('sonosOff').style.display = st.connected ? '' : 'none';
+    } catch (e) { document.getElementById('sonosNote').textContent = 'Status nicht abrufbar (' + e.message + ').'; }
+  }
+  async function sonosConnect() {
+    try { const j = await hueApi('/sonos/start'); location.href = j.url; } catch (e) { showToast('Sonos: ' + e.message); }
+  }
+  async function sonosDisconnect() {
+    if (!window.confirm('Sonos trennen?')) return;
+    try { await hueApi('/sonos/disconnect'); showToast('Sonos getrennt'); sonosSt = null; sonosSettings(); } catch (e) { showToast('Sonos: ' + e.message); }
+  }
   async function hueSettings() {
     const c = document.getElementById('hueCard'); if (!c) return;
     c.classList.toggle('hidden', !isAdmin() || !cloudEnabled);
@@ -9733,11 +9803,12 @@
   }
   // Nach 30 s ohne Berührung zurück zur Übersicht
   let padTabTimer = 0;
-  function padTabArm() { clearTimeout(padTabTimer); const sc = document.getElementById('padScreen'); if (sc && (sc.classList.contains('tab-l') || sc.classList.contains('tab-p') || sc.classList.contains('tab-w') || sc.classList.contains('tab-a'))) padTabTimer = setTimeout(() => padTab('o'), 30000); }
+  function padTabArm() { clearTimeout(padTabTimer); const sc = document.getElementById('padScreen'); if (sc && (sc.classList.contains('tab-m') || sc.classList.contains('tab-l') || sc.classList.contains('tab-p') || sc.classList.contains('tab-w') || sc.classList.contains('tab-a'))) padTabTimer = setTimeout(() => padTab('o'), 30000); }
   function padTab(t) { setTimeout(padFitSoon, 50);
     const sc = document.getElementById('padScreen');
-    sc.classList.toggle('tab-l', t === 'l'); sc.classList.toggle('tab-p', t === 'p'); sc.classList.toggle('tab-w', t === 'w'); sc.classList.toggle('tab-a', t === 'a');
-    document.getElementById('padTabO').classList.toggle('on', t !== 'l' && t !== 'p' && t !== 'w' && t !== 'a');
+    sc.classList.toggle('tab-l', t === 'l'); sc.classList.toggle('tab-p', t === 'p'); sc.classList.toggle('tab-w', t === 'w'); sc.classList.toggle('tab-a', t === 'a'); sc.classList.toggle('tab-m', t === 'm');
+    document.getElementById('padTabO').classList.toggle('on', t !== 'l' && t !== 'p' && t !== 'w' && t !== 'a' && t !== 'm');
+    document.getElementById('padTabM').classList.toggle('on', t === 'm'); if (t === 'm') padSonosLoad(true);
     document.getElementById('padTabA').classList.toggle('on', t === 'a'); if (t === 'a') padAdvRender();
     document.getElementById('padTabW').classList.toggle('on', t === 'w');
     if (t === 'w') padWxShow();
@@ -10136,7 +10207,7 @@
     try { padZUnsub = cloudApi.zettelListenPad(padZUpdate, () => {}); } catch (e) {}
     padShowLoad();
     padShowRefresh = setInterval(padShowLoad, 60 * 60000);
-    padHueInit(); padHueLoad(); hueTimer = setInterval(padHueLoad, 20000);
+    padHueInit(); padHueLoad(); hueTimer = setInterval(padHueLoad, 20000); padSonosLoad(true); setInterval(() => padSonosLoad(false), 20000);
     padWakeLock();
     const clock = document.getElementById('padClock');
     if (!clock.dataset.hold) {
@@ -10843,7 +10914,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.133';
+  const APP_VERSION = '2.134';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)

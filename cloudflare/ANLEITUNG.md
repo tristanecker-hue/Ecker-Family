@@ -11,3 +11,11 @@
 
 ## Erinnerungen (Cron-Trigger)
 Nach dem Einfügen des neuen worker.js und «Deploy»: Worker → Settings → Trigger Events → Add → Cron Trigger → `*/5 * * * *` (alle 5 Minuten). Ohne diesen Trigger werden keine zeitgesteuerten Erinnerungen gesendet.
+
+
+## Sonos
+1. Auf https://developer.sonos.com ein Konto erstellen und anmelden, dann «Integrations» → «New control integration».
+2. Als Redirect-URL exakt die Adresse eintragen, die in der App unter Einstellungen → Sonos steht (Worker-Adresse + `/sonos/callback`).
+3. Client-Key und Secret kopieren. Im Cloudflare-Worker unter Settings → Variables and Secrets als Secrets `SONOS_CLIENT_ID` und `SONOS_CLIENT_SECRET` eintragen (nie in den Code oder ins Repository).
+4. Neuen `worker.js` einfügen und «Deploy».
+5. In der App: Einstellungen → Sonos → «Sonos verbinden», bei Sonos anmelden und freigeben.

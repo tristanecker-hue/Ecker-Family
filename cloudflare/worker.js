@@ -217,6 +217,57 @@ async function hueState(env, all) {
 
 const goodSub = s => s && typeof s.endpoint === 'string' && s.endpoint.startsWith('https://') && s.keys && typeof s.keys.p256dh === 'string' && typeof s.keys.auth === 'string';
 
+// ---- Sonos (Control API, Anmeldung einmalig durch Tristan) ----
+const SONOS_AUTH = 'https://api.sonos.com/login/v3/oauth', SONOS_CTL = 'https://api.ws.sonos.com/control/api/v1';
+const sonosBasic = env => 'Basic ' + btoa(env.SONOS_CLIENT_ID + ':' + env.SONOS_CLIENT_SECRET);
+const sonosRedirect = req => new URL(req.url).origin + '/sonos/callback';
+async function sonosToken(env, form) {
+  const r = await fetch(SONOS_AUTH + '/access', { method: 'POST', headers: { Authorization: sonosBasic(env), 'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8' }, body: new URLSearchParams(form).toString() });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.access_token) throw new Error('sonos-token');
+  return j;
+}
+async function sonosAccess(env) {
+  const h = await env.KV.get('sonos', 'json');
+  if (!h || !h.refresh) return null;
+  if (h.exp > Date.now() + 60000) return h;
+  const j = await sonosToken(env, { grant_type: 'refresh_token', refresh_token: h.refresh });
+  const n = { ...h, access: j.access_token, refresh: j.refresh_token || h.refresh, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000 };
+  await env.KV.put('sonos', JSON.stringify(n));
+  return n;
+}
+async function sonosCall(env, method, path, body) {
+  const h = await sonosAccess(env);
+  if (!h) return null;
+  const r = await fetch(SONOS_CTL + path, { method, headers: { Authorization: 'Bearer ' + h.access, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('sonos-' + r.status);
+  return j;
+}
+async function sonosCallback(env, url) {
+  const code = url.searchParams.get('code'), state = url.searchParams.get('state') || '';
+  if (!env.SONOS_CLIENT_ID || !env.SONOS_CLIENT_SECRET) return page('Sonos ist im Worker nicht eingerichtet (Secrets fehlen).', false);
+  if (!code || !/^[A-Za-z0-9_-]{10,80}$/.test(state) || !(await env.KV.get('sonosstate:' + state))) return page('Ungültige oder abgelaufene Anfrage. Bitte in der App nochmals auf «Sonos verbinden» tippen.', false);
+  await env.KV.delete('sonosstate:' + state);
+  try {
+    const j = await sonosToken(env, { grant_type: 'authorization_code', code, redirect_uri: url.origin + '/sonos/callback' });
+    await env.KV.put('sonos', JSON.stringify({ access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000 }));
+    return page('Sonos ist verbunden. Du kannst dieses Fenster schliessen.', true);
+  } catch (e) { return page('Verbindung mit Sonos fehlgeschlagen.', false); }
+}
+async function sonosState(env) {
+  const hh = await sonosCall(env, 'GET', '/households');
+  if (!hh) return { connected: false, groups: [], favorites: [] };
+  const hid = hh.households && hh.households[0] && hh.households[0].id;
+  if (!hid) return { connected: true, groups: [], favorites: [], hh: '' };
+  const [g, fav] = await Promise.all([sonosCall(env, 'GET', '/households/' + hid + '/groups'), sonosCall(env, 'GET', '/households/' + hid + '/favorites').catch(() => ({ items: [] }))]);
+  const groups = await Promise.all((g.groups || []).map(async gr => {
+    const [pb, md, vol] = await Promise.all([sonosCall(env, 'GET', '/groups/' + gr.id + '/playback').catch(() => ({})), sonosCall(env, 'GET', '/groups/' + gr.id + '/playbackMetadata').catch(() => ({})), sonosCall(env, 'GET', '/groups/' + gr.id + '/groupVolume').catch(() => ({}))]);
+    const tr = (md && md.currentItem && md.currentItem.track) || {};
+    return { id: gr.id, name: gr.name, playing: /PLAYING|BUFFERING/.test(pb.playbackState || ''), title: tr.name || '', artist: (tr.artist && tr.artist.name) || '', vol: typeof vol.volume === 'number' ? vol.volume : null, muted: !!vol.muted, fixed: !!vol.fixed };
+  }));
+  return { connected: true, hh: hid, groups, favorites: ((fav && fav.items) || []).slice(0, 12).map(f => ({ id: f.id, name: f.name })) };
+}
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(runDue(env)); },
   async fetch(req, env) {
@@ -226,7 +277,39 @@ export default {
       if (path === '/' ) return json({ ok: true, name: 'ecker-family-push' });
       if (path === '/vapid') return json({ pub: (await getVapid(env)).pub });
       if (path === '/hue/callback') return hueCallback(env, new URL(req.url));
+      if (path === '/sonos/callback') return sonosCallback(env, new URL(req.url));
       if (req.method !== 'POST') return json({ error: 'not found' }, 404);
+      if (path.startsWith('/sonos/')) {
+        const su = await verifyUser(req, true);
+        if (!su) return json({ error: 'nicht angemeldet' }, 401);
+        const d = await req.json().catch(() => ({}));
+        const SID = /^[A-Za-z0-9_:.-]{3,120}$/;
+        if (path === '/sonos/start') {
+          if (su !== 'tristan') return json({ error: 'nur Tristan' }, 403);
+          if (!env.SONOS_CLIENT_ID || !env.SONOS_CLIENT_SECRET) return json({ error: 'Sonos-Secrets fehlen im Worker' }, 400);
+          const st = b64u(crypto.getRandomValues(new Uint8Array(18)));
+          await env.KV.put('sonosstate:' + st, '1', { expirationTtl: 600 });
+          return json({ url: SONOS_AUTH + '?client_id=' + encodeURIComponent(env.SONOS_CLIENT_ID) + '&response_type=code&state=' + st + '&scope=playback-control-all&redirect_uri=' + encodeURIComponent(sonosRedirect(req)), redirect: sonosRedirect(req) });
+        }
+        if (path === '/sonos/disconnect') {
+          if (su !== 'tristan') return json({ error: 'nur Tristan' }, 403);
+          await env.KV.delete('sonos'); return json({ ok: true });
+        }
+        if (path === '/sonos/state') return json(await sonosState(env));
+        if (path === '/sonos/play' || path === '/sonos/cmd') {
+          const gid = String(d.id || ''), act = String(d.act || '');
+          if (!SID.test(gid)) return json({ error: 'ungültig' }, 400);
+          if (act === 'vol') { const v = Math.max(0, Math.min(100, Math.round(Number(d.v)))); if (!isFinite(v)) return json({ error: 'ungültig' }, 400); await sonosCall(env, 'POST', '/groups/' + gid + '/groupVolume', { volume: v }); return json({ ok: true }); }
+          if (act === 'fav') {
+            const fid = String(d.fav || ''); if (!SID.test(fid)) return json({ error: 'ungültig' }, 400);
+            await sonosCall(env, 'POST', '/groups/' + gid + '/favorites', { favoriteId: fid, playOnCompletion: true }); return json({ ok: true });
+          }
+          const MAP = { play: 'play', pause: 'pause', toggle: 'togglePlayPause', next: 'skipToNextTrack', prev: 'skipToPreviousTrack' };
+          if (!MAP[act]) return json({ error: 'ungültig' }, 400);
+          await sonosCall(env, 'POST', '/groups/' + gid + '/playback/' + MAP[act]); return json({ ok: true });
+        }
+        return json({ error: 'not found' }, 404);
+      }
       if (path.startsWith('/hue/')) {
         const hu = await verifyUser(req, true);
         if (!hu) return json({ error: 'nicht angemeldet' }, 401);
