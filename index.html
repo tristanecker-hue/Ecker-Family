@@ -9680,13 +9680,21 @@
       (g.vol != null && !g.fixed ? '<div class="sn-vol">🔈<input type="range" min="0" max="100" value="' + g.vol + '" onchange="sonosCmd(\'' + g.id + '\',\'vol\',{v:this.value})" oninput="this.nextElementSibling.textContent=this.value"><b>' + g.vol + '</b></div>' : '') +
       '</div>').join('') + padSonosFav();
   }
-  let sonosTarget = '';
+  let sonosTargets = null;
   function padSonosFav() {
     const fav = sonosSt.favorites || [], gs = sonosSt.groups;
-    if (!gs.some(g => g.id === sonosTarget)) sonosTarget = (gs.find(g => g.playing) || gs[0]).id;
+    if (!sonosTargets) sonosTargets = [(gs.find(g => g.playing) || gs[0]).id];
+    sonosTargets = sonosTargets.filter(id => gs.some(g => g.id === id)); if (!sonosTargets.length) sonosTargets = [gs[0].id];
     return '<div class="sn-card sn-favs" style="grid-column:1/-1;"><div class="sn-nm">⭐ Favoriten</div>' +
-      '<div class="sn-tg">Abspielen in: ' + gs.map(g => '<button class="' + (g.id === sonosTarget ? 'on' : '') + '" onclick="sonosTarget=\'' + g.id + '\';padSonosRender()">' + escapeHtml(g.name) + '</button>').join('') + '</div>' +
-      (fav.length ? '<div class="sn-fl">' + fav.map(f => '<button class="sn-fb" onclick="sonosCmd(sonosTarget,\'fav\',{fav:\'' + escapeHtml(f.id).replace(/'/g, '') + '\'})">' + (/^https:\/\//.test(f.img || '') ? '<img src="' + escapeHtml(f.img) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<span>' + escapeHtml(f.name) + '</span></button>').join('') + '</div>' : '<div class="sn-tt">Keine Favoriten gefunden' + (sonosSt.favErr ? ' (' + escapeHtml(sonosSt.favErr) + ')' : '') + '. In der Sonos-App einen Sender oder ein Album als Favorit speichern.</div>') + '</div>';
+      '<div class="sn-tg">Abspielen in (mehrere wählbar): ' + gs.map(g => '<button class="' + (sonosTargets.includes(g.id) ? 'on' : '') + '" onclick="sonosTog(\'' + g.id + '\')">' + (sonosTargets.includes(g.id) ? '✓ ' : '') + escapeHtml(g.name) + '</button>').join('') + '</div>' +
+      (fav.length ? '<div class="sn-fl">' + fav.map(f => '<button class="sn-fb" onclick="sonosFav(\'' + escapeHtml(f.id).replace(/'/g, '') + '\')">' + (/^https:\/\//.test(f.img || '') ? '<img src="' + escapeHtml(f.img) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<span>' + escapeHtml(f.name) + '</span></button>').join('') + '</div>' : '<div class="sn-tt">Keine Favoriten gefunden' + (sonosSt.favErr ? ' (' + escapeHtml(sonosSt.favErr) + ')' : '') + '. In der Sonos-App einen Sender oder ein Album als Favorit speichern.</div>') + '</div>';
+  }
+  function sonosTog(id) {
+    const i = sonosTargets.indexOf(id); if (i >= 0) { if (sonosTargets.length > 1) sonosTargets.splice(i, 1); } else sonosTargets.push(id);
+    padSonosRender();
+  }
+  async function sonosFav(fid) {
+    try { await Promise.all(sonosTargets.map(id => hueApi('/sonos/cmd', { id, act: 'fav', fav: fid }))); showToast('Wird abgespielt …'); setTimeout(() => padSonosLoad(true), 1200); } catch (e) { showToast('Sonos: ' + e.message); }
   }
   async function sonosCmd(id, act, extra) {
     try { await hueApi('/sonos/cmd', Object.assign({ id, act }, extra || {})); setTimeout(() => padSonosLoad(true), 900); } catch (e) { showToast('Sonos: ' + e.message); }
@@ -10929,7 +10937,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.136';
+  const APP_VERSION = '2.137';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
