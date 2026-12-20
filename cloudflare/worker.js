@@ -260,13 +260,13 @@ async function sonosState(env) {
   if (!hh) return { connected: false, groups: [], favorites: [] };
   const hid = hh.households && hh.households[0] && hh.households[0].id;
   if (!hid) return { connected: true, groups: [], favorites: [], hh: '' };
-  const [g, fav] = await Promise.all([sonosCall(env, 'GET', '/households/' + hid + '/groups'), sonosCall(env, 'GET', '/households/' + hid + '/favorites').catch(() => ({ items: [] }))]);
+  const [g, fav] = await Promise.all([sonosCall(env, 'GET', '/households/' + hid + '/groups'), sonosCall(env, 'GET', '/households/' + hid + '/favorites').catch(e => ({ items: [], err: String(e.message || e) }))]);
   const groups = await Promise.all((g.groups || []).map(async gr => {
     const [pb, md, vol] = await Promise.all([sonosCall(env, 'GET', '/groups/' + gr.id + '/playback').catch(() => ({})), sonosCall(env, 'GET', '/groups/' + gr.id + '/playbackMetadata').catch(() => ({})), sonosCall(env, 'GET', '/groups/' + gr.id + '/groupVolume').catch(() => ({}))]);
     const tr = (md && md.currentItem && md.currentItem.track) || {};
     return { id: gr.id, name: gr.name, playing: /PLAYING|BUFFERING/.test(pb.playbackState || ''), title: tr.name || '', artist: (tr.artist && tr.artist.name) || '', vol: typeof vol.volume === 'number' ? vol.volume : null, muted: !!vol.muted, fixed: !!vol.fixed };
   }));
-  return { connected: true, hh: hid, groups, favorites: ((fav && fav.items) || []).slice(0, 12).map(f => ({ id: f.id, name: f.name })) };
+  return { connected: true, hh: hid, groups, favErr: (fav && fav.err) || '', favorites: ((fav && fav.items) || []).slice(0, 30).map(f => ({ id: f.id, name: f.name })) };
 }
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(runDue(env)); },
