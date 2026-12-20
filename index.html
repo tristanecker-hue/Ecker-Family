@@ -5212,7 +5212,7 @@
     if (!el) return;
     if (!gcalOn()) { el.innerHTML = ''; return; }
     try { await calReadDocs(); if (!gcalCals) gcalCals = await gcalFetchCals(); } catch (e) {}
-    if (!gcalCals) { el.innerHTML = '<div class="set-note">Kalenderliste erscheint, sobald die Verbindung aktiv ist (Startseite → «Kalender verbinden» antippen).</div>'; return; }
+    if (!gcalCals) { el.innerHTML = '<div class="set-note">Die Anmeldung bei Google ist abgelaufen. Tippe auf den Knopf, dann erscheint die Kalenderliste.</div><button class="btn" onclick="gcalConnect()" style="margin-top:6px;">Kalenderliste laden</button>'; return; }
     el.innerHTML = '<div class="set-note" style="margin:0 0 6px;">Wer sieht den Kalender?</div>' + gcalCals.map((c, i) => {
       const al = calAllowed(c);
       return `<div style="padding:6px 0;border-top:1px solid rgba(0,0,0,.12);"><div style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;border-radius:50%;background:${escapeHtml(c.backgroundColor || '#888')};display:inline-block;"></span><b>${escapeHtml(c.summaryOverride || c.summary || c.id)}</b></div><div style="display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;">` +
@@ -11330,7 +11330,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.148';
+  const APP_VERSION = '2.149';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
