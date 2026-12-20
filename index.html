@@ -1472,6 +1472,245 @@
   body.doodle.th-aurora .hq-card *, body.doodle.th-aurora .hq-q *, body.doodle.th-aurora .hq-merke *, body.doodle.th-aurora .todo-popup-card *, body.doodle.th-aurora .wx-card *, body.doodle.th-aurora .kid-card *, body.doodle.th-aurora .pool-card * { color:inherit; }
   body.doodle.th-aurora .kid-card { background:rgba(255,255,255,.88) !important; color:#20203a; border-color:var(--kc) !important; }
   body.doodle.th-aurora .kid-card .todo-check.done { background:var(--kc) !important; }
+  /* ---- Farbdesign «Prisma» (bunter Pastell-Schimmer, weisse Karten, Magenta-Violett) ---- */
+  body.doodle.th-glas .game-tile, body.doodle.th-glas .game-tile .g-name, body.doodle.th-prisma .game-tile, body.doodle.th-prisma .game-tile .g-name { font-family:'Inter',sans-serif; font-weight:600; }
+  body.doodle.th-prisma .game-tile { background:rgba(255,255,255,.85); color:#20203a; }
+  body.doodle.th-prisma { --bg:#efe9fb; --paper:#ffffff; --ink:#20203a; --ink-soft:#6b6f8a; --line:rgba(0,0,0,.09); --gold:#b57cf0; --gold-dark:#b57cf0; --radius:28px; --radius-sm:18px;
+    --k-zeit:#b57cf0; --k-todo:#e879f9; --k-plan:#8ab4f8; --k-spiele:#f0a0e8; --k-punkte:#ffb3c7; --k-essen:#a5b4fc; --btn:linear-gradient(90deg,#a78bfa,#e879f9); color-scheme:light;
+    --k-zeit-b:rgba(255,255,255,.82); --k-zeit-h:rgba(181,124,240,.45); --k-todo-b:rgba(255,255,255,.82); --k-todo-h:rgba(255,154,92,.45); --k-plan-b:rgba(255,255,255,.82); --k-plan-h:rgba(201,184,164,.4); --k-spiele-b:rgba(255,255,255,.82); --k-spiele-h:rgba(232,119,60,.45); --k-punkte-b:rgba(255,255,255,.82); --k-punkte-h:rgba(255,178,122,.45); --k-essen-b:rgba(255,255,255,.82); --k-essen-h:rgba(224,116,58,.45); }
+  body.doodle.th-prisma, body.doodle.th-prisma button, body.doodle.th-prisma input, body.doodle.th-prisma select, body.doodle.th-prisma textarea { font-family:'Inter',sans-serif; letter-spacing:0; }
+  body.doodle.th-prisma, body.doodle.th-prisma.login-bg { background:radial-gradient(circle at 10% 12%, #f9b8e6 0, transparent 46%), radial-gradient(circle at 92% 8%, #b9c9fa 0, transparent 46%), radial-gradient(circle at 75% 58%, #cdb6f7 0, transparent 52%), radial-gradient(circle at 12% 88%, #ffd2c2 0, transparent 46%), #efe9fb; background-attachment:fixed; }
+  body.doodle.th-prisma .wrap, body.doodle.th-prisma .sub-nav, body.doodle.th-prisma #homeScreen { background:transparent !important; }
+  body.doodle.th-prisma h1, body.doodle.th-prisma .account-name, body.doodle.th-prisma .card-title { font-family:'Inter',sans-serif; font-weight:600; text-transform:none; letter-spacing:-.01em; color:#20203a; background:none; }
+  body.doodle.th-prisma .sub, body.doodle.th-prisma .field label { font-family:inherit; color:#6b6f8a; }
+  body.doodle.th-prisma .card, body.doodle.th-prisma .account-btn, body.doodle.th-prisma .theme-opt { background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.85); border-radius:28px; color:#20203a; box-shadow:inset 0 1px 0 rgba(255,255,255,.85); -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%); }
+  body.doodle.th-prisma .account-btn { border-radius:26px; }
+  body.doodle.th-prisma .theme-opt.on { border-color:#c58cf5; background:rgba(181,124,240,.14); box-shadow:none; }
+  body.doodle.th-prisma .theme-opt .tn { font-family:inherit; }
+  body.doodle.th-prisma .theme-opt .dots i { border-color:rgba(0,0,0,.25); }
+  body.doodle.th-prisma .account-avatar { border:0; }
+  body.doodle.th-prisma .save-btn, body.doodle.th-prisma .btn { background:linear-gradient(90deg,#a78bfa,#e879f9); color:#fff; border:0; border-radius:999px; box-shadow:none; font-weight:600; }
+  body.doodle.th-prisma .save-btn:disabled { background:rgba(255,255,255,.1); color:#777; }
+  body.doodle.th-prisma .nav-chip, body.doodle.th-prisma .back-btn, body.doodle.th-prisma .gear-btn, body.doodle.th-prisma .type-btn { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.85); box-shadow:none; border-radius:999px; font-weight:500; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  body.doodle.th-prisma .nav-chip.active { background:linear-gradient(90deg,#a78bfa,#e879f9); border-color:#c58cf5; color:#fff; }
+  body.doodle.th-prisma input, body.doodle.th-prisma select, body.doodle.th-prisma textarea, body.doodle.th-prisma .field input, body.doodle.th-prisma .field textarea, body.doodle.th-prisma .field select { background:rgba(255,255,255,.9) !important; color:#20203a !important; border:1px solid rgba(255,255,255,.85) !important; border-radius:16px !important; }
+  body.doodle.th-prisma input::placeholder, body.doodle.th-prisma textarea::placeholder { color:#8a8d94; }
+  body.doodle.th-prisma a, body.doodle.th-prisma .switch-btn, body.doodle.th-prisma .link-btn { color:#e879f9 !important; }
+  body.doodle.th-prisma .type-btn, body.doodle.th-prisma .type-btn.allgemein, body.doodle.th-prisma .type-btn.garten { background:rgba(255,255,255,.1) !important; color:#fff !important; border:1px solid rgba(255,255,255,.85) !important; box-shadow:none !important; border-radius:22px !important; }
+  body.doodle.th-prisma .chip { background:rgba(255,255,255,.85); color:#20203a; border:1px solid rgba(255,255,255,.85); border-radius:999px; }
+  body.doodle.th-prisma .chip.selected { background:linear-gradient(90deg,#a78bfa,#e879f9); color:#fff; border-color:#c58cf5; }
+  body.doodle.th-prisma .home-info .hi { background:rgba(255,255,255,.9); color:#20203a; border-radius:14px; }
+  body.doodle.th-prisma .home-info .hi.warn { background:rgba(181,124,240,.22); }
+  body.doodle.th-prisma .home-quote { color:#6b6f8a; border-left-color:#b57cf0; }
+  body.doodle.th-prisma .switch input:checked + .slider { background:linear-gradient(90deg,#a78bfa,#e879f9); }
+  #padScreen.pd-prisma { background:radial-gradient(circle at 10% 12%, #f9b8e6 0, transparent 46%), radial-gradient(circle at 92% 8%, #b9c9fa 0, transparent 46%), radial-gradient(circle at 75% 58%, #cdb6f7 0, transparent 52%), radial-gradient(circle at 12% 88%, #ffd2c2 0, transparent 46%), #efe9fb; color:#20203a; font-family:'Inter',sans-serif; }
+  #padScreen.pd-prisma #padClock { color:#fff; font-weight:600; letter-spacing:-.03em; }
+  #padScreen.pd-prisma #padDate { color:#6b6f8a; font-weight:500; }
+  #padScreen.pd-prisma #padBat { color:#6b6f8a; }
+  #padScreen.pd-prisma #padTabs button { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.85); border-radius:999px; font-weight:500; font-family:inherit; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  #padScreen.pd-prisma #padTabs button.on { background:linear-gradient(90deg,#a78bfa,#e879f9); border-color:#c58cf5; }
+  #padScreen.pd-prisma .pad-card, #padScreen.pd-prisma .pad-person, #padScreen.pd-prisma .pad-pool { background:rgba(255,255,255,.82) !important; border:1px solid rgba(255,255,255,.85); border-radius:28px; color:#20203a; box-shadow:inset 0 1px 0 rgba(255,255,255,.85); -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%); }
+  #padScreen.pd-prisma .pad-h { color:#20203a; font-weight:600; }
+  #padScreen.pd-prisma .pad-sub { opacity:1; color:#6b6f8a; }
+  #padScreen.pd-prisma .pad-row, #padScreen.pd-prisma .pad-t { border-top:1px solid rgba(255,255,255,.1); }
+  #padScreen.pd-prisma #padCal .pad-row b { background:rgba(181,124,240,.9); color:#fff; border:0; }
+  #padScreen.pd-prisma .pad-pn { color:var(--kc,#20203a); font-weight:600; }
+  #padScreen.pd-prisma .pad-person { border-left:4px solid var(--kc,#b57cf0); }
+  #padScreen.pd-prisma .pad-t.late { color:#ff8a6a; }
+  #padScreen.pd-prisma #padShowCard { padding:4px; }
+  #padScreen.pd-prisma #padShow { border-radius:24px; }
+  #padScreen.pd-prisma #padPopBox { background:rgba(255,255,255,.88); color:#20203a; border:1px solid rgba(255,255,255,.85); border-radius:28px; box-shadow:none; -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+  #padScreen.pd-prisma .pp-x, #padScreen.pd-prisma .pad-who button, #padScreen.pd-prisma .pad-back { background:linear-gradient(90deg,#a78bfa,#e879f9); color:#fff; border:0; font-family:inherit; border-radius:999px; }
+  #padScreen.pd-prisma .sn-card, #padScreen.pd-prisma .hue-card { background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.85); border-radius:28px; color:#20203a; }
+  body.doodle.th-prisma .nav-chip, body.doodle.th-prisma .back-btn, body.doodle.th-prisma .gear-btn, body.doodle.th-prisma .type-btn, body.doodle.th-prisma .type-btn.allgemein, body.doodle.th-prisma .type-btn.garten { background:rgba(255,255,255,.9) !important; color:#20203a !important; border:1px solid rgba(255,255,255,.9) !important; }
+  body.doodle.th-prisma .nav-chip.active { background:linear-gradient(90deg,#a78bfa,#e879f9) !important; color:#fff !important; border-color:#c58cf5 !important; }
+  body.doodle.th-prisma .chip { background:rgba(255,255,255,.9); color:#20203a; border:1px solid rgba(0,0,0,.1); }
+  body.doodle.th-prisma .chip.selected { background:linear-gradient(90deg,#a78bfa,#e879f9); color:#fff; border-color:#c58cf5; }
+  body.doodle.th-prisma .home-info .hi { background:rgba(255,255,255,.85); color:#20203a; }
+  body.doodle.th-prisma input, body.doodle.th-prisma select, body.doodle.th-prisma textarea, body.doodle.th-prisma .field input, body.doodle.th-prisma .field textarea, body.doodle.th-prisma .field select { border:1px solid rgba(0,0,0,.12) !important; }
+  body.doodle.th-prisma a, body.doodle.th-prisma .switch-btn, body.doodle.th-prisma .link-btn { color:#9d4edd !important; }
+  body.doodle.th-prisma .slider { background:#c9ccd2; }
+  #padScreen.pd-prisma #padTabs button { background:rgba(255,255,255,.9); color:#20203a; border:1px solid rgba(255,255,255,.9); }
+  #padScreen.pd-prisma #padTabs button.on { background:linear-gradient(90deg,#a78bfa,#e879f9); color:#fff; border-color:#c58cf5; }
+  #padScreen.pd-prisma #padClock { color:#20203a; }
+  #padScreen.pd-prisma .pad-person { border-left:4px solid var(--kc,#b57cf0); }
+  #padScreen.pd-prisma .pad-t.late { color:#c8321a; }
+  #padScreen.pd-prisma .pad-pn { color:var(--kc,#20203a); filter:brightness(.8); }
+  #padScreen.pd-prisma .pad-row, #padScreen.pd-prisma .pad-t { border-top:1px solid rgba(0,0,0,.08); }
+  body.doodle.th-prisma .back-btn, body.doodle.th-prisma .gear-btn, body.doodle.th-prisma .nav-chip { box-shadow:0 2px 10px rgba(110,100,190,.18) !important; border:1px solid rgba(0,0,0,.1) !important; }
+  body.doodle.th-prisma #chatPanel,
+  body.doodle.th-prisma #chatPanel .cp-st button,
+  body.doodle.th-prisma #chatRec,
+  body.doodle.th-prisma #chatRec button,
+  body.doodle.th-prisma #gpScreen button,
+  body.doodle.th-prisma #hueBriDlg .hb,
+  body.doodle.th-prisma #zHomeNew .zh-x,
+  body.doodle.th-prisma #ztDraw .zd-bar button,
+  body.doodle.th-prisma .avatar-edit-btn,
+  body.doodle.th-prisma .backup-btn,
+  body.doodle.th-prisma .bc-box,
+  body.doodle.th-prisma .blk-table th,
+  body.doodle.th-prisma .bs-tube,
+  body.doodle.th-prisma .chat-bar .chat-tool,
+  body.doodle.th-prisma .chat-bar textarea,
+  body.doodle.th-prisma .chat-bub,
+  body.doodle.th-prisma .compare-card,
+  body.doodle.th-prisma .foto button,
+  body.doodle.th-prisma .fw-billed,
+  body.doodle.th-prisma .gp-panel,
+  body.doodle.th-prisma .gp-sel input[type=text],
+  body.doodle.th-prisma .gp-sel select,
+  body.doodle.th-prisma .gp-top,
+  body.doodle.th-prisma .hm-keys button,
+  body.doodle.th-prisma .hq-board,
+  body.doodle.th-prisma .hq-card,
+  body.doodle.th-prisma .hq-fach,
+  body.doodle.th-prisma .hq-fig,
+  body.doodle.th-prisma .hq-lz,
+  body.doodle.th-prisma .hq-merke,
+  body.doodle.th-prisma .hq-mix,
+  body.doodle.th-prisma .hq-modes button,
+  body.doodle.th-prisma .hq-opt,
+  body.doodle.th-prisma .hq-prog,
+  body.doodle.th-prisma .hq-q,
+  body.doodle.th-prisma .hq-warn,
+  body.doodle.th-prisma .hq-wlist,
+  body.doodle.th-prisma .hue-chev,
+  body.doodle.th-prisma .hue-lhead,
+  body.doodle.th-prisma .hue-pin,
+  body.doodle.th-prisma .hue-sc button,
+  body.doodle.th-prisma .hue-tog,
+  body.doodle.th-prisma .hue-zone,
+  body.doodle.th-prisma .hz-sc button,
+  body.doodle.th-prisma .hz-scx,
+  body.doodle.th-prisma .kid-card .todo-check,
+  body.doodle.th-prisma .kid-pend,
+  body.doodle.th-prisma .lvl-btn,
+  body.doodle.th-prisma .math-answers button,
+  body.doodle.th-prisma .meal-card,
+  body.doodle.th-prisma .meal-tile.editable,
+  body.doodle.th-prisma .mem-card.open,
+  body.doodle.th-prisma .month-nav-btn,
+  body.doodle.th-prisma .plan-in,
+  body.doodle.th-prisma .pool-card,
+  body.doodle.th-prisma .pw-day,
+  body.doodle.th-prisma .pw-top button,
+  body.doodle.th-prisma .rep-days button,
+  body.doodle.th-prisma .rr-chip,
+  body.doodle.th-prisma .rr-disp,
+  body.doodle.th-prisma .seg button,
+  body.doodle.th-prisma .sn-bt button,
+  body.doodle.th-prisma .sn-card,
+  body.doodle.th-prisma .sn-fav button,
+  body.doodle.th-prisma .sn-fl button,
+  body.doodle.th-prisma .sn-mini,
+  body.doodle.th-prisma .sn-tg button,
+  body.doodle.th-prisma .todo-note,
+  body.doodle.th-prisma .todo-popup-card,
+  body.doodle.th-prisma .tp-note,
+  body.doodle.th-prisma .ttt-cell,
+  body.doodle.th-prisma .wk-nav .wk-arrow,
+  body.doodle.th-prisma .wx-card,
+  body.doodle.th-prisma .wx-d > div,
+  body.doodle.th-prisma .wx-h > div,
+  body.doodle.th-prisma .zt-chips button,
+  body.doodle.th-prisma .zt-compose textarea,
+  body.doodle.th-prisma .zt-note .zt-b button,
+  body.doodle.th-prisma .zt-prev button,
+  body.doodle.th-prisma .zt-sum,
+  body.doodle.th-prisma .switch-bar,
+  body.doodle.th-prisma .login-form input,
+  body.doodle.th-prisma .plan-orig td,
+  body.doodle.th-prisma .plan-orig th,
+  body.doodle.th-prisma .rec-scale input { background:rgba(255,255,255,.88) !important; border-color:rgba(0,0,0,.1) !important; color:#20203a !important; box-shadow:none; }
+  body.doodle.th-prisma .hq-opt.on,
+  body.doodle.th-prisma .hq-opt.sel,
+  body.doodle.th-prisma .hq-opt.selected,
+  body.doodle.th-prisma .hq-opt.today,
+  body.doodle.th-prisma .hq-opt.active,
+  body.doodle.th-prisma .hq-modes button.on,
+  body.doodle.th-prisma .hq-modes button.sel,
+  body.doodle.th-prisma .hq-modes button.selected,
+  body.doodle.th-prisma .hq-modes button.today,
+  body.doodle.th-prisma .hq-modes button.active,
+  body.doodle.th-prisma .seg button.on,
+  body.doodle.th-prisma .seg button.sel,
+  body.doodle.th-prisma .seg button.selected,
+  body.doodle.th-prisma .seg button.today,
+  body.doodle.th-prisma .seg button.active,
+  body.doodle.th-prisma .zt-chips button.on,
+  body.doodle.th-prisma .zt-chips button.sel,
+  body.doodle.th-prisma .zt-chips button.selected,
+  body.doodle.th-prisma .zt-chips button.today,
+  body.doodle.th-prisma .zt-chips button.active,
+  body.doodle.th-prisma .sn-tg button.on,
+  body.doodle.th-prisma .sn-tg button.sel,
+  body.doodle.th-prisma .sn-tg button.selected,
+  body.doodle.th-prisma .sn-tg button.today,
+  body.doodle.th-prisma .sn-tg button.active,
+  body.doodle.th-prisma .hue-pin.on,
+  body.doodle.th-prisma .hue-pin.sel,
+  body.doodle.th-prisma .hue-pin.selected,
+  body.doodle.th-prisma .hue-pin.today,
+  body.doodle.th-prisma .hue-pin.active,
+  body.doodle.th-prisma .hue-tog.on,
+  body.doodle.th-prisma .hue-tog.sel,
+  body.doodle.th-prisma .hue-tog.selected,
+  body.doodle.th-prisma .hue-tog.today,
+  body.doodle.th-prisma .hue-tog.active,
+  body.doodle.th-prisma .rr-chip.on,
+  body.doodle.th-prisma .rr-chip.sel,
+  body.doodle.th-prisma .rr-chip.selected,
+  body.doodle.th-prisma .rr-chip.today,
+  body.doodle.th-prisma .rr-chip.active,
+  body.doodle.th-prisma .lvl-btn.on,
+  body.doodle.th-prisma .lvl-btn.sel,
+  body.doodle.th-prisma .lvl-btn.selected,
+  body.doodle.th-prisma .lvl-btn.today,
+  body.doodle.th-prisma .lvl-btn.active,
+  body.doodle.th-prisma .rep-days button.on,
+  body.doodle.th-prisma .rep-days button.sel,
+  body.doodle.th-prisma .rep-days button.selected,
+  body.doodle.th-prisma .rep-days button.today,
+  body.doodle.th-prisma .rep-days button.active,
+  body.doodle.th-prisma .bs-tube.on,
+  body.doodle.th-prisma .bs-tube.sel,
+  body.doodle.th-prisma .bs-tube.selected,
+  body.doodle.th-prisma .bs-tube.today,
+  body.doodle.th-prisma .bs-tube.active,
+  body.doodle.th-prisma .hz-sc button.on,
+  body.doodle.th-prisma .hz-sc button.sel,
+  body.doodle.th-prisma .hz-sc button.selected,
+  body.doodle.th-prisma .hz-sc button.today,
+  body.doodle.th-prisma .hz-sc button.active,
+  body.doodle.th-prisma .hue-sc button.on,
+  body.doodle.th-prisma .hue-sc button.sel,
+  body.doodle.th-prisma .hue-sc button.selected,
+  body.doodle.th-prisma .hue-sc button.today,
+  body.doodle.th-prisma .hue-sc button.active,
+  body.doodle.th-prisma .pw-day.on,
+  body.doodle.th-prisma .pw-day.sel,
+  body.doodle.th-prisma .pw-day.selected,
+  body.doodle.th-prisma .pw-day.today,
+  body.doodle.th-prisma .pw-day.active,
+  body.doodle.th-prisma .mem-card.on,
+  body.doodle.th-prisma .mem-card.sel,
+  body.doodle.th-prisma .mem-card.selected,
+  body.doodle.th-prisma .mem-card.today,
+  body.doodle.th-prisma .mem-card.active,
+  body.doodle.th-prisma .ttt-cell.on,
+  body.doodle.th-prisma .ttt-cell.sel,
+  body.doodle.th-prisma .ttt-cell.selected,
+  body.doodle.th-prisma .ttt-cell.today,
+  body.doodle.th-prisma .ttt-cell.active { background:linear-gradient(90deg,#a78bfa,#e879f9) !important; border-color:#c58cf5 !important; color:#fff !important; }
+  body.doodle.th-prisma .hq-opt.bad, body.doodle.th-prisma .rr-disp.bad, body.doodle.th-prisma .hm-keys button.bad, body.doodle.th-prisma .math-answers button.bad, body.doodle.th-prisma .hq-fb.bad { background:#c0392b !important; color:#fff !important; }
+  body.doodle.th-prisma .hq-card *, body.doodle.th-prisma .hq-q *, body.doodle.th-prisma .hq-merke *, body.doodle.th-prisma .todo-popup-card *, body.doodle.th-prisma .wx-card *, body.doodle.th-prisma .kid-card *, body.doodle.th-prisma .pool-card * { color:inherit; }
+  body.doodle.th-prisma .kid-card { background:rgba(255,255,255,.88) !important; color:#20203a; border-color:var(--kc) !important; }
+  body.doodle.th-prisma .kid-card .todo-check.done { background:var(--kc) !important; }
+  body.doodle.th-prisma #homeTiles .account-btn:nth-child(4n+1), body.doodle.th-prisma .game-grid .game-tile:nth-child(4n+1) { background:linear-gradient(135deg,#ffd6ec,#d8d0ff) !important; border-color:rgba(255,255,255,.9) !important; }
+  body.doodle.th-prisma #homeTiles .account-btn:nth-child(4n+2), body.doodle.th-prisma .game-grid .game-tile:nth-child(4n+2) { background:linear-gradient(135deg,#d3e3ff,#e7d4ff) !important; border-color:rgba(255,255,255,.9) !important; }
+  body.doodle.th-prisma #homeTiles .account-btn:nth-child(4n+3), body.doodle.th-prisma .game-grid .game-tile:nth-child(4n+3) { background:linear-gradient(135deg,#ffe3d1,#ffd1ea) !important; border-color:rgba(255,255,255,.9) !important; }
+  body.doodle.th-prisma #homeTiles .account-btn:nth-child(4n+4), body.doodle.th-prisma .game-grid .game-tile:nth-child(4n+4) { background:linear-gradient(135deg,#cdeeff,#d6d3ff) !important; border-color:rgba(255,255,255,.9) !important; }
   #padFoot { display:none; text-align:center; font-size:12px; opacity:.5; margin-top: 14px; }
   body.pad-mode .wrap { max-width: none; padding: 0; }
   @media (max-width: 760px) { #padScreen .pad-main { grid-template-columns: 1fr; } #padScreen .pad-people { grid-template-columns: 1fr; } }
@@ -3188,7 +3427,7 @@
       <details>
       <summary class="card-title" style="cursor:pointer;">Pad-Modus (Wand-iPad)</summary>
       <div class="set-note" style="margin-top:0;">Der Benutzer «Pad» zeigt auf einem iPad an der Wand Uhr, Termine, Essen und alle offenen Aufgaben – nur anzeigen, nichts änderbar. In der Testphase erscheint die Anmeldung «Pad» nur, wo du sie hier einschaltest.</div>
-      <label class="set-row"><span>Design am Wand-Pad</span><select id="padLookSel" onchange="padLookSet(this.value)"><option value="">Standard</option><option value="konsole">Sci-Fi-Konsole</option><option value="glas">Glas (dunkel)</option><option value="glashell">Glas (hell)</option><option value="aurora">Aurora (pastell)</option></select></label>
+      <label class="set-row"><span>Design am Wand-Pad</span><select id="padLookSel" onchange="padLookSet(this.value)"><option value="">Standard</option><option value="konsole">Sci-Fi-Konsole</option><option value="glas">Glas (dunkel)</option><option value="glashell">Glas (hell)</option><option value="aurora">Aurora (pastell)</option><option value="prisma">Prisma (schimmernd)</option></select></label>
       <label class="set-row"><span>Pad-Anmeldung auf diesem Gerät zeigen</span><span class="switch"><input type="checkbox" id="padVis" onchange="padVisToggle(this.checked)"><span class="slider"></span></span></label>
       <div class="set-note" style="word-break:break-all;" id="padLink"></div>
       </details>
@@ -4586,6 +4825,7 @@
     { k: 'konsole', n: 'Sci-Fi-Konsole', c: ['#ff9900', '#cc99cc', '#9999ff', '#cc6666', '#ffcc99', '#000000'] },
     { k: 'glashell', n: 'Glas (hell)', c: ['#ee6a2f', '#ff9a5c', '#c9b8a4', '#ffffff', '#cfd8e6', '#e8eaee'] },
     { k: 'aurora', n: 'Aurora (pastell)', c: ['#6f86e6', '#a78bf0', '#8fb4ec', '#f4c6d3', '#dccff5', '#bfe0f6'] },
+    { k: 'prisma', n: 'Prisma (schimmernd)', c: ['#a78bfa', '#e879f9', '#8ab4f8', '#f9b8e6', '#ffd2c2', '#cdb6f7'] },
     { k: 'glas', n: 'Glas (dunkel)', c: ['#ee6a2f', '#ff9a5c', '#c9b8a4', '#3b3e45', '#2d3037', '#0e0f11'] },
     { k: 'klassisch', n: 'Klassisch (alt)', c: ['#3D5A3A', '#B8873B', '#3E4A5C', '#A8352A', '#C9C1AE', '#E4DCC9'] }
   ];
@@ -11232,7 +11472,7 @@
     try {
       const q = /[?&]pt=(\w+)/.exec(location.search);
       if (q) { if (q[1] === 'off') localStorage.removeItem('padTheme'); else localStorage.setItem('padTheme', q[1]); }
-      const sc = document.getElementById('padScreen'), ok = ['konsole', 'glas', 'glashell', 'aurora'];
+      const sc = document.getElementById('padScreen'), ok = ['konsole', 'glas', 'glashell', 'aurora', 'prisma'];
       let v = localStorage.getItem('padTheme') || padLook || (ok.find(k => document.body.classList.contains('th-' + k)) || '');
       if (v === 'sf') v = 'konsole';
       [...sc.classList].filter(c => c.startsWith('pd-')).forEach(c => sc.classList.remove(c));
@@ -11983,7 +12223,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.154';
+  const APP_VERSION = '2.155';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
