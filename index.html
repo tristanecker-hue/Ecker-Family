@@ -722,6 +722,55 @@
   #padScreen.pd-retro .pp-x { background:#b967ff; color:#0d0221; border:0; font-family:inherit; text-transform:none; font-weight:700; border-radius:0; }
   #padScreen.pd-retro .pad-who button, #padScreen.pd-retro .pad-back { background:#ffe66d; color:#0d0221; border:0; font-family:inherit; text-transform:none; border-radius:0; }
   #padScreen.pd-retro .sn-card, #padScreen.pd-retro .hue-card { background:#150533; border:0; border-left:12px solid #ffe66d; border-radius:0; color:#d1f7ff; }
+  /* ---- Farbdesign «Glas» (dunkles Milchglas, orange Akzent) ---- */
+  body.doodle.th-glas { --bg:#0e0f11; --paper:#16171a; --ink:#f4f4f5; --ink-soft:#9a9ca3; --line:rgba(255,255,255,.12); --gold:#ee6a2f; --gold-dark:#ee6a2f; --radius:28px; --radius-sm:18px;
+    --k-zeit:#ee6a2f; --k-todo:#ff9a5c; --k-plan:#c9b8a4; --k-spiele:#e8773c; --k-punkte:#ffb27a; --k-essen:#e0743a; --btn:#ee6a2f; color-scheme:dark;
+    --k-zeit-b:rgba(255,255,255,.06); --k-zeit-h:rgba(238,106,47,.45); --k-todo-b:rgba(255,255,255,.06); --k-todo-h:rgba(255,154,92,.45); --k-plan-b:rgba(255,255,255,.06); --k-plan-h:rgba(201,184,164,.4); --k-spiele-b:rgba(255,255,255,.06); --k-spiele-h:rgba(232,119,60,.45); --k-punkte-b:rgba(255,255,255,.06); --k-punkte-h:rgba(255,178,122,.45); --k-essen-b:rgba(255,255,255,.06); --k-essen-h:rgba(224,116,58,.45); }
+  body.doodle.th-glas, body.doodle.th-glas button, body.doodle.th-glas input, body.doodle.th-glas select, body.doodle.th-glas textarea { font-family:'Inter',sans-serif; letter-spacing:0; }
+  body.doodle.th-glas, body.doodle.th-glas.login-bg { background:radial-gradient(circle at 15% 8%, #3b3e45 0, transparent 42%), radial-gradient(circle at 95% 55%, #2d3037 0, transparent 46%), radial-gradient(circle at 20% 100%, #4a2a1a 0, transparent 40%), #0e0f11; background-attachment:fixed; }
+  body.doodle.th-glas .wrap, body.doodle.th-glas .sub-nav, body.doodle.th-glas #homeScreen { background:transparent !important; }
+  body.doodle.th-glas h1, body.doodle.th-glas .account-name, body.doodle.th-glas .card-title { font-family:'Inter',sans-serif; font-weight:600; text-transform:none; letter-spacing:-.01em; color:#f4f4f5; background:none; }
+  body.doodle.th-glas .sub, body.doodle.th-glas .field label { font-family:inherit; color:#9a9ca3; }
+  body.doodle.th-glas .card, body.doodle.th-glas .account-btn, body.doodle.th-glas .theme-opt { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); border-radius:28px; color:#f4f4f5; box-shadow:inset 0 1px 0 rgba(255,255,255,.08); -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%); }
+  body.doodle.th-glas .account-btn { border-radius:26px; }
+  body.doodle.th-glas .theme-opt.on { border-color:#ee6a2f; background:rgba(238,106,47,.14); box-shadow:none; }
+  body.doodle.th-glas .theme-opt .tn { font-family:inherit; }
+  body.doodle.th-glas .theme-opt .dots i { border-color:rgba(255,255,255,.3); }
+  body.doodle.th-glas .account-avatar { border:0; }
+  body.doodle.th-glas .save-btn, body.doodle.th-glas .btn { background:#ee6a2f; color:#fff; border:0; border-radius:999px; box-shadow:none; font-weight:600; }
+  body.doodle.th-glas .save-btn:disabled { background:rgba(255,255,255,.1); color:#777; }
+  body.doodle.th-glas .nav-chip, body.doodle.th-glas .back-btn, body.doodle.th-glas .gear-btn, body.doodle.th-glas .type-btn { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.13); box-shadow:none; border-radius:999px; font-weight:500; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  body.doodle.th-glas .nav-chip.active { background:#ee6a2f; border-color:#ee6a2f; color:#fff; }
+  body.doodle.th-glas input, body.doodle.th-glas select, body.doodle.th-glas textarea, body.doodle.th-glas .field input, body.doodle.th-glas .field textarea, body.doodle.th-glas .field select { background:rgba(255,255,255,.07) !important; color:#f4f4f5 !important; border:1px solid rgba(255,255,255,.13) !important; border-radius:16px !important; }
+  body.doodle.th-glas input::placeholder, body.doodle.th-glas textarea::placeholder { color:#7c7e85; }
+  body.doodle.th-glas a, body.doodle.th-glas .switch-btn, body.doodle.th-glas .link-btn { color:#ff9a5c !important; }
+  body.doodle.th-glas .type-btn, body.doodle.th-glas .type-btn.allgemein, body.doodle.th-glas .type-btn.garten { background:rgba(255,255,255,.1) !important; color:#fff !important; border:1px solid rgba(255,255,255,.13) !important; box-shadow:none !important; border-radius:22px !important; }
+  body.doodle.th-glas .chip { background:rgba(255,255,255,.08); color:#f4f4f5; border:1px solid rgba(255,255,255,.13); border-radius:999px; }
+  body.doodle.th-glas .chip.selected { background:#ee6a2f; color:#fff; border-color:#ee6a2f; }
+  body.doodle.th-glas .home-info .hi { background:rgba(255,255,255,.07); color:#f4f4f5; border-radius:14px; }
+  body.doodle.th-glas .home-info .hi.warn { background:rgba(238,106,47,.22); }
+  body.doodle.th-glas .home-quote { color:#9a9ca3; border-left-color:#ee6a2f; }
+  body.doodle.th-glas .switch input:checked + .slider { background:#ee6a2f; }
+  /* ---- Pad-Design «Glas» ---- */
+  #padScreen.pd-glas { background:radial-gradient(circle at 12% 6%, #3b3e45 0, transparent 40%), radial-gradient(circle at 96% 60%, #2d3037 0, transparent 46%), radial-gradient(circle at 25% 100%, #4a2a1a 0, transparent 38%), #0e0f11; color:#f4f4f5; font-family:'Inter',sans-serif; }
+  #padScreen.pd-glas #padClock { color:#fff; font-weight:600; letter-spacing:-.03em; }
+  #padScreen.pd-glas #padDate { color:#9a9ca3; font-weight:500; }
+  #padScreen.pd-glas #padBat { color:#9a9ca3; }
+  #padScreen.pd-glas #padTabs button { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.13); border-radius:999px; font-weight:500; font-family:inherit; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  #padScreen.pd-glas #padTabs button.on { background:#ee6a2f; border-color:#ee6a2f; }
+  #padScreen.pd-glas .pad-card, #padScreen.pd-glas .pad-person, #padScreen.pd-glas .pad-pool { background:rgba(255,255,255,.06) !important; border:1px solid rgba(255,255,255,.13); border-radius:28px; color:#f4f4f5; box-shadow:inset 0 1px 0 rgba(255,255,255,.08); -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%); }
+  #padScreen.pd-glas .pad-h { color:#f4f4f5; font-weight:600; }
+  #padScreen.pd-glas .pad-sub { opacity:1; color:#9a9ca3; }
+  #padScreen.pd-glas .pad-row, #padScreen.pd-glas .pad-t { border-top:1px solid rgba(255,255,255,.1); }
+  #padScreen.pd-glas #padCal .pad-row b { background:rgba(238,106,47,.9); color:#fff; border:0; }
+  #padScreen.pd-glas .pad-pn { color:var(--kc,#f4f4f5); font-weight:600; }
+  #padScreen.pd-glas .pad-person { border-left:4px solid var(--kc,#ee6a2f); }
+  #padScreen.pd-glas .pad-t.late { color:#ff8a6a; }
+  #padScreen.pd-glas #padShowCard { padding:4px; }
+  #padScreen.pd-glas #padShow { border-radius:24px; }
+  #padScreen.pd-glas #padPopBox { background:rgba(28,29,33,.92); color:#f4f4f5; border:1px solid rgba(255,255,255,.13); border-radius:28px; box-shadow:none; -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+  #padScreen.pd-glas .pp-x, #padScreen.pd-glas .pad-who button, #padScreen.pd-glas .pad-back { background:#ee6a2f; color:#fff; border:0; font-family:inherit; border-radius:999px; }
+  #padScreen.pd-glas .sn-card, #padScreen.pd-glas .hue-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); border-radius:28px; color:#f4f4f5; }
   #padFoot { display:none; text-align:center; font-size:12px; opacity:.5; margin-top: 14px; }
   body.pad-mode .wrap { max-width: none; padding: 0; }
   @media (max-width: 760px) { #padScreen .pad-main { grid-template-columns: 1fr; } #padScreen .pad-people { grid-template-columns: 1fr; } }
@@ -2418,7 +2467,7 @@
       <details>
       <summary class="card-title" style="cursor:pointer;">Pad-Modus (Wand-iPad)</summary>
       <div class="set-note" style="margin-top:0;">Der Benutzer «Pad» zeigt auf einem iPad an der Wand Uhr, Termine, Essen und alle offenen Aufgaben – nur anzeigen, nichts änderbar. In der Testphase erscheint die Anmeldung «Pad» nur, wo du sie hier einschaltest.</div>
-      <label class="set-row"><span>Design am Wand-Pad</span><select id="padLookSel" onchange="padLookSet(this.value)"><option value="">Standard</option><option value="konsole">Sci-Fi-Konsole</option><option value="feuerwehr">Feuerwehr</option><option value="retro">Retro-Arcade</option></select></label>
+      <label class="set-row"><span>Design am Wand-Pad</span><select id="padLookSel" onchange="padLookSet(this.value)"><option value="">Standard</option><option value="konsole">Sci-Fi-Konsole</option><option value="feuerwehr">Feuerwehr</option><option value="retro">Retro-Arcade</option><option value="glas">Glas (dunkel)</option></select></label>
       <label class="set-row"><span>Pad-Anmeldung auf diesem Gerät zeigen</span><span class="switch"><input type="checkbox" id="padVis" onchange="padVisToggle(this.checked)"><span class="slider"></span></span></label>
       <div class="set-note" style="word-break:break-all;" id="padLink"></div>
       </details>
@@ -3814,6 +3863,7 @@
     { k: 'beere', n: 'Beere', c: ['#B05CC9', '#8E5CE0', '#D660A8', '#F078B4', '#E39AD0', '#C45A8A'] },
     { k: 'grau', n: 'Schwarz-Weiss', c: ['#4B5563', '#6B7280', '#9CA3AF', '#4B5563', '#6B7280', '#9CA3AF'] },
     { k: 'konsole', n: 'Sci-Fi-Konsole', c: ['#ff9900', '#cc99cc', '#9999ff', '#cc6666', '#ffcc99', '#000000'] },
+    { k: 'glas', n: 'Glas (dunkel)', c: ['#ee6a2f', '#ff9a5c', '#c9b8a4', '#3b3e45', '#2d3037', '#0e0f11'] },
     { k: 'feuerwehr', n: 'Feuerwehr', c: ['#e30613', '#ffd500', '#e9e9e9', '#ff7a00', '#141414', '#ffd500'] },
     { k: 'retro', n: 'Retro-Arcade', c: ['#ff2a6d', '#05d9e8', '#ffe66d', '#b967ff', '#01ffc3', '#0d0221'] },
     { k: 'klassisch', n: 'Klassisch (alt)', c: ['#3D5A3A', '#B8873B', '#3E4A5C', '#A8352A', '#C9C1AE', '#E4DCC9'] }
@@ -10461,7 +10511,7 @@
     try {
       const q = /[?&]pt=(\w+)/.exec(location.search);
       if (q) { if (q[1] === 'off') localStorage.removeItem('padTheme'); else localStorage.setItem('padTheme', q[1]); }
-      const sc = document.getElementById('padScreen'), ok = ['konsole', 'feuerwehr', 'retro'];
+      const sc = document.getElementById('padScreen'), ok = ['konsole', 'feuerwehr', 'retro', 'glas'];
       let v = localStorage.getItem('padTheme') || padLook || (ok.find(k => document.body.classList.contains('th-' + k)) || '');
       if (v === 'sf') v = 'konsole';
       [...sc.classList].filter(c => c.startsWith('pd-')).forEach(c => sc.classList.remove(c));
@@ -11212,7 +11262,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.145';
+  const APP_VERSION = '2.146';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
