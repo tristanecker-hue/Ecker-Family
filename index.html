@@ -638,6 +638,9 @@
   body.doodle.th-glas .home-info .hi { background:rgba(255,255,255,.07); color:#f4f4f5; border-radius:14px; }
   body.doodle.th-glas .home-info .hi.warn { background:rgba(238,106,47,.22); }
   body.doodle.th-glas .home-quote { color:#9a9ca3; border-left-color:#ee6a2f; }
+  body.doodle.th-glas .game-tile, body.doodle.th-glas .game-tile .g-name, body.doodle.th-glashell .game-tile, body.doodle.th-glashell .game-tile .g-name { font-family:'Inter',sans-serif; font-weight:600; }
+  body.doodle.th-glas .game-tile { background:rgba(255,255,255,.06); color:#f4f4f5; }
+  body.doodle.th-glashell .game-tile { background:rgba(255,255,255,.6); color:#1d1d1f; }
   body.doodle.th-glas .switch input:checked + .slider { background:#ee6a2f; }
   /* ---- Pad-Design «Glas» ---- */
   #padScreen.pd-glas { background:radial-gradient(circle at 12% 6%, #3b3e45 0, transparent 40%), radial-gradient(circle at 96% 60%, #2d3037 0, transparent 46%), radial-gradient(circle at 25% 100%, #4a2a1a 0, transparent 38%), #0e0f11; color:#f4f4f5; font-family:'Inter',sans-serif; }
@@ -1123,6 +1126,18 @@
     #homeScreen:not(.hidden) { display:flex; flex-direction:column; height:calc(100dvh - env(safe-area-inset-top, 0px) - 28px); min-height:0; }
     body:has(#homeScreen:not(.hidden)) .wrap { padding-bottom:14px; }
     body:has(#homeScreen:not(.hidden)) .app-version { display:none; }
+    /* Spiele-Auswahl: alles auf einen Bildschirm */
+    #spieleScreen:not(.hidden):has(#spieleArea.hidden) { display:flex; flex-direction:column; height:calc(100dvh - env(safe-area-inset-top, 0px) - 28px); min-height:0; }
+    body:has(#spieleScreen:not(.hidden) #spieleArea.hidden) .wrap { padding-bottom:14px; }
+    body:has(#spieleScreen:not(.hidden) #spieleArea.hidden) .app-version { display:none; }
+    #spieleScreen:not(.hidden):has(#spieleArea.hidden) > .summary-header { flex:none; margin-bottom:6px; }
+    #spieleScreen:not(.hidden):has(#spieleArea.hidden) > .navbar { flex:none; margin-bottom:8px; }
+    #spieleScreen #spieleMenu { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+    #spieleScreen #spieleMenu .game-grid { flex:1 1 auto; min-height:0; grid-template-columns:repeat(3, 1fr); grid-auto-rows:minmax(0,1fr); gap:8px; }
+    #spieleScreen .game-tile, body.doodle #spieleScreen .game-tile { padding:4px 2px; min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center; border-width:2.5px; }
+    #spieleScreen .game-tile .g-emoji { font-size:min(8vw, 4.4dvh); }
+    #spieleScreen .game-tile .g-name, body.doodle #spieleScreen .game-tile .g-name { font-size:clamp(11px, 1.7dvh, 14px); margin-top:3px; line-height:1.15; overflow-wrap:anywhere; }
+    #spieleScreen .game-tile .g-best { font-size:10.5px; margin-top:1px; min-height:0; }
     #homeScreen .home-ver { display:block; flex:none; text-align:center; font-size:11px; color:var(--ink-soft); opacity:.8; padding:6px 0 0; }
     #homeScreen > header { flex:none; padding:0 4px 8px; }
     #homeScreen > .card { flex:none; padding:10px 14px; margin-bottom:8px; }
@@ -11216,7 +11231,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.150';
+  const APP_VERSION = '2.151';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
