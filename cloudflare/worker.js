@@ -266,7 +266,7 @@ async function sonosState(env) {
     const tr = (md && md.currentItem && md.currentItem.track) || {};
     return { id: gr.id, name: gr.name, playing: /PLAYING|BUFFERING/.test(pb.playbackState || ''), title: tr.name || '', artist: (tr.artist && tr.artist.name) || '', vol: typeof vol.volume === 'number' ? vol.volume : null, muted: !!vol.muted, fixed: !!vol.fixed };
   }));
-  return { connected: true, hh: hid, groups, favErr: (fav && fav.err) || '', favorites: ((fav && fav.items) || []).slice(0, 30).map(f => ({ id: f.id, name: f.name })) };
+  return { connected: true, hh: hid, groups, favErr: (fav && fav.err) || '', favorites: ((fav && fav.items) || []).slice(0, 30).map(f => ({ id: f.id, name: f.name, img: /^https:\/\//.test(f.imageUrl || '') ? f.imageUrl : ((f.images && f.images[0] && /^https:\/\//.test(f.images[0].url || '')) ? f.images[0].url : '') })) };
 }
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(runDue(env)); },
