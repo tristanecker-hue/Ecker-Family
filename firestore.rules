@@ -83,6 +83,12 @@ service cloud.firestore {
           && resource.data.assigneeKey == 'alle'
           && resource.data.done == false
           && request.resource.data.assigneeKey == uname()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['assigneeKey']))
+        // Wand-iPad: darf eine Zusatzaufgabe («alle») einer Person aus der Familie zuweisen, sonst nichts ändern
+        || (isPad()
+          && resource.data.assigneeKey == 'alle'
+          && resource.data.done == false
+          && request.resource.data.assigneeKey in ['tristan', 'claudia', 'lina', 'florian']
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['assigneeKey']));
       allow delete: if canAssign();
     }

@@ -323,6 +323,12 @@
   #hueSheet .hs h3, #fotoSheet .hs h3 { margin:0 0 6px; display:flex; justify-content:space-between; align-items:center; }
   #padScreen.tab-p .pad-main, #padScreen.tab-w .pad-main, #padScreen.tab-a .pad-main, #padScreen.tab-m .pad-main { display:none; }
   #padScreen:not(.tab-m) #padSonos { display:none; }
+  .pad-take { cursor:pointer; }
+  .pad-take::after { content:' ›'; font-weight:800; }
+  .pad-who { display:grid; grid-template-columns:1fr 1fr; gap:2vmin; }
+  .pad-who button { border:3px solid #262319; border-radius:20px; background:#fffdf6; padding:2.4vmin; font:inherit; font-size:clamp(20px,4vmin,40px); font-weight:800; cursor:pointer; box-shadow:3px 4px 0 #262319; }
+  .pad-who button small { display:block; font-size:.5em; font-weight:400; opacity:.7; }
+  .pad-back { margin-top:3vmin; border:2.5px solid #262319; background:#fff; border-radius:999px; padding:1.2vmin 3vmin; font:inherit; font-size:clamp(16px,2.8vmin,28px); cursor:pointer; }
   #padSonos { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
   @media (max-width: 900px) { #padSonos { grid-template-columns:1fr; } }
   .sn-card { background:#fffdf6; border:3px solid #262319; border-radius:22px; padding:16px 18px; box-shadow:4px 5px 0 #262319; }
@@ -10543,6 +10549,18 @@
     document.getElementById('padPopBody').innerHTML = h;
     document.getElementById('padPop').classList.remove('hidden');
   }
+  function padPoolAsk(id) {
+    const t = padTodos.find(x => x.id === id && x.assigneeKey === POOL && !x.done); if (!t) { padPop('t:pool'); return; }
+    const names = Object.keys(ACCOUNTS).filter(k => k !== 'pad');
+    document.getElementById('padPopBody').innerHTML = `<div class="pad-h">⭐ ${escapeHtml(t.text)}</div><div class="pad-sub" style="margin:2vmin 0;">Wer macht das?</div><div class="pad-who">${names.map(k => `<button onclick="event.stopPropagation();padPoolTake('${t.id}','${k}')">${escapeHtml(ACCOUNTS[k])}<small>ich mach es</small></button>`).join('')}</div><button class="pad-back" onclick="event.stopPropagation();padPop('t:pool')">← zurück</button>`;
+  }
+  async function padPoolTake(id, key) {
+    const t = padTodos.find(x => x.id === id);
+    try { await withTimeout(cloudApi.updateTodo(id, { assigneeKey: key }, false)); showToast('Super, ' + (ACCOUNTS[key] || key) + '! Die Aufgabe gehört dir 💪'); }
+    catch (e) { showToast('Hat nicht geklappt – vielleicht hat es schon jemand genommen.'); }
+    try { if (t) pushSend([{ to: Object.keys(ACCOUNTS).filter(k => k !== key), title: (ACCOUNTS[key] || key) + ' übernimmt', body: t.text, url: './#todos' }]); } catch (e) {}
+    padPopClose();
+  }
   function padPopClose() { document.getElementById('padPop').classList.add('hidden'); }
   // ---- Nacht-Bildschirmschoner: Mond und Sterne ----
   let padSkyRaf = 0, padSkyStars = [], padSkyMoon = null, padSkyShoot = null, padSkyLast = 0, padSkyNext = 0;
@@ -10648,7 +10666,7 @@
       return `<div class="pad-person" data-k="${k}" style="--kc:${st.kc};--kbg:${st.kbg}"><div class="pad-pn">${escapeHtml(nameOf(k))}<span>${open.length ? open.length + ' offen' : '✅ alles fertig'}</span></div>${full ? open.slice(0, L).map(row).join('') : ''}</div>`;
     }).join('');
     const pool = padTodos.filter(t => t.assigneeKey === POOL && !t.done).sort(byDue);
-    const poolHtml = pool.length && (!only || only === 'pool') ? `<div class="pad-person pad-pool" data-k="pool"><div class="pad-pn">⭐ Zusatzaufgaben für alle<span>${full ? 'wer zuerst kommt!' : pool.length + ' offen'}</span></div>${(full ? pool.slice(0, L) : []).map(t => `<div class="pad-t">${escapeHtml(t.text)}${PUNKTE_AKTIV && t.points > 0 ? ' · ⭐ ' + t.points : ''}${t.dueAt ? `<small>bis ${t.dueAt.split('-').reverse().slice(0, 2).join('.')}.</small>` : ''}</div>`).join('')}</div>` : '';
+    const poolHtml = pool.length && (!only || only === 'pool') ? `<div class="pad-person pad-pool" data-k="pool"><div class="pad-pn">⭐ Zusatzaufgaben für alle<span>${full ? 'tippen und Namen wählen' : pool.length + ' offen'}</span></div>${(full ? pool.slice(0, L) : []).map(t => `<div class="pad-t pad-take" onclick="event.stopPropagation();padPoolAsk('${t.id}')">${escapeHtml(t.text)}${PUNKTE_AKTIV && t.points > 0 ? ' · ⭐ ' + t.points : ''}${t.dueAt ? `<small>bis ${t.dueAt.split('-').reverse().slice(0, 2).join('.')}.</small>` : ''}</div>`).join('')}</div>` : '';
     const zl = (!only && !full) ? padZ.filter(z => !z.done && !zHidGet('pad').has(z.id)).sort((x, y) => y.at - x.at).slice(0, 6) : [];
     const zHtml = zl.length ? `<div class="pad-card pad-zbox"><div class="pad-h">📌 Post-its</div><div class="pz-row">${zl.map(z => `<div class="pz-n" onclick="event.stopPropagation();padPop('z:${z.id}')" style="background:${escapeHtml(z.color || '#FFE97A')};--r:${zRot(z.id)}deg;--zs:${zSz(z)};text-align:${zAl(z)};${zFam(z) ? 'font-family:' + zFam(z) : ''}">${escapeHtml(z.text || '📷 Foto')}${z.photo && z.text ? ' 📷' : ''}<small>${escapeHtml(z.name || zName(z.from))} → ${escapeHtml(zToText(z, null))}</small></div>`).join('')}</div></div>` : '';
     return cards + poolHtml + zHtml;
@@ -10975,7 +10993,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.139';
+  const APP_VERSION = '2.140';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
