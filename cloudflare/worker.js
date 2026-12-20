@@ -263,8 +263,9 @@ async function sonosState(env) {
   const [g, fav] = await Promise.all([sonosCall(env, 'GET', '/households/' + hid + '/groups'), sonosCall(env, 'GET', '/households/' + hid + '/favorites').catch(e => ({ items: [], err: String(e.message || e) }))]);
   const groups = await Promise.all((g.groups || []).map(async gr => {
     const [pb, md, vol] = await Promise.all([sonosCall(env, 'GET', '/groups/' + gr.id + '/playback').catch(() => ({})), sonosCall(env, 'GET', '/groups/' + gr.id + '/playbackMetadata').catch(() => ({})), sonosCall(env, 'GET', '/groups/' + gr.id + '/groupVolume').catch(() => ({}))]);
-    const tr = (md && md.currentItem && md.currentItem.track) || {};
-    return { id: gr.id, name: gr.name, np: (gr.playerIds || []).length, playing: /PLAYING|BUFFERING/.test(pb.playbackState || ''), title: tr.name || '', artist: (tr.artist && tr.artist.name) || '', vol: typeof vol.volume === 'number' ? vol.volume : null, muted: !!vol.muted, fixed: !!vol.fixed };
+    const tr = (md && md.currentItem && md.currentItem.track) || {}, ct = (md && md.container) || {};
+    const https = u => (typeof u === 'string' && /^https:\/\//.test(u)) ? u : '';
+    return { id: gr.id, name: gr.name, np: (gr.playerIds || []).length, playing: /PLAYING|BUFFERING/.test(pb.playbackState || ''), title: tr.name || '', artist: (tr.artist && tr.artist.name) || '', src: ct.name || '', info: (md && typeof md.streamInfo === 'string') ? md.streamInfo : '', img: https(tr.imageUrl) || https(ct.imageUrl) || '', vol: typeof vol.volume === 'number' ? vol.volume : null, muted: !!vol.muted, fixed: !!vol.fixed };
   }));
   return { connected: true, hh: hid, groups, favErr: (fav && fav.err) || '', favorites: ((fav && fav.items) || []).slice(0, 30).map(f => ({ id: f.id, name: f.name, img: /^https:\/\//.test(f.imageUrl || '') ? f.imageUrl : ((f.images && f.images[0] && /^https:\/\//.test(f.images[0].url || '')) ? f.images[0].url : '') })) };
 }
