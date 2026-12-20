@@ -264,7 +264,7 @@ async function sonosState(env) {
   const groups = await Promise.all((g.groups || []).map(async gr => {
     const [pb, md, vol] = await Promise.all([sonosCall(env, 'GET', '/groups/' + gr.id + '/playback').catch(() => ({})), sonosCall(env, 'GET', '/groups/' + gr.id + '/playbackMetadata').catch(() => ({})), sonosCall(env, 'GET', '/groups/' + gr.id + '/groupVolume').catch(() => ({}))]);
     const tr = (md && md.currentItem && md.currentItem.track) || {};
-    return { id: gr.id, name: gr.name, playing: /PLAYING|BUFFERING/.test(pb.playbackState || ''), title: tr.name || '', artist: (tr.artist && tr.artist.name) || '', vol: typeof vol.volume === 'number' ? vol.volume : null, muted: !!vol.muted, fixed: !!vol.fixed };
+    return { id: gr.id, name: gr.name, np: (gr.playerIds || []).length, playing: /PLAYING|BUFFERING/.test(pb.playbackState || ''), title: tr.name || '', artist: (tr.artist && tr.artist.name) || '', vol: typeof vol.volume === 'number' ? vol.volume : null, muted: !!vol.muted, fixed: !!vol.fixed };
   }));
   return { connected: true, hh: hid, groups, favErr: (fav && fav.err) || '', favorites: ((fav && fav.items) || []).slice(0, 30).map(f => ({ id: f.id, name: f.name, img: /^https:\/\//.test(f.imageUrl || '') ? f.imageUrl : ((f.images && f.images[0] && /^https:\/\//.test(f.images[0].url || '')) ? f.images[0].url : '') })) };
 }
@@ -298,11 +298,28 @@ export default {
         if (path === '/sonos/state') return json(await sonosState(env));
         if (path === '/sonos/play' || path === '/sonos/cmd') {
           const gid = String(d.id || ''), act = String(d.act || '');
-          if (!SID.test(gid)) return json({ error: 'ungültig' }, 400);
+          if (!SID.test(gid) && act !== 'join') return json({ error: 'ungültig' }, 400);
           if (act === 'vol') { const v = Math.max(0, Math.min(100, Math.round(Number(d.v)))); if (!isFinite(v)) return json({ error: 'ungültig' }, 400); await sonosCall(env, 'POST', '/groups/' + gid + '/groupVolume', { volume: v }); return json({ ok: true }); }
           if (act === 'fav') {
             const fid = String(d.fav || ''); if (!SID.test(fid)) return json({ error: 'ungültig' }, 400);
             await sonosCall(env, 'POST', '/groups/' + gid + '/favorites', { favoriteId: fid, playOnCompletion: true }); return json({ ok: true });
+          }
+          if (act === 'join' || act === 'split') {
+            const hh = await sonosCall(env, 'GET', '/households'), hid = hh && hh.households && hh.households[0] && hh.households[0].id;
+            if (!hid) return json({ error: 'kein Haushalt' }, 400);
+            const gl = ((await sonosCall(env, 'GET', '/households/' + hid + '/groups')).groups) || [];
+            if (act === 'split') {
+              const g = gl.find(x => x.id === gid); if (!g) return json({ error: 'Gruppe nicht gefunden' }, 400);
+              const rm = (g.playerIds || []).filter(p => p !== g.coordinatorId);
+              if (rm.length) await sonosCall(env, 'POST', '/groups/' + gid + '/groups/modifyGroupMembers', { playerIdsToRemove: rm });
+              return json({ ok: true });
+            }
+            const ids = (Array.isArray(d.ids) ? d.ids : []).map(String).filter(i => SID.test(i));
+            const sel = ids.map(i => gl.find(x => x.id === i)).filter(Boolean);
+            if (sel.length < 2) return json({ error: 'mindestens zwei Räume' }, 400);
+            const add = [].concat(...sel.slice(1).map(x => x.playerIds || []));
+            await sonosCall(env, 'POST', '/groups/' + sel[0].id + '/groups/modifyGroupMembers', { playerIdsToAdd: add });
+            return json({ ok: true });
           }
           const MAP = { play: 'play', pause: 'pause', toggle: 'togglePlayPause', next: 'skipToNextTrack', prev: 'skipToPreviousTrack' };
           if (!MAP[act]) return json({ error: 'ungültig' }, 400);

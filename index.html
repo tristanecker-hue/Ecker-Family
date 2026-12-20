@@ -334,6 +334,8 @@
   .sn-bt button.pp { width:90px; background:#FFD84D; }
   .sn-vol { display:flex; align-items:center; gap:12px; margin-top:12px; font-weight:700; }
   .sn-vol input { flex:1; height:30px; }
+  .sn-mini { border:2.5px solid #262319; background:#fff; border-radius:999px; padding:5px 14px; font:inherit; cursor:pointer; margin-left:8px; }
+  .sn-mini.big { margin:6px 0 0; padding:10px 22px; background:#FFD84D; font-weight:700; font-size:clamp(15px,2.4vmin,22px); }
   .sn-tg { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px; align-items:center; font-weight:700; }
   .sn-tg button { border:2.5px solid #262319; background:#fff; border-radius:999px; padding:6px 16px; font:inherit; cursor:pointer; }
   .sn-tg button.on { background:#FFD84D; }
@@ -9676,6 +9678,7 @@
     const box = document.getElementById('padSonos'); if (!sonosSt || box.querySelector('input:active')) return;
     const fav = sonosSt.favorites || [];
     box.innerHTML = sonosSt.groups.map(g => '<div class="sn-card' + (g.playing ? ' on' : '') + '"><div class="sn-nm">🔊 ' + escapeHtml(g.name) + '</div><div class="sn-tt">' + (g.title ? escapeHtml(g.title) + (g.artist ? ' · ' + escapeHtml(g.artist) : '') : (g.playing ? 'läuft' : 'Pause')) + '</div>' +
+      (g.np > 1 ? '<div class="sn-tt" style="margin-top:0;">🔗 ' + g.np + ' Räume verbunden <button class="sn-mini" onclick="sonosCmd(\'' + g.id + '\',\'split\')">✂️ Trennen</button></div>' : '') +
       '<div class="sn-bt"><button onclick="sonosCmd(\'' + g.id + '\',\'prev\')">⏮</button><button class="pp" onclick="sonosCmd(\'' + g.id + '\',\'toggle\')">' + (g.playing ? '⏸' : '▶') + '</button><button onclick="sonosCmd(\'' + g.id + '\',\'next\')">⏭</button></div>' +
       (g.vol != null && !g.fixed ? '<div class="sn-vol">🔈<input type="range" min="0" max="100" value="' + g.vol + '" onchange="sonosCmd(\'' + g.id + '\',\'vol\',{v:this.value})" oninput="this.nextElementSibling.textContent=this.value"><b>' + g.vol + '</b></div>' : '') +
       '</div>').join('') + padSonosFav();
@@ -9685,9 +9688,13 @@
     const fav = sonosSt.favorites || [], gs = sonosSt.groups;
     if (!sonosTargets) sonosTargets = [(gs.find(g => g.playing) || gs[0]).id];
     sonosTargets = sonosTargets.filter(id => gs.some(g => g.id === id)); if (!sonosTargets.length) sonosTargets = [gs[0].id];
-    return '<div class="sn-card sn-favs" style="grid-column:1/-1;"><div class="sn-nm">⭐ Favoriten</div>' +
+    return (gs.length > 1 ? '<div class="sn-card" style="grid-column:1/-1;"><div class="sn-nm">🔗 Räume verbinden</div><div class="sn-tt">Verbindet alle Räume zu einer Gruppe. Dann läuft überall genau dasselbe, synchron.</div><button class="sn-mini big" onclick="sonosJoin()">🔗 Alle Räume verbinden</button></div>' : '') + '<div class="sn-card sn-favs" style="grid-column:1/-1;"><div class="sn-nm">⭐ Favoriten</div>' +
       '<div class="sn-tg">Abspielen in (mehrere wählbar): ' + gs.map(g => '<button class="' + (sonosTargets.includes(g.id) ? 'on' : '') + '" onclick="sonosTog(\'' + g.id + '\')">' + (sonosTargets.includes(g.id) ? '✓ ' : '') + escapeHtml(g.name) + '</button>').join('') + '</div>' +
       (fav.length ? '<div class="sn-fl">' + fav.map(f => '<button class="sn-fb" onclick="sonosFav(\'' + escapeHtml(f.id).replace(/'/g, '') + '\')">' + (/^https:\/\//.test(f.img || '') ? '<img src="' + escapeHtml(f.img) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<span>' + escapeHtml(f.name) + '</span></button>').join('') + '</div>' : '<div class="sn-tt">Keine Favoriten gefunden' + (sonosSt.favErr ? ' (' + escapeHtml(sonosSt.favErr) + ')' : '') + '. In der Sonos-App einen Sender oder ein Album als Favorit speichern.</div>') + '</div>';
+  }
+  async function sonosJoin() {
+    const ids = sonosSt.groups.map(g => g.id);
+    try { await hueApi('/sonos/cmd', { act: 'join', ids }); showToast('Räume werden verbunden …'); setTimeout(() => padSonosLoad(true), 1500); } catch (e) { showToast('Sonos: ' + e.message); }
   }
   function sonosTog(id) {
     const i = sonosTargets.indexOf(id); if (i >= 0) { if (sonosTargets.length > 1) sonosTargets.splice(i, 1); } else sonosTargets.push(id);
@@ -10937,7 +10944,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.137';
+  const APP_VERSION = '2.138';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
