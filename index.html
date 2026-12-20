@@ -1117,6 +1117,22 @@
     body.doodle #homeTiles .account-avatar { border-width: 2.5px; }
     #homeTiles .account-name, body.doodle #homeTiles .account-name { font-size: 13px; line-height: 1.15; overflow-wrap: anywhere; }
     #homeTiles .account-hint, body.doodle #homeTiles .account-hint { font-size: 11.5px; margin-top: 0; }
+    /* Startseite: alles auf einen Bildschirm, ohne Scrollen */
+    #homeScreen:not(.hidden) { display:flex; flex-direction:column; height:calc(100dvh - env(safe-area-inset-top, 0px) - 28px); min-height:0; }
+    body:has(#homeScreen:not(.hidden)) .wrap { padding-bottom:14px; }
+    body:has(#homeScreen:not(.hidden)) .app-version { display:none; }
+    #homeScreen > header { flex:none; padding:0 4px 8px; }
+    #homeScreen > .card { flex:none; padding:10px 14px; margin-bottom:8px; }
+    #homeScreen > .card .card-title { font-size:20px; }
+    #homeScreen .home-info { gap:4px; margin:6px 0 0; font-size:14px; }
+    #homeScreen .home-info .hi { padding:4px 8px; }
+    #homeScreen .home-info .hi:nth-child(n+4) { display:none; }
+    #homeScreen .home-quote { display:none; }
+    #homeScreen #homeZettel { flex:none; margin:0 0 8px; max-height:15dvh; overflow:hidden; }
+    #homeScreen #homeTiles { flex:1 1 auto; min-height:0; grid-auto-rows:minmax(0,1fr); gap:8px; }
+    #homeScreen #homeTiles .account-btn { justify-content:center; padding:4px 2px; gap:4px; min-height:0; overflow:hidden; }
+    #homeScreen #homeTiles .account-avatar { width:min(15vw, 7.5dvh); height:min(15vw, 7.5dvh); font-size:min(7vw, 3.6dvh); }
+    #homeScreen #homeTiles .account-name, body.doodle #homeScreen #homeTiles .account-name { font-size:clamp(11px, 1.7dvh, 14px); }
     #homeTiles #essenSub { margin-top: 0 !important; }
   }
   /* Post-its auf der Startseite (wie auf dem Pad) */
@@ -11196,7 +11212,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.144';
+  const APP_VERSION = '2.145';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
