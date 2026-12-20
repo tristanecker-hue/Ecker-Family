@@ -283,7 +283,7 @@ export default {
         const su = await verifyUser(req, true);
         if (!su) return json({ error: 'nicht angemeldet' }, 401);
         const d = await req.json().catch(() => ({}));
-        const SID = /^[A-Za-z0-9_:.-]{3,120}$/;
+        const SID = /^[A-Za-z0-9_:.\-]{1,160}$/;
         if (path === '/sonos/start') {
           if (su !== 'tristan') return json({ error: 'nur Tristan' }, 403);
           if (!env.SONOS_CLIENT_ID || !env.SONOS_CLIENT_SECRET) return json({ error: 'Sonos-Secrets fehlen im Worker' }, 400);
