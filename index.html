@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Ecker's Family">
 <meta name="theme-color" content="#96692A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Patrick+Hand&family=Permanent+Marker&family=Antonio:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg: #F5F1E8;
@@ -554,6 +554,37 @@
   #padPopBody .pad-pn { font-size:clamp(24px,4vmin,44px); }
   #padPopBody .pad-t { font-size:clamp(18px,3vmin,34px); padding:6px 0; }
   #padPopBody .pad-row { font-size:clamp(18px,3vmin,34px); }
+  /* ---- Pad-Design «Sci-Fi-Konsole» (Vorschau: ?pt=sf aufrufen, ?pt=off zurück) ---- */
+  #padScreen.th-sf { background:#000; color:#ffcc99; font-family:'Antonio','Liberation Sans Narrow','Arial Narrow',sans-serif; text-transform:uppercase; letter-spacing:.05em; }
+  #padScreen.th-sf .pad-top { background:linear-gradient(90deg,#ff9900 0 34%,#cc99cc 34% 52%,#9999ff 52% 66%,#ffcc99 66% 100%) left bottom/100% 12px no-repeat; padding-bottom:22px; margin-bottom:clamp(10px,2vmin,22px); }
+  #padScreen.th-sf #padClock { color:#ff9900; font-weight:700; }
+  #padScreen.th-sf #padDate { color:#9999ff; font-weight:700; }
+  #padScreen.th-sf #padBat { color:#ffcc99; }
+  #padScreen.th-sf #padTabs button { background:#9999ff; color:#000; border:0; border-radius:999px; text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
+  #padScreen.th-sf #padTabs button:nth-child(2) { background:#cc99cc; }
+  #padScreen.th-sf #padTabs button:nth-child(3) { background:#ffcc99; }
+  #padScreen.th-sf #padTabs button:nth-child(4) { background:#cc6666; }
+  #padScreen.th-sf #padTabs button.on { background:#ff9900; }
+  #padScreen.th-sf .pad-card { background:#000; border:0; border-left:clamp(10px,2vmin,22px) solid #cc99cc; border-radius:0 28px 28px 0; box-shadow:none; color:#ffcc99; }
+  #padScreen.th-sf .pad-col .pad-card:nth-child(2) { border-left-color:#ff9900; }
+  #padScreen.th-sf .pad-col .pad-card:nth-child(3) { border-left-color:#9999ff; }
+  #padScreen.th-sf .pad-h { color:#ff9900; font-weight:700; }
+  #padScreen.th-sf .pad-col .pad-card:nth-child(1) .pad-h { color:#cc99cc; }
+  #padScreen.th-sf .pad-col .pad-card:nth-child(3) .pad-h { color:#9999ff; }
+  #padScreen.th-sf .pad-sub { opacity:1; color:#9999ff; }
+  #padScreen.th-sf .pad-row, #padScreen.th-sf .pad-t { border-top:1.5px solid #3a2b1a; }
+  #padScreen.th-sf #padCal .pad-row b { background:#ff9900; color:#000; border:0; }
+  #padScreen.th-sf .pad-person { background:#000 !important; border:0; border-left:clamp(8px,1.6vmin,18px) solid var(--kc,#cc99cc); border-radius:0 24px 24px 0; }
+  #padScreen.th-sf .pad-pn { color:var(--kc,#ff9900); font-weight:700; }
+  #padScreen.th-sf .pad-t.late { color:#ff6666; }
+  #padScreen.th-sf .pad-pool { background:#000; border:0; border-left:clamp(10px,2vmin,22px) solid #ffcc99; }
+  #padScreen.th-sf #padShowCard { padding:3px; border-left-width:clamp(10px,2vmin,22px); }
+  #padScreen.th-sf #padShow { border-radius:0 22px 22px 0; }
+  #padScreen.th-sf #padPopBox { background:#000; color:#ffcc99; border:0; border-left:16px solid #ff9900; border-radius:0 28px 28px 0; }
+  #padScreen.th-sf #padPopBox { box-shadow:none; }
+  #padScreen.th-sf .pp-x { background:#cc6666; color:#000; border:0; font-family:inherit; text-transform:uppercase; font-weight:700; }
+  #padScreen.th-sf .pad-who button, #padScreen.th-sf .pad-back { background:#9999ff; color:#000; border:0; font-family:inherit; text-transform:uppercase; }
+  #padScreen.th-sf .sn-card, #padScreen.th-sf .hue-card { background:#000; border:0; border-left:12px solid #9999ff; border-radius:0 24px 24px 0; color:#ffcc99; }
   #padFoot { display:none; text-align:center; font-size:12px; opacity:.5; margin-top: 14px; }
   body.pad-mode .wrap { max-width: none; padding: 0; }
   @media (max-width: 760px) { #padScreen .pad-main { grid-template-columns: 1fr; } #padScreen .pad-people { grid-template-columns: 1fr; } }
@@ -10260,6 +10291,13 @@
       document.documentElement.style.backgroundColor = '';
     }
   }
+  function padThemeApply() {
+    try {
+      const q = /[?&]pt=(\w+)/.exec(location.search);
+      if (q) { if (q[1] === 'off') localStorage.removeItem('padTheme'); else localStorage.setItem('padTheme', q[1]); }
+      document.getElementById('padScreen').classList.toggle('th-sf', localStorage.getItem('padTheme') === 'sf');
+    } catch (e) {}
+  }
   async function enterPad() {
     hideAllScreens();
     ['accountScreen', 'homeScreen', 'mainScreen', 'summaryScreen'].forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -10267,6 +10305,7 @@
     document.body.classList.add('pad-mode');
     padThemeColor(true);
     document.getElementById('padScreen').classList.remove('hidden');
+    padThemeApply();
     document.getElementById('padFoot').textContent = "Ecker's Family · Pad · Version " + APP_VERSION;
     padStop(true);
     padFitStart();
@@ -11003,7 +11042,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.141';
+  const APP_VERSION = '2.142';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
   // Tipp auf den Titel: App neu laden (holt immer die neueste Version)
