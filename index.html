@@ -1793,6 +1793,21 @@
   body.doodle.th-prisma #monthTotal { color:#7a3fc4 !important; }
   body.doodle.th-glas #gpScreen, body.doodle.th-glas #gpScreen button, body.doodle.th-glas #gpScreen b, body.doodle.th-glas #gpScreen label { color:#262319 !important; }
   body.doodle.th-konsole .team-total-label, body.doodle.th-konsole .team-total-value, body.doodle.th-konsole .account-avatar { color:#1a1a24 !important; }
+  #padScreen.pd-prisma .pad-card, #padScreen.pd-prisma .pad-person, #padScreen.pd-prisma .pad-pool, #padScreen.pd-prisma .sn-card, #padScreen.pd-prisma .hue-card { background:rgba(255,255,255,.96) !important; border:1px solid rgba(90,80,140,.28) !important; box-shadow:0 2px 10px rgba(60,50,110,.18) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; color:#14142b !important; }
+  #padScreen.pd-prisma .pad-sub, #padScreen.pd-prisma #padDate, #padScreen.pd-prisma #padBat { color:#3d4060 !important; }
+  #padScreen.pd-prisma .pad-row, #padScreen.pd-prisma .pad-t { border-top:1px solid rgba(60,50,110,.18) !important; }
+  #padScreen.pd-prisma #padTabs button:not(.on) { background:rgba(255,255,255,.96) !important; color:#14142b !important; border:1px solid rgba(90,80,140,.3) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  #padScreen.pd-prisma #padShowCard { background:rgba(255,255,255,.96) !important; }
+  #padScreen.pd-aurora .pad-card, #padScreen.pd-aurora .pad-person, #padScreen.pd-aurora .pad-pool, #padScreen.pd-aurora .sn-card, #padScreen.pd-aurora .hue-card { background:rgba(255,255,255,.96) !important; border:1px solid rgba(90,80,140,.28) !important; box-shadow:0 2px 10px rgba(60,50,110,.18) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; color:#14142b !important; }
+  #padScreen.pd-aurora .pad-sub, #padScreen.pd-aurora #padDate, #padScreen.pd-aurora #padBat { color:#3d4060 !important; }
+  #padScreen.pd-aurora .pad-row, #padScreen.pd-aurora .pad-t { border-top:1px solid rgba(60,50,110,.18) !important; }
+  #padScreen.pd-aurora #padTabs button:not(.on) { background:rgba(255,255,255,.96) !important; color:#14142b !important; border:1px solid rgba(90,80,140,.3) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  #padScreen.pd-aurora #padShowCard { background:rgba(255,255,255,.96) !important; }
+  #padScreen.pd-glashell .pad-card, #padScreen.pd-glashell .pad-person, #padScreen.pd-glashell .pad-pool, #padScreen.pd-glashell .sn-card, #padScreen.pd-glashell .hue-card { background:rgba(255,255,255,.96) !important; border:1px solid rgba(90,80,140,.28) !important; box-shadow:0 2px 10px rgba(60,50,110,.18) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; color:#14142b !important; }
+  #padScreen.pd-glashell .pad-sub, #padScreen.pd-glashell #padDate, #padScreen.pd-glashell #padBat { color:#3d4060 !important; }
+  #padScreen.pd-glashell .pad-row, #padScreen.pd-glashell .pad-t { border-top:1px solid rgba(60,50,110,.18) !important; }
+  #padScreen.pd-glashell #padTabs button:not(.on) { background:rgba(255,255,255,.96) !important; color:#14142b !important; border:1px solid rgba(90,80,140,.3) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  #padScreen.pd-glashell #padShowCard { background:rgba(255,255,255,.96) !important; }
   #padFoot { display:none; text-align:center; font-size:12px; opacity:.5; margin-top: 14px; }
   body.pad-mode .wrap { max-width: none; padding: 0; }
   @media (max-width: 760px) { #padScreen .pad-main { grid-template-columns: 1fr; } #padScreen .pad-people { grid-template-columns: 1fr; } }
@@ -12327,7 +12342,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.160';
+  const APP_VERSION = '2.161';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
