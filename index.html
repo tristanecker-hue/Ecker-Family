@@ -454,7 +454,7 @@
   #padShowCard.hidden { display:none; }
   #padShow { position:relative; flex:1 1 auto; min-height:200px; border-radius:16px; overflow:hidden; background:#222; }
   #padShow img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity 1.2s ease; }
-  #padShow::before { content:''; position:absolute; inset:-30px; background:var(--pbg, #222) center/cover; filter:blur(26px) brightness(.85); }
+  #padShow::before { content:''; position:absolute; inset:-30px; background:var(--pbg, #222) center/cover; filter:blur(30px) brightness(.55) saturate(1.2); }
   #padShow img.on { opacity:1; }
   #padShow img.fit { object-fit:contain; }
   #padScreen.tab-l #padShowCard { display:none; }
@@ -10960,7 +10960,7 @@
   function padShowNext(first) {
     const imgs = document.querySelectorAll('#padShow img'); if (!imgs.length || !padShowList.length) return;
     const nxt = imgs[padShowSide ^ 1], cur = imgs[padShowSide];
-    nxt.onload = () => { try { document.getElementById('padShow').style.setProperty('--pbg', 'url("' + nxt.src + '")'); } catch (e) {} nxt.classList.toggle('fit', nxt.naturalWidth > nxt.naturalHeight); nxt.classList.add('on'); if (cur !== nxt) cur.classList.remove('on'); const pi = document.getElementById('padPopImg'); if (pi && !document.getElementById('padPop').classList.contains('hidden')) pi.src = nxt.src; };
+    nxt.onload = () => { try { document.getElementById('padShow').style.setProperty('--pbg', 'url("' + nxt.src + '")'); } catch (e) {} { const ps = document.getElementById('padShow'), fa = (ps.clientWidth || 1) / (ps.clientHeight || 1), ia = nxt.naturalWidth / (nxt.naturalHeight || 1), q = ia / fa; nxt.classList.toggle('fit', q < 0.7 || q > 1.4); } nxt.classList.add('on'); if (cur !== nxt) cur.classList.remove('on'); const pi = document.getElementById('padPopImg'); if (pi && !document.getElementById('padPop').classList.contains('hidden')) pi.src = nxt.src; };
     nxt.src = padShowList[padShowIdx % padShowList.length];
     padShowIdx++; padShowSide ^= 1;
   }
@@ -12327,7 +12327,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.159';
+  const APP_VERSION = '2.160';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
