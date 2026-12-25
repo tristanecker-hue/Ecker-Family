@@ -11200,6 +11200,9 @@
   // Nach 30 s ohne Berührung zurück zur Übersicht
   let padTabTimer = 0;
   function padTabArm() { clearTimeout(padTabTimer); const sc = document.getElementById('padScreen'); if (sc && (sc.classList.contains('tab-m') || sc.classList.contains('tab-l') || sc.classList.contains('tab-p') || sc.classList.contains('tab-w') || sc.classList.contains('tab-a'))) padTabTimer = setTimeout(() => padTab('o'), 30000); }
+  // Advent-Tab nur 1.–24. Dezember sichtbar (Test: ?adv=1)
+  function padAdvTabVis() { try { const b = document.getElementById('padTabA'); if (b) b.style.display = ((new Date().getMonth() === 11 && new Date().getDate() <= 24) || /[?&]adv=1/.test(location.search)) ? '' : 'none'; } catch (e) {} }
+  padAdvTabVis(); setInterval(padAdvTabVis, 3600000);
   function padTab(t) { setTimeout(padFitSoon, 50);
     const sc = document.getElementById('padScreen');
     sc.classList.toggle('tab-l', t === 'l'); sc.classList.toggle('tab-p', t === 'p'); sc.classList.toggle('tab-w', t === 'w'); sc.classList.toggle('tab-a', t === 'a'); sc.classList.toggle('tab-m', t === 'm');
@@ -12342,7 +12345,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.161';
+  const APP_VERSION = '2.162';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
