@@ -11645,20 +11645,21 @@
   }
   // Auto-Skalierung: Inhalt immer so verkleinern, dass alles ohne Scrollen auf den Bildschirm passt
   let padFitT = null;
+  function padApplyZ(el, z) { if (window.CSS && CSS.supports && CSS.supports('zoom', '1')) el.style.zoom = z; else el.style.transform = 'scale(' + z + ')'; }
   function padFit() {
     const el = document.getElementById('padScreen');
     if (!el || el.classList.contains('hidden')) return;
     const W = window.innerWidth, H = window.innerHeight;
-    el.style.transform = 'none'; el.style.width = ''; el.style.minHeight = '';
+    el.style.transform = 'none'; el.style.zoom = ''; el.style.width = ''; el.style.minHeight = '';
     const nh = el.scrollHeight, nw = el.scrollWidth;
     let z = Math.min(1, H / nh, W / nw);
     z = Math.max(0.45, Math.floor(z * 100) / 100);
     if (z < 0.995) {
       el.style.width = (W / z) + 'px';
       el.style.minHeight = (H / z) + 'px';
-      el.style.transform = 'scale(' + z + ')';
+      padApplyZ(el, z);
       // nach Neuumbruch (breiter) nochmals prüfen
-      if (el.scrollHeight * z > H + 2 && z > 0.46) { z = Math.max(0.45, Math.floor(z * H / (el.scrollHeight * z) * 100) / 100); el.style.width = (W / z) + 'px'; el.style.minHeight = (H / z) + 'px'; el.style.transform = 'scale(' + z + ')'; }
+      if (el.scrollHeight * z > H + 2 && z > 0.46) { z = Math.max(0.45, Math.floor(z * H / (el.scrollHeight * z) * 100) / 100); el.style.width = (W / z) + 'px'; el.style.minHeight = (H / z) + 'px'; padApplyZ(el, z); }
     }
   }
   function padFitSoon() { clearTimeout(padFitT); padFitT = setTimeout(padFit, 150); }
@@ -12349,7 +12350,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.166';
+  const APP_VERSION = '2.167';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   try { document.getElementById('padVer').textContent = 'v' + APP_VERSION; } catch (e) {}
