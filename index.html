@@ -11346,7 +11346,7 @@
     while (padFxP.length < N) padFxP.push(k === 'fog' ? { x: Math.random() * W, y: Math.random() * H, r: H * (.25 + Math.random() * .3), v: .2 + Math.random() * .3 } : { x: Math.random() * W, y: Math.random() * H, v: rain ? 18 + Math.random() * 14 : 1.5 + Math.random() * 2.5, l: 12 + Math.random() * 16, r: 2 + Math.random() * 3.5, ph: Math.random() * 6.28 });
     g.clearRect(0, 0, W, H);
     if (k === 'fog') {
-      padFxP.forEach(p => { p.x += p.v; if (p.x - p.r > W) p.x = -p.r; const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); gr.addColorStop(0, 'rgba(160,170,180,.28)'); gr.addColorStop(1, 'rgba(160,170,180,0)'); g.fillStyle = gr; g.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); });
+      padFxP.forEach(p => { p.x += p.v; if (p.x - p.r > W) p.x = -p.r; g.fillStyle = 'rgba(160,170,180,.02)'; for (let q = 1; q <= 14; q++) { g.beginPath(); g.arc(p.x, p.y, p.r * q / 14, 0, 6.283); g.fill(); } });
       return;
     }
     if (rain) {
@@ -12357,7 +12357,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.170';
+  const APP_VERSION = '2.171';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   try { document.getElementById('padVer').textContent = 'v' + APP_VERSION; } catch (e) {}
