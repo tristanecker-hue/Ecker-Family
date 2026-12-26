@@ -11918,7 +11918,7 @@
     else if (what === 'meal') {
       if (!recipesLoaded) loadRecipes().then(() => { if (!document.getElementById('padPop').classList.contains('hidden') && document.getElementById('padPopBody').textContent.includes('Essen')) padPop('meal'); });
       const todayD = new Date(), p = [0, 7].map(off => { const m = mondayOf(new Date(todayD.getTime() + off * 86400000)); return { m, v: padMeals[isoDate(m)] }; });
-      h = '<div class="pad-h">🍽️ Essen</div>' + (recipes.length ? '<div class="pad-sub">📖 Rezepte</div><div class="pad-reclist">' + recipes.slice().sort((x, y) => String(x.name).localeCompare(String(y.name), 'de')).map(r => `<button class="pad-rec" onclick="event.stopPropagation();padRecipe('${escapeHtml(r.id)}')">📖 ${escapeHtml(r.name)}</button>`).join('') + '</div>' : '') + p.map((w, i) => `<div class="pad-sub">${i ? 'Nächste Woche' : 'Diese Woche'}</div>` + DAYS.map(([k, nm]) => {
+      h = '<div class="pad-h">🍽️ Essen</div>' + p.map((w, i) => `<div class="pad-sub">${i ? 'Nächste Woche' : 'Diese Woche'}</div>` + DAYS.map(([k, nm]) => {
         const v = w.v && w.v.days && w.v.days[k]; if (!v || (!v.m && !v.a)) return '';
         const isT = i === 0 && isoDate(new Date()) === isoDate(new Date(w.m.getFullYear(), w.m.getMonth(), w.m.getDate() + DAYS.findIndex(d => d[0] === k)));
         return `<div class="pad-row" style="${isT ? 'font-weight:800;' : ''}"><b style="min-width:6em;">${nm}</b><span>${v.m ? 'Mittag: ' + escapeHtml(v.m) : ''}${v.m && v.a ? '<br>' : ''}${v.a ? 'Abend: ' + escapeHtml(v.a) : ''}</span></div>`;
@@ -12385,7 +12385,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.182';
+  const APP_VERSION = '2.183';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   try { document.getElementById('padVer').textContent = 'v' + APP_VERSION; } catch (e) {}
