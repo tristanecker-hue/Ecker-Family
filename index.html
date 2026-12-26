@@ -539,14 +539,14 @@
   #padSanta .sn-bub { position:absolute; left:50%; top:100%; transform:translate(-50%,6px) scale(.2); transform-origin:50% 0; opacity:0; white-space:nowrap; background:#fff; color:#262319; border:3px solid #262319; border-radius:18px; padding:6px 18px; font-family:'Patrick Hand','Comic Sans MS',cursive; font-weight:800; font-size:clamp(18px,3.2vmin,34px); box-shadow:3px 3px 0 #262319; transition:transform .45s cubic-bezier(.3,1.5,.5,1), opacity .25s; }
   #padSanta .sn-bub::before { content:''; position:absolute; left:50%; top:-12px; margin-left:-9px; border:9px solid transparent; border-bottom-color:#262319; border-top:0; }
   #padSanta .sn-bub.on { opacity:1; transform:translate(-50%,6px) scale(1); }
-  #padSeason { position:fixed; inset:0; width:100vw; height:100vh; z-index:39; pointer-events:none; display:none; }
+  #padSeason { position:fixed; inset:0; width:100%; height:100%; z-index:39; pointer-events:none; display:none; }
   #padSeasonGl { position:fixed; left:0; right:0; top:0; height:26px; z-index:39; pointer-events:none; background:linear-gradient(#0e2a20,#0e2a20) 0 5px/100% 2px no-repeat; }
   #padSeasonGl.hidden { display:none; }
   #padSeasonGl::before, #padSeasonGl::after { content:''; position:absolute; inset:0; }
   #padSeasonGl::before { background:radial-gradient(circle at 8px 6px,#ff4d6d 0 6px,transparent 7px) 0 0/120px 26px repeat-x, radial-gradient(circle at 68px 6px,#4dd0ff 0 6px,transparent 7px) 0 0/120px 26px repeat-x; filter:drop-shadow(0 0 5px #ff4d6d); animation:adTw 1.4s ease-in-out infinite alternate; }
   #padSeasonGl::after { background:radial-gradient(circle at 38px 6px,#ffd23f 0 6px,transparent 7px) 0 0/120px 26px repeat-x, radial-gradient(circle at 98px 6px,#7cf28a 0 6px,transparent 7px) 0 0/120px 26px repeat-x; filter:drop-shadow(0 0 5px #ffd23f); animation:adTw 1.4s ease-in-out infinite alternate-reverse; }
-  #padFx { position:fixed; inset:0; width:100vw; height:100vh; z-index:40; pointer-events:none; display:none; }
-  #padSky { position:fixed; inset:0; width:100vw; height:100vh; z-index:10000; pointer-events:none; opacity:0; transition:opacity 2.5s ease; }
+  #padFx { position:fixed; inset:0; width:100%; height:100%; z-index:40; pointer-events:none; display:none; }
+  #padSky { position:fixed; inset:0; width:100%; height:100%; z-index:10000; pointer-events:none; opacity:0; transition:opacity 2.5s ease; }
   #padNight { position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; z-index:9999; transition:opacity 2.5s ease; }
   #padPop { position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; padding:16px; }
   #padPop.hidden { display:none; }
@@ -12346,7 +12346,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.172';
+  const APP_VERSION = '2.173';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   try { document.getElementById('padVer').textContent = 'v' + APP_VERSION; } catch (e) {}
