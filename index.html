@@ -454,8 +454,8 @@
   #padScreen #padShowCard { grid-column: 2; padding:3px; align-self:stretch; display:flex; flex-direction:column; min-height:220px; }
   #padShowCard.hidden { display:none; }
   #padShow { position:relative; flex:1 1 auto; min-height:200px; border-radius:16px; overflow:hidden; background:#222; }
-  #padShow img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 35%; opacity:0; transition: opacity 1.2s ease; }
-  #padShow.hasfit::before { content:''; position:absolute; inset:-30px; background:var(--pbg, #222) center/cover; filter:blur(30px) brightness(.55) saturate(1.2); }
+  #padShow img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity 1.2s ease; }
+  #padShow::before { content:''; position:absolute; inset:-30px; background:var(--pbg, #222) center/cover; filter:blur(30px) brightness(.55) saturate(1.2); }
   #padShow img.on { opacity:1; }
   #padShow img.fit { object-fit:contain; }
   #padScreen.tab-l #padShowCard { display:none; }
@@ -1809,15 +1809,6 @@
   #padScreen.pd-glashell .pad-row, #padScreen.pd-glashell .pad-t { border-top:1px solid rgba(60,50,110,.18) !important; }
   #padScreen.pd-glashell #padTabs button:not(.on) { background:rgba(255,255,255,.96) !important; color:#14142b !important; border:1px solid rgba(90,80,140,.3) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
   #padScreen.pd-glashell #padShowCard { background:rgba(255,255,255,.96) !important; }
-  #padScreen #padTabs button, #padScreen .pad-card, #padScreen .pad-person, #padScreen .pad-pool { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
-  #padScreen, #padScreen *, #padScreen *::before, #padScreen *::after { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
-  #padShow::before, #padShow.hasfit::before { display:none !important; }
-  /* Test-Schalter (?t=1..5) zum Eingrenzen der Linie am Pad */
-  html.tx-1 #padShowCard { display:none !important; }
-  html.tx-2 #padShow img { transition:none !important; }
-  html.tx-3 body, html.tx-3 body.doodle, html.tx-3 #padScreen { background-image:none !important; background-attachment:scroll !important; }
-  html.tx-4 #padScreen *, html.tx-4 #padScreen { box-shadow:none !important; text-shadow:none !important; filter:none !important; }
-  html.tx-5 #padShow img { object-fit:fill !important; object-position:0 0 !important; }
   #padFoot { display:none; text-align:center; font-size:12px; opacity:.5; margin-top: 14px; }
   body.pad-mode .wrap { max-width: none; padding: 0; }
   @media (max-width: 760px) { #padScreen .pad-main { grid-template-columns: 1fr; } #padScreen .pad-people { grid-template-columns: 1fr; } }
@@ -2996,7 +2987,6 @@
   .gp-glob .sp { flex:1; }
 </style>
 </head>
-<script>try{var __t=(location.search.match(/[?&]t=(\d)/)||[])[1];if(__t)document.documentElement.classList.add('tx-'+__t);}catch(e){}</script>
 <body class="login-bg">
 <script>
   (function () { try { var t = localStorage.getItem('ef-theme-last') || 'bunt'; if (t !== 'klassisch') document.body.classList.add('doodle', 'th-' + t); } catch (e) { document.body.classList.add('doodle', 'th-bunt'); } })();
@@ -10986,7 +10976,7 @@
   function padShowNext(first) {
     const imgs = document.querySelectorAll('#padShow img'); if (!imgs.length || !padShowList.length) return;
     const nxt = imgs[padShowSide ^ 1], cur = imgs[padShowSide];
-    nxt.onload = () => { try { document.getElementById('padShow').style.setProperty('--pbg', 'url("' + nxt.src + '")'); } catch (e) {} { const ps = document.getElementById('padShow'), fa = (ps.clientWidth || 1) / (ps.clientHeight || 1), ia = nxt.naturalWidth / (nxt.naturalHeight || 1), q = ia / fa; const ft = q < 0.4 || q > 2.5; nxt.classList.toggle('fit', ft); ps.classList.toggle('hasfit', ft); } nxt.classList.add('on'); if (cur !== nxt) cur.classList.remove('on'); const pi = document.getElementById('padPopImg'); if (pi && !document.getElementById('padPop').classList.contains('hidden')) pi.src = nxt.src; };
+    nxt.onload = () => { try { document.getElementById('padShow').style.setProperty('--pbg', 'url("' + nxt.src + '")'); } catch (e) {} { const ps = document.getElementById('padShow'), fa = (ps.clientWidth || 1) / (ps.clientHeight || 1), ia = nxt.naturalWidth / (nxt.naturalHeight || 1), q = ia / fa; nxt.classList.toggle('fit', q < 0.7 || q > 1.4); } nxt.classList.add('on'); if (cur !== nxt) cur.classList.remove('on'); const pi = document.getElementById('padPopImg'); if (pi && !document.getElementById('padPop').classList.contains('hidden')) pi.src = nxt.src; };
     nxt.src = padShowList[padShowIdx % padShowList.length];
     padShowIdx++; padShowSide ^= 1;
   }
@@ -11652,21 +11642,20 @@
   }
   // Auto-Skalierung: Inhalt immer so verkleinern, dass alles ohne Scrollen auf den Bildschirm passt
   let padFitT = null;
-  function padApplyZ(el, z) { if (window.CSS && CSS.supports && CSS.supports('zoom', '1')) el.style.zoom = z; else el.style.transform = 'scale(' + z + ')'; }
   function padFit() {
     const el = document.getElementById('padScreen');
     if (!el || el.classList.contains('hidden')) return;
     const W = window.innerWidth, H = window.innerHeight;
-    el.style.transform = 'none'; el.style.zoom = ''; el.style.width = ''; el.style.minHeight = '';
+    el.style.transform = 'none'; el.style.width = ''; el.style.minHeight = '';
     const nh = el.scrollHeight, nw = el.scrollWidth;
     let z = Math.min(1, H / nh, W / nw);
     z = Math.max(0.45, Math.floor(z * 100) / 100);
     if (z < 0.995) {
       el.style.width = (W / z) + 'px';
       el.style.minHeight = (H / z) + 'px';
-      padApplyZ(el, z);
+      el.style.transform = 'scale(' + z + ')';
       // nach Neuumbruch (breiter) nochmals prüfen
-      if (el.scrollHeight * z > H + 2 && z > 0.46) { z = Math.max(0.45, Math.floor(z * H / (el.scrollHeight * z) * 100) / 100); el.style.width = (W / z) + 'px'; el.style.minHeight = (H / z) + 'px'; padApplyZ(el, z); }
+      if (el.scrollHeight * z > H + 2 && z > 0.46) { z = Math.max(0.45, Math.floor(z * H / (el.scrollHeight * z) * 100) / 100); el.style.width = (W / z) + 'px'; el.style.minHeight = (H / z) + 'px'; el.style.transform = 'scale(' + z + ')'; }
     }
   }
   function padFitSoon() { clearTimeout(padFitT); padFitT = setTimeout(padFit, 150); }
@@ -12357,7 +12346,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.171';
+  const APP_VERSION = '2.172';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   try { document.getElementById('padVer').textContent = 'v' + APP_VERSION; } catch (e) {}
