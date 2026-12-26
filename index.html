@@ -454,7 +454,7 @@
   #padShowCard.hidden { display:none; }
   #padShow { position:relative; flex:1 1 auto; min-height:200px; border-radius:16px; overflow:hidden; background:#222; }
   #padShow img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 35%; opacity:0; transition: opacity 1.2s ease; }
-  #padShow::before { content:''; position:absolute; inset:-30px; background:var(--pbg, #222) center/cover; filter:blur(30px) brightness(.55) saturate(1.2); }
+  #padShow.hasfit::before { content:''; position:absolute; inset:-30px; background:var(--pbg, #222) center/cover; filter:blur(30px) brightness(.55) saturate(1.2); }
   #padShow img.on { opacity:1; }
   #padShow img.fit { object-fit:contain; }
   #padScreen.tab-l #padShowCard { display:none; }
@@ -1808,6 +1808,7 @@
   #padScreen.pd-glashell .pad-row, #padScreen.pd-glashell .pad-t { border-top:1px solid rgba(60,50,110,.18) !important; }
   #padScreen.pd-glashell #padTabs button:not(.on) { background:rgba(255,255,255,.96) !important; color:#14142b !important; border:1px solid rgba(90,80,140,.3) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
   #padScreen.pd-glashell #padShowCard { background:rgba(255,255,255,.96) !important; }
+  #padScreen #padTabs button, #padScreen .pad-card, #padScreen .pad-person, #padScreen .pad-pool { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
   #padFoot { display:none; text-align:center; font-size:12px; opacity:.5; margin-top: 14px; }
   body.pad-mode .wrap { max-width: none; padding: 0; }
   @media (max-width: 760px) { #padScreen .pad-main { grid-template-columns: 1fr; } #padScreen .pad-people { grid-template-columns: 1fr; } }
@@ -10975,7 +10976,7 @@
   function padShowNext(first) {
     const imgs = document.querySelectorAll('#padShow img'); if (!imgs.length || !padShowList.length) return;
     const nxt = imgs[padShowSide ^ 1], cur = imgs[padShowSide];
-    nxt.onload = () => { try { document.getElementById('padShow').style.setProperty('--pbg', 'url("' + nxt.src + '")'); } catch (e) {} { const ps = document.getElementById('padShow'), fa = (ps.clientWidth || 1) / (ps.clientHeight || 1), ia = nxt.naturalWidth / (nxt.naturalHeight || 1), q = ia / fa; nxt.classList.toggle('fit', q < 0.4 || q > 2.5); } nxt.classList.add('on'); if (cur !== nxt) cur.classList.remove('on'); const pi = document.getElementById('padPopImg'); if (pi && !document.getElementById('padPop').classList.contains('hidden')) pi.src = nxt.src; };
+    nxt.onload = () => { try { document.getElementById('padShow').style.setProperty('--pbg', 'url("' + nxt.src + '")'); } catch (e) {} { const ps = document.getElementById('padShow'), fa = (ps.clientWidth || 1) / (ps.clientHeight || 1), ia = nxt.naturalWidth / (nxt.naturalHeight || 1), q = ia / fa; const ft = q < 0.4 || q > 2.5; nxt.classList.toggle('fit', ft); ps.classList.toggle('hasfit', ft); } nxt.classList.add('on'); if (cur !== nxt) cur.classList.remove('on'); const pi = document.getElementById('padPopImg'); if (pi && !document.getElementById('padPop').classList.contains('hidden')) pi.src = nxt.src; };
     nxt.src = padShowList[padShowIdx % padShowList.length];
     padShowIdx++; padShowSide ^= 1;
   }
@@ -12345,7 +12346,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.163';
+  const APP_VERSION = '2.164';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
