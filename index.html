@@ -1812,6 +1812,12 @@
   #padScreen #padTabs button, #padScreen .pad-card, #padScreen .pad-person, #padScreen .pad-pool { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
   #padScreen, #padScreen *, #padScreen *::before, #padScreen *::after { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
   #padShow::before, #padShow.hasfit::before { display:none !important; }
+  /* Test-Schalter (?t=1..5) zum Eingrenzen der Linie am Pad */
+  html.tx-1 #padShowCard { display:none !important; }
+  html.tx-2 #padShow img { transition:none !important; }
+  html.tx-3 body, html.tx-3 body.doodle, html.tx-3 #padScreen { background-image:none !important; background-attachment:scroll !important; }
+  html.tx-4 #padScreen *, html.tx-4 #padScreen { box-shadow:none !important; text-shadow:none !important; filter:none !important; }
+  html.tx-5 #padShow img { object-fit:fill !important; object-position:0 0 !important; }
   #padFoot { display:none; text-align:center; font-size:12px; opacity:.5; margin-top: 14px; }
   body.pad-mode .wrap { max-width: none; padding: 0; }
   @media (max-width: 760px) { #padScreen .pad-main { grid-template-columns: 1fr; } #padScreen .pad-people { grid-template-columns: 1fr; } }
@@ -2990,6 +2996,7 @@
   .gp-glob .sp { flex:1; }
 </style>
 </head>
+<script>try{var __t=(location.search.match(/[?&]t=(\d)/)||[])[1];if(__t)document.documentElement.classList.add('tx-'+__t);}catch(e){}</script>
 <body class="login-bg">
 <script>
   (function () { try { var t = localStorage.getItem('ef-theme-last') || 'bunt'; if (t !== 'klassisch') document.body.classList.add('doodle', 'th-' + t); } catch (e) { document.body.classList.add('doodle', 'th-bunt'); } })();
@@ -12350,7 +12357,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.169';
+  const APP_VERSION = '2.170';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   try { document.getElementById('padVer').textContent = 'v' + APP_VERSION; } catch (e) {}
