@@ -1809,6 +1809,10 @@
   #padScreen.pd-glashell .pad-row, #padScreen.pd-glashell .pad-t { border-top:1px solid rgba(60,50,110,.18) !important; }
   #padScreen.pd-glashell #padTabs button:not(.on) { background:rgba(255,255,255,.96) !important; color:#14142b !important; border:1px solid rgba(90,80,140,.3) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
   #padScreen.pd-glashell #padShowCard { background:rgba(255,255,255,.96) !important; }
+  .pad-rec { margin:0 0 0 1.2vmin; padding:.6vmin 1.8vmin; border-radius:999px; border:2px solid currentColor; background:transparent; color:inherit; font:inherit; font-size:.8em; font-weight:700; cursor:pointer; }
+  #padPopBody .pad-rec { display:inline-block; }
+  #padPopBody .pad-recbox { margin-top:1vmin; }
+  #padPopBody .pad-rectxt { white-space:pre-wrap; font-size:clamp(18px,3vmin,34px); line-height:1.35; margin:.6vmin 0 2vmin; }
   #padFoot { display:none; text-align:center; font-size:12px; opacity:.5; margin-top: 14px; }
   body.pad-mode .wrap { max-width: none; padding: 0; }
   @media (max-width: 760px) { #padScreen .pad-main { grid-template-columns: 1fr; } #padScreen .pad-people { grid-template-columns: 1fr; } }
@@ -11902,17 +11906,29 @@
     }
     else if (what === 'bday') h = '<div class="pad-h">🎂 Geburtstage</div>' + (padBdHtml(99) || '<div class="pad-ok">Keine erfasst</div>');
     else if (what === 'meal') {
+      if (!recipesLoaded) loadRecipes().then(() => { if (!document.getElementById('padPop').classList.contains('hidden') && document.getElementById('padPopBody').textContent.includes('Essen')) padPop('meal'); });
       const todayD = new Date(), p = [0, 7].map(off => { const m = mondayOf(new Date(todayD.getTime() + off * 86400000)); return { m, v: padMeals[isoDate(m)] }; });
       h = '<div class="pad-h">🍽️ Essen</div>' + p.map((w, i) => `<div class="pad-sub">${i ? 'Nächste Woche' : 'Diese Woche'}</div>` + DAYS.map(([k, nm]) => {
         const v = w.v && w.v.days && w.v.days[k]; if (!v || (!v.m && !v.a)) return '';
         const isT = i === 0 && isoDate(new Date()) === isoDate(new Date(w.m.getFullYear(), w.m.getMonth(), w.m.getDate() + DAYS.findIndex(d => d[0] === k)));
-        return `<div class="pad-row" style="${isT ? 'font-weight:800;' : ''}"><b style="min-width:6em;">${nm}</b><span>${v.m ? 'Mittag: ' + escapeHtml(v.m) : ''}${v.m && v.a ? '<br>' : ''}${v.a ? 'Abend: ' + escapeHtml(v.a) : ''}</span></div>`;
+        return `<div class="pad-row" style="${isT ? 'font-weight:800;' : ''}"><b style="min-width:6em;">${nm}</b><span>${v.m ? 'Mittag: ' + escapeHtml(v.m) + padMealRecs(v.m) : ''}${v.m && v.a ? '<br>' : ''}${v.a ? 'Abend: ' + escapeHtml(v.a) + padMealRecs(v.a) : ''}</span></div>`;
       }).join('')).join('');
     } else if (what === 'show') {
       padPhotoOpen(); return;
     }
     if (!h) return;
     document.getElementById('padPopBody').innerHTML = h;
+    document.getElementById('padPop').classList.remove('hidden');
+  }
+  // Rezepte am Pad: Essen-Kachel -> Rezept zum Gericht
+  function padRecMatches(text) {
+    const t = String(text || '').trim().toLowerCase(); if (!t || !recipes.length) return [];
+    return recipes.filter(r => { const names = String(r.name).toLowerCase().split('/').map(x => x.trim()).filter(x => x.length >= 4); return names.some(n => t === n || t.includes(n) || (t.length >= 4 && n.includes(t))); });
+  }
+  function padMealRecs(text) { return padRecMatches(text).map(r => `<button class="pad-rec" onclick="event.stopPropagation();padRecipe('${escapeHtml(r.id)}')">📖 ${escapeHtml(r.name)}</button>`).join(''); }
+  function padRecipe(id) {
+    const r = recipes.find(x => x.id === id); if (!r) return;
+    document.getElementById('padPopBody').innerHTML = `<button class="pad-rec" onclick="event.stopPropagation();padPop('meal')">‹ Zurück zum Essen</button><div class="pad-h">📖 ${escapeHtml(r.name)}</div>${r.portionen ? `<div class="pad-sub">${escapeHtml(r.portionen)}</div>` : ''}<div class="pad-recbox">${r.zutaten ? `<div class="pad-sub">Zutaten</div><div class="pad-rectxt">${escapeHtml(r.zutaten)}</div>` : ''}${r.schritte ? `<div class="pad-sub">Zubereitung</div><div class="pad-rectxt">${escapeHtml(r.schritte)}</div>` : ''}</div>`;
     document.getElementById('padPop').classList.remove('hidden');
   }
   function padPoolAsk(id) {
@@ -12359,7 +12375,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.178';
+  const APP_VERSION = '2.179';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   try { document.getElementById('padVer').textContent = 'v' + APP_VERSION; } catch (e) {}
