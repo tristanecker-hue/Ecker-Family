@@ -10771,13 +10771,17 @@
     const l = bdCfg.bdays.map((b, i) => ({ b, i })).sort((x, y) => x.b.m - y.b.m || x.b.d - y.b.d);
     document.getElementById('bdList').innerHTML = l.length ? l.map(({ b, i }) => `<div class="set-row"><span style="display:flex;align-items:center;gap:10px;">${bdAvatar(b, 36)}<span>${escapeHtml(b.n)} · ${b.d}.${b.m}.${b.y && b.age ? b.y : ''}</span></span><span style="display:flex;gap:6px;"><button class="btn" style="padding:4px 10px;" onclick="bdPartyPreview(${i})" aria-label="Vorschau">🎉</button><button class="btn" style="padding:4px 10px;" onclick="bdEditStart(${i})" aria-label="Bearbeiten">✏️</button><button class="btn" style="padding:4px 10px;" onclick="bdDel(${i})" aria-label="Löschen">✕</button></span></div>`).join('') : '<div class="set-note">Noch keine Geburtstage erfasst.</div>';
   }
-  // Alle Geburtstage liegen in EINEM Dokument (max. 1 MB): grosse Fotos automatisch verkleinern
+  // Alle Geburtstage liegen in EINEM Dokument (max. 1 MB): bei Bedarf automatisch verkleinern
   function bdShrinkImg(d, px) {
     return new Promise(res => { const im = new Image(); im.onload = () => { try { const sc = Math.min(1, px / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.8)); } catch (e) { res(d); } }; im.onerror = () => res(d); im.src = d; });
   }
   async function bdSave() {
     try {
-      for (const e of bdCfg.bdays) { if (e.img && String(e.img).length > 30000 && String(e.img).startsWith('data:')) e.img = await bdShrinkImg(e.img, 240); }
+      // Platz sparen nur wenn nötig: erst auf 420 px, danach auf 240 px
+      for (const px of [420, 240]) {
+        if (JSON.stringify(bdCfg.bdays).length <= 750000) break;
+        for (const e of bdCfg.bdays) { if (e.img && String(e.img).startsWith('data:') && String(e.img).length > (px === 420 ? 45000 : 20000)) e.img = await bdShrinkImg(e.img, px); }
+      }
       await cloudApi.padcfgSet({ bdays: bdCfg.bdays }); showToast('Gespeichert');
     } catch (e) { showToast('Speichern fehlgeschlagen: ' + String((e && e.message) || e).slice(0, 80)); }
   }
@@ -10871,7 +10875,7 @@
   async function bdPhoto(inp) {
     const f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
     const url = URL.createObjectURL(f);
-    const r = await bdCropOpen(url, { aspect: 1, out: 240, q: 0.8, circle: true });
+    const r = await bdCropOpen(url, { aspect: 1, out: 420, q: 0.78, circle: true });
     URL.revokeObjectURL(url);
     if (r && r.data) bdSetImg(r.data);
   }
@@ -12353,7 +12357,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.174';
+  const APP_VERSION = '2.175';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   try { document.getElementById('padVer').textContent = 'v' + APP_VERSION; } catch (e) {}
