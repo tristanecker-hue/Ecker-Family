@@ -1809,6 +1809,8 @@
   #padScreen.pd-glashell #padTabs button:not(.on) { background:rgba(255,255,255,.96) !important; color:#14142b !important; border:1px solid rgba(90,80,140,.3) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
   #padScreen.pd-glashell #padShowCard { background:rgba(255,255,255,.96) !important; }
   #padScreen #padTabs button, #padScreen .pad-card, #padScreen .pad-person, #padScreen .pad-pool { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  #padScreen, #padScreen *, #padScreen *::before, #padScreen *::after { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  #padShow::before, #padShow.hasfit::before { display:none !important; }
   #padFoot { display:none; text-align:center; font-size:12px; opacity:.5; margin-top: 14px; }
   body.pad-mode .wrap { max-width: none; padding: 0; }
   @media (max-width: 760px) { #padScreen .pad-main { grid-template-columns: 1fr; } #padScreen .pad-people { grid-template-columns: 1fr; } }
@@ -12346,7 +12348,7 @@
 <div id="printArea"></div>
 <div class="app-version" id="appVersion"></div>
 <script>
-  const APP_VERSION = '2.164';
+  const APP_VERSION = '2.165';
   document.getElementById('appVersion').textContent = "Ecker's Family · Version " + APP_VERSION;
   document.getElementById('homeVer').textContent = "Version " + APP_VERSION;
   document.getElementById('chatVer').textContent = "Ecker's Family · Version " + APP_VERSION;
